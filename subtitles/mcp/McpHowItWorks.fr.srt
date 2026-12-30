@@ -1,0 +1,146 @@
+1
+00:00:00,600 --> 00:00:04,887
+Avant le Model Context Protocol, relier l'IA aux
+outils réels obligeait à
+
+2
+00:00:04,900 --> 00:00:08,938
+écrire du code sur mesure pour chaque paire. Cinq
+apps d'IA
+
+3
+00:00:08,950 --> 00:00:14,250
+communiquant avec dix bases ou API exigeaient
+cinquante intégrations fragiles. Le Model
+
+4
+00:00:14,275 --> 00:00:18,425
+Context Protocol ou MCP remplace ce réseau complexe
+par un standard ouvert
+
+5
+00:00:18,600 --> 00:00:21,562
+et universel, un peu comme l'USB-C pour l'IA.
+
+6
+00:00:29,100 --> 00:00:33,538
+MCP divise le système en trois rôles clairs. D'abord
+le
+
+7
+00:00:33,550 --> 00:00:36,838
+MCP Host, l'application d'IA du quotidien comme
+Claude,
+
+8
+00:00:36,938 --> 00:00:41,400
+Cursor ou un IDE. Dans le Host vit un MCP Client,
+
+9
+00:00:41,675 --> 00:00:46,538
+qui maintient une connexion dédiée un-à-un avec un
+MCP Server. Chaque
+
+10
+00:00:46,562 --> 00:00:49,963
+MCP Server est un adaptateur léger encapsulant un
+outil réel comme
+
+11
+00:00:49,988 --> 00:00:52,450
+GitHub, PostgreSQL ou Shopify.
+
+12
+00:00:59,767 --> 00:01:05,042
+Comment communiquent-ils ? Chaque message utilise
+JSON-RPC 2.0 sur
+
+13
+00:01:05,055 --> 00:01:09,367
+une couche transport : stdio pour les outils locaux
+rapides ou Streamable
+
+14
+00:01:09,392 --> 00:01:14,067
+HTTP pour le cloud. Au démarrage d'une session, le
+Client
+
+15
+00:01:14,092 --> 00:01:19,317
+envoie une requête initialize. Les deux côtés
+échangent leurs versions et négocient
+
+16
+00:01:19,342 --> 00:01:21,379
+leurs capacités avant tout transfert.
+
+17
+00:01:30,433 --> 00:01:35,670
+Vient ensuite la découverte. Le Client interroge
+tools/list, resources/list
+
+18
+00:01:35,695 --> 00:01:40,383
+et prompts/list sur chaque serveur connecté. Les
+serveurs répondent
+
+19
+00:01:40,395 --> 00:01:45,008
+par des schémas JSON décrivant fonctions, sources en
+lecture seule et
+
+20
+00:01:45,033 --> 00:01:49,633
+modèles réutilisables. Le Host injecte ces schémas
+dans le contexte du modèle
+
+21
+00:01:49,658 --> 00:01:52,233
+pour que l'IA sache exactement quoi faire.
+
+22
+00:02:01,100 --> 00:02:04,750
+Voyons une requête en direct. Vous demandez au Host
+
+23
+00:02:04,775 --> 00:02:07,738
+de vérifier les pull requests ouvertes et de les
+enregistrer en base.
+
+24
+00:02:08,612 --> 00:02:12,838
+Le modèle choisit un appel d'outil. Le Client envoie
+tools/call
+
+25
+00:02:12,862 --> 00:02:18,038
+en JSON-RPC. Un contrôle vérifie l'approbation
+utilisateur, puis le
+
+26
+00:02:18,050 --> 00:02:21,750
+serveur GitHub récupère les PR et PostgreSQL écrit
+
+27
+00:02:21,775 --> 00:02:22,188
+l'entrée.
+
+28
+00:02:32,767 --> 00:02:36,267
+Enfin, les résultats structurés reviennent via le
+Client dans le contexte
+
+29
+00:02:36,292 --> 00:02:41,305
+du modèle et le Host fournit une réponse fiable.
+Comme MCP
+
+30
+00:02:41,317 --> 00:02:45,154
+découple les apps IA des intégrations, vous créez un
+MCP Server
+
+31
+00:02:45,179 --> 00:02:48,654
+une fois et chaque Host compatible l'utilise
+immédiatement.

@@ -1,0 +1,13 @@
+{
+  "fps": 30,
+  "durationInFrames": 1800,
+  "segments": [
+    {"id":"01-map","startFrame":0,"windowFrames":180,"text":"Can ChatGPT book a real hotel? Follow one request, from your message to a confirmed reservation."},
+    {"id":"02-ask","startFrame":180,"windowFrames":270,"text":"You ask for a room for two. ChatGPT has your dates and budget, but it still needs the hotel's actual availability."},
+    {"id":"03-check","startFrame":450,"windowFrames":270,"text":"With a hotel connector configured, MCP carries the supported search request to the hotel system. Checking rooms does not make a booking."},
+    {"id":"04-options","startFrame":720,"windowFrames":270,"text":"The hotel returns an available room and its total price. ChatGPT presents those real results, instead of inventing an answer."},
+    {"id":"05-approve","startFrame":990,"windowFrames":270,"text":"You choose the room and approve the exact dates and price. Only then does ChatGPT request a reservation through the connection."},
+    {"id":"06-booked","startFrame":1260,"windowFrames":270,"text":"The hotel checks availability again and creates the reservation. Its confirmation number comes back to ChatGPT, so you can see what actually succeeded."},
+    {"id":"07-recap","startFrame":1530,"windowFrames":270,"text":"You ask. The hotel supplies the facts. You approve. The system confirms. MCP is the connection standard, not the hotel, and not the AI."}
+  ]
+}
