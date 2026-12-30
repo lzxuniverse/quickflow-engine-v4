@@ -15,7 +15,7 @@ const atlas=png('public/assets/quickflow/technical-atlas-v1.png');
 assert.equal(atlas.width/6,atlas.height/4,'Atlas must have 24 square cells');assert.equal(TECHNICAL_ART_NAMES.length,24);
 const source=read('src/engine/types.ts').toString();
 const kinds=[...source.split('export type QuantumIconKind =')[1].split('export type NodeSizeVariant')[0].matchAll(/'([^']+)'/g)].map(m=>m[1]);
-for(const kind of kinds){const html=renderToStaticMarkup(React.createElement(QuantumIcon,{kind,uid:`check-${kind}`}));assert(html.includes('data-proof-artwork='),`No proof artwork for ${kind}`);assert(!/fill="#(?:fff|ffffff)"/i.test(html),'Pure-white monochrome icon');}
+for(const kind of kinds){const html=renderToStaticMarkup(React.createElement(QuantumIcon,{kind,uid:`check-${kind}`}));assert(/data-(semantic-(actor|asset)|market-(brand|subject))=/.test(html),`No semantic isometric artwork for ${kind}`);assert(!/fill="#(?:fff|ffffff)"/i.test(html),'Pure-white monochrome icon');}
 for(const kind of ['chatgpt','booking','claude','gemini','github','shopify','postgres','cursor','antigravity','stripe','gmail','sheets','airtable','policy-hud','analytics-hud']){const p=getPlatformAppearance(kind);assert(colorContrast(p.text,p.surface)>=4.5);assert(colorContrast('#FFFFFF',p.background)>=12);}
 for(const name of ['QuantumIcon.tsx','VividSubjectIcon.tsx','ReferenceSubjectIcon.tsx','SculptedSubject.tsx'])assert(!/torusGeometry|meshStandardMaterial|strokeLinejoin="round"/.test(read(`src/engine/${name}`).toString()),`${name}: rejected subject drawing reintroduced`);
-console.log(`PASS: identical proof source, five bounded subject viewports, 24-cell atlas, all ${kinds.length} icon kinds, 15 dark platform palettes; no pixel-fidelity claim.`);
+console.log(`PASS: identical proof source, five bounded subject viewports, 24-cell atlas, all ${kinds.length} semantic icon kinds, 15 dark platform palettes; no pixel-fidelity claim.`);

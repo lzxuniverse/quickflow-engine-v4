@@ -10,6 +10,7 @@ interface PlatformMockup25DProps {
   callout: CalloutDef;
   width?: number;
   height?: number;
+  timelineFrame?:number;
 }
 
 const PLATFORM_BRAND: Record<
@@ -33,8 +34,11 @@ const PLATFORM_BRAND: Record<
   'analytics-hud': { name: 'JSON-RPC Inspector', domain: 'mcp.protocol/2025-03-26', color: '#38BDF8', short: '{}' },
 };
 
-export const PlatformMockup25D: React.FC<PlatformMockup25DProps> = ({ callout, width = 672, height = 300 }) => {
-  const frame = useCurrentFrame();
+const ClockedPlatformMockup:React.FC<PlatformMockup25DProps>=(props)=>{
+  const frame=useCurrentFrame();return <PlatformMockupBody {...props} frame={frame}/>;
+};
+export const PlatformMockup25D:React.FC<PlatformMockup25DProps>=(props)=>props.timelineFrame===undefined?<ClockedPlatformMockup {...props}/>:<PlatformMockupBody {...props} frame={props.timelineFrame}/>;
+const PlatformMockupBody: React.FC<PlatformMockup25DProps&{frame:number}> = ({ callout, width = 672, height = 300, frame }) => {
   const appearance=callout.platform?getPlatformAppearance(callout.platform):undefined;
   const accent = appearance?.accent ?? getAccentHex(callout.accent);
 

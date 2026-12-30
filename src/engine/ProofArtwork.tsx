@@ -1,3 +1,6 @@
+import {SemanticActorArtwork} from './subjects/ActorArtwork';
+import {subjectActorForIcon} from './IsometricSubject';
+import type {QuantumIconKind} from './types';
 import React from 'react';
 import {staticFile} from 'remotion';
 
@@ -20,6 +23,5 @@ export const TechnicalArtwork:React.FC<{kind:string}>=({kind})=>{
   const aliases:Record<string,string>={'chat-symbol':'ai-core','chat-window':'ai-core',pipeline:'flowchart','warehouse-cube':'package',client:'ai-core',server:'database'};
   const index=TECHNICAL_ART_NAMES.indexOf((aliases[kind]??kind) as typeof TECHNICAL_ART_NAMES[number]);
   if(index<0)throw new Error(`Missing QuickFlow sculpted artwork: ${kind}`);
-  // Uniform generated atlas; 6 columns × 4 rows. SVG viewport selects one cell without modifying the raster.
-  return <svg aria-label={kind} data-proof-artwork="technical-atlas-v1" viewBox={`${index%6} ${Math.floor(index/6)} 1 1`} style={{display:'block',width:'100%',height:'100%',borderRadius:'22%',overflow:'hidden'}}><image href={staticFile('assets/quickflow/technical-atlas-v1.png')} width="6" height="4" preserveAspectRatio="none"/></svg>;
+  return <svg aria-label={kind} data-subject-artwork="semantic-isometric" viewBox="0 0 200 220" style={{display:'block',width:'100%',height:'100%'}}><SemanticActorArtwork actor={subjectActorForIcon[(aliases[kind]??kind) as QuantumIconKind]} w={200} h={220}/></svg>;
 };

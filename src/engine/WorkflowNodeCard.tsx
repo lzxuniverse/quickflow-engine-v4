@@ -1,6 +1,7 @@
+import {SubjectIdentityRow} from './SubjectIdentityRow';
+import {subjectIdentityMarks} from './subjectIdentity';
+import {IsometricSubject,subjectActorForIcon,subjectPort} from './IsometricSubject';
 import {hologramState} from './HolographicProjection';
-import {proofTileMaterial} from './proofStyle';
-import {ProofArtwork} from './ProofArtwork';
 import React from 'react';
 import { interpolate, spring, useCurrentFrame, useVideoConfig } from 'remotion';
 import { QUICKFLOW_THEME, getAccentHex } from '../theme/quickflowTheme';
@@ -9,7 +10,6 @@ import type { AnchoredProjection } from './anchoredProjections';
 import { nodeRects } from './layoutGeometry';
 import { getPlatformAppearance } from './platformAppearance';
 import { PlatformMockup25D } from './PlatformMockup25D';
-import { QuantumIcon } from './QuantumIcon';
 import type { CalloutDef, WorkflowNodeDef } from './types';
 
 interface WorkflowNodeCardProps {
@@ -38,9 +38,7 @@ export const WorkflowNodeCard: React.FC<WorkflowNodeCardProps> = ({ node, isActi
 
   const dims = getNodeDims(node);
   const accent = node.platform==='chatgpt'?'#13F59B':getAccentHex(node.accent);
-  const proofSubject=node.platform==='chatgpt'||(!node.platform&&node.icon==='chat-window')?'chatgpt':node.platform==='booking'?'hotel':node.icon==='user'?'user':undefined;
 
-  const scale = interpolate(enterScale, [0, 1], [0.75, 1]);
 
   return (
     <div
@@ -52,15 +50,14 @@ export const WorkflowNodeCard: React.FC<WorkflowNodeCardProps> = ({ node, isActi
         width: dims.w,
         height: dims.h,
         opacity: Math.min(enterScale, exitOpacity),
-        transform: `translate(-50%, -50%) scale(${scale})`,
+        transform: 'translate(-50%, -50%)',
         display: 'flex',
         flexDirection: 'column',
         alignItems: 'center',
       }}
     >
-      <div style={{position:'relative',width:dims.w,height:dims.h,...(proofSubject?{}:proofTileMaterial(accent,isActive)),display:'flex',alignItems:'center',justifyContent:'center',padding:proofSubject?0:dims.pad,filter:proofSubject&&isActive?`drop-shadow(0 0 12px ${accent}80)`:undefined}}>
-        {proofSubject?<ProofArtwork subject={proofSubject} tile/>:<QuantumIcon kind={node.icon} uid={node.id} isActive={isActive}/>}
-      </div>
+      <IsometricSubject id={node.id} actor={node.semanticActor??(node.platform==='chatgpt'?'chatgpt':node.platform==='booking'?'booking-system':subjectActorForIcon[node.icon])} color={accent} active={isActive} width={dims.w} height={dims.h} frame={frame} fps={fps} activeSince={node.activationFrame??node.enterFrame??0} receipts={(node.signalArrivals??[]).map((receipt,i)=>({id:`${node.id}-${i}`,at:receipt.at,port:subjectPort(dims.w,dims.h,receipt.side)}))}/>
+
 
       {node.label && (
         <div data-qf-label={node.id} style={{ position:'absolute',
@@ -86,6 +83,7 @@ export const WorkflowNodeCard: React.FC<WorkflowNodeCardProps> = ({ node, isActi
               {node.sublabel}
             </div>
           )}
+          <SubjectIdentityRow marks={subjectIdentityMarks(node.platform,node.identityMarks)} align={node.labelPlacement==='right'?'left':'center'}/>
         </div>
       )}
     </div>

@@ -1,3 +1,4 @@
+import {subjectPort} from './subjectGeometry';
 import type { NodeSizeVariant, WorkflowNodeDef } from './types';
 
 export interface NodeDimensions {
@@ -28,16 +29,8 @@ export function getNodeDims(node: WorkflowNodeDef): NodeDimensions {
 
 export function getPortPoint(node: WorkflowNodeDef, side: PortSide): { x: number; y: number } {
   const { w, h } = getNodeDims(node);
-  switch (side) {
-    case 'top':
-      return { x: node.x, y: node.y - h / 2 };
-    case 'bottom':
-      return { x: node.x, y: node.y + h / 2 };
-    case 'left':
-      return { x: node.x - w / 2, y: node.y };
-    case 'right':
-      return { x: node.x + w / 2, y: node.y };
-  }
+  const p=subjectPort(w,h,side);
+  return {x:Math.round((node.x-w/2+p.x)*1000)/1000,y:Math.round((node.y-h/2+p.y)*1000)/1000};
 }
 
 /** Pick the cleanest opposing border ports between two nodes */

@@ -1,6 +1,6 @@
 import React from 'react';
 import {interpolate} from 'remotion';
-import {RadialPlatformWindow} from './RadialPlatformWindow';
+import {EntityPlatformWindow} from './EntityPlatformWindow';
 import type {ProjectionCue} from './sequenceWorkflow';
 import {projectionTilt,REFERENCE_GLASS as glass} from './referenceGlass';
 import {routePolyline} from './orthogonalRoute';
@@ -37,7 +37,7 @@ export const HolographicProjection:React.FC<{rect:{x:number;y:number;width:numbe
     </svg>
     {age>=15&&age<66&&[0,1].map(layer=><div key={layer} style={{position:'absolute',left:r.x,top:r.y,width:r.width,height:r.height,boxSizing:'border-box',border:`1px solid ${color}`,borderRadius:20,opacity:Math.min(1,(age-15)/15)*(1-s.assembly)*.35,transform:`perspective(1500px) rotateX(${(1-s.assembly)*9}deg) translate(${(1-s.assembly)*(layer?12:-9)}px,${(1-s.assembly)*(layer?-15:10)}px)`,boxShadow:`inset 0 0 22px ${color}18`}}/>)}
     <div data-platform-projection={cue.entity} style={{position:'absolute',left:r.x,top:r.y,width:r.width,height:r.height,opacity:s.exit,transform:`perspective(1500px) rotateZ(${tilt}deg) rotateX(${(1-s.assembly)*9}deg) translateY(${(1-s.exit)*40}px)`,transformOrigin:'50% 50%',clipPath:s.assembly<1||s.exit<1?`inset(${(1-s.assembly*s.exit)*100}% 0 0 0 round 24px)`:'none',filter:'drop-shadow(0 0 12px #61B6CB20)'}}>
-      <RadialPlatformWindow width={r.width} height={r.height} projection={cue} elapsed={s.contentAge} portrait={portrait} density={r.compact?(r.width<400?'mini':'compact'):'full'} summary={cue.summary}/>
+      <EntityPlatformWindow cue={cue} elapsed={s.contentAge} portrait={portrait} width={r.width} height={r.height}/>
     </div>
     {age>=30&&age<66&&<div style={{position:'absolute',left:r.x,top:scanY,width:r.width,height:2,background:color,boxShadow:`0 0 16px ${color}`,opacity:s.exit}}/>}
   </>;

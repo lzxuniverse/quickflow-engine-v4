@@ -1,3 +1,4 @@
+import {legacyChapterActivation} from './chapterActivation';
 import {PROOF_STYLE} from './proofStyle';
 import React, { useEffect, useMemo, useState } from 'react';
 import {
@@ -19,7 +20,7 @@ import { REFUND_FLOW_PREVIEW } from '../videos/refundFlowPreview';
 import { CircuitEdge } from './CircuitEdge';
 import { BuildItWithAiView, RoadmapChapterView } from './SpecialChapterViews';
 import { Style2HudOverlay } from './Style2HudOverlay';
-import type { CameraKeyframe, MasterDiagramDef, WorkflowSceneDef, WorkflowVideoConfig } from './types';
+import type { CameraKeyframe, MasterDiagramDef, WorkflowSceneDef, WorkflowVideoConfig, NarrationSegment } from './types';
 import { CalloutCard, WorkflowNodeCard } from './WorkflowNodeCard';
 import { getPlatformCallouts } from './platformProjection';
 import { activeEntityCallouts, placeAnchoredProjections } from './anchoredProjections';
@@ -57,14 +58,15 @@ function evaluateCamera2D(frame: number, keyframes: CameraKeyframe[]) {
 }
 
 interface SceneLayerProps {
+  narration?:NarrationSegment[];
   scene: WorkflowSceneDef;
   isFirst: boolean;
   isLast: boolean;
 }
 
-const SceneLayer: React.FC<SceneLayerProps> = ({ scene, isFirst, isLast }) => {
+const SceneLayer: React.FC<SceneLayerProps> = ({ scene, isFirst, isLast, narration=[] }) => {
   const frame = useCurrentFrame();
-  const { width, height } = useVideoConfig();
+  const { width, height, fps } = useVideoConfig();
   const [startF, endF] = scene.frameRange;
   const fade = scene.transitionFrames ?? 18;
 
@@ -78,7 +80,8 @@ const SceneLayer: React.FC<SceneLayerProps> = ({ scene, isFirst, isLast }) => {
     return node && frame>=(node.enterFrame??-Infinity) && frame<=(node.exitFrame??Infinity);
   }),[scene.callouts,scene.id,frame,nodesById]);
   const projections=useMemo(()=>placeAnchoredProjections(activeCallouts,scene.nodes,width,height),[activeCallouts,scene.nodes,width,height]);
-  const activeNodeIds=new Set(activeCallouts.map(c=>c.nodeId));
+  const activations=useMemo(()=>new Map(scene.nodes.map(n=>[n.id,legacyChapterActivation(scene,narration,fps,n.id)])),[scene,narration,fps]);
+  const activeNodeIds=new Set([...activations].filter(([,at])=>at!==undefined&&frame>=at).map(([id])=>id));
 
   if (frame < startF - fade || frame > endF + fade) return null;
 
@@ -180,7 +183,7 @@ const SceneLayer: React.FC<SceneLayerProps> = ({ scene, isFirst, isLast }) => {
       </svg>
 
       {scene.nodes.map((node) => (
-        <WorkflowNodeCard key={node.id} node={node} isActive={activeNodeIds.has(node.id)} />
+        <WorkflowNodeCard key={node.id} node={{...node,activationFrame:activations.get(node.id),signalArrivals:scene.edges.filter(e=>e.to===node.id).map(e=>({at:e.activeRange[1],side:e.toPort??'left'}))}} isActive={activeNodeIds.has(node.id)} />
       ))}
 
       {projections.map(placement=><CalloutCard key={placement.callout.id} callout={placement.callout}
@@ -300,7 +303,7 @@ const MasterOverviewLayer: React.FC<{
       {master.nodes.map((node) => (
         <WorkflowNodeCard
           key={`m-${node.id}`}
-          node={node}
+          node={{...node,signalArrivals:master.edges.filter(e=>e.to===node.id).map(e=>({at:e.activeRange[1],side:e.toPort??'left'}))}}
           isActive={highlightedIds.has(node.id)}
         />
       ))}
@@ -472,6 +475,7 @@ const MainWorkflowContent: React.FC<MainWorkflowContentProps> = ({
         <SceneLayer
           key={scene.id}
           scene={scene}
+          narration={config.narrationSegments}
           isFirst={idx === 0}
           isLast={idx === scenes.length - 1}
         />
@@ -565,6 +569,7 @@ const MainWorkflowContent: React.FC<MainWorkflowContentProps> = ({
                   <SceneLayer
                     key={`m-${scene.id}`}
                     scene={scene}
+                    narration={config.narrationSegments}
                     isFirst={idx === 0}
                     isLast={idx === scenes.length - 1}
                   />

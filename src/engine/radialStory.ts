@@ -1,3 +1,4 @@
+import type {EntityProjectionCue} from './entityProjection';
 import type {CalloutDef, NarrationSegment, WorkflowEdgeDef, WorkflowNodeDef} from './types';
 
 export type SculptedSubject = 'traveler' | 'chat' | 'connector' | 'hotel' | 'ticket';
@@ -8,7 +9,7 @@ export interface RadialBeat {
   framing?:'workflow'|'interaction';
   active:string[];
   connections:[string,string][];
-  projection?: {entity:string; kind:'chat'|'hotel'; prompt?:string; answer?:string; status:string; action?:string; facts?:[string,string][];room?:{available:number;nightlyRate:string}};
+  projection?:EntityProjectionCue;
 }
 export interface RadialStoryConfig {
   title:string; durationInFrames:number; fps:number; center:string;
@@ -38,7 +39,7 @@ export function layoutRadialStory(config:RadialStoryConfig,beat:RadialBeat,width
 
 export function storyCallouts(beat:RadialBeat):CalloutDef[] {
   const p=beat.projection;
-  return p?[{id:beat.id,nodeId:p.entity,title:p.kind==='chat'?'ChatGPT':'Hotel system',lines:[],accent:'cyan',frameRange:[beat.start,beat.end],platform:p.kind==='chat'?'chatgpt':'booking'}]:[];
+  return p?[{id:beat.id,nodeId:p.entity,title:p.title??(p.kind==='chat'?'ChatGPT':p.kind==='hotel'?'Hotel system':p.application?.title??p.platform??'Workflow detail'),lines:[],accent:'cyan',frameRange:[beat.start,beat.end],platform:p.kind==='chat'?'chatgpt':p.kind==='hotel'?'booking':p.platform}]:[];
 }
 
 export function storyEdges(beat:RadialBeat):WorkflowEdgeDef[] {

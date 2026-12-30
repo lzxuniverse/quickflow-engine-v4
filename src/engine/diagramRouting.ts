@@ -14,9 +14,10 @@ export function routeDiagramEdge(edge:WorkflowEdgeDef,nodes:WorkflowNodeDef[],wi
   const a=stub(start,fromPort), b=stub(end,toPort);
   const obstacles:Rect[]=nodes.flatMap(n=>{const r=nodeRects(n);return[r.tile,r.label].map(v=>({x:v.x-8,y:v.y-8,width:v.width+16,height:v.height+16}));});
   const xs=[...new Set([a.x,b.x,28,width-28,...obstacles.flatMap(r=>[r.x-8,r.x+r.width+8])])].filter(x=>x>=20&&x<=width-20).sort((x,y)=>x-y);
-  const ys=[...new Set([a.y,b.y,210,height-(portrait?320:180),...obstacles.flatMap(r=>[r.y-8,r.y+r.height+8])])].filter(y=>y>=200&&y<=height-(portrait?300:170)).sort((x,y)=>x-y);
+  const ys=[...new Set([a.y,b.y,210,height-(portrait?320:180),...obstacles.flatMap(r=>[r.y-8,r.y+r.height+8])])].filter(y=>y===a.y||y===b.y||y>=200&&y<=height-(portrait?300:170)).sort((x,y)=>x-y);
   const points=xs.flatMap(x=>ys.map(y=>({x,y})));
   const index=(p:typeof a)=>xs.indexOf(p.x)*ys.length+ys.indexOf(p.y);
+  if(index(a)<0||index(b)<0||!xs.includes(a.x)||!xs.includes(b.x)||!ys.includes(a.y)||!ys.includes(b.y))throw new Error(`Invalid route endpoints: ${edge.id}`);
   const initial=index(a),goal=index(b), distances=new Map<number,number>([[initial,0]]),previous=new Map<number,number>(),open=new Set([initial]);
   while(open.size) {
     let current=-1,best=Infinity;
@@ -46,7 +47,7 @@ export function routeDiagramEdge(edge:WorkflowEdgeDef,nodes:WorkflowNodeDef[],wi
 export function routeRadialEdge(edge:WorkflowEdgeDef,nodes:WorkflowNodeDef[],width:number,height:number):WorkflowEdgeDef {
   const from=nodes.find(n=>n.id===edge.from),to=nodes.find(n=>n.id===edge.to);
   if(!from||!to) throw new Error(`Unknown radial edge endpoint: ${edge.id}`);
-  const sides:PortSide[]=['left','right','top']; // Below-tile space belongs to the label.
+  const sides:PortSide[]=['left','right']; // Below-tile space belongs to the label.
   const obstacles=nodes.flatMap(n=>{const r=nodeRects(n);return [r.tile,r.label].map(v=>({x:v.x-10,y:v.y-10,width:v.width+20,height:v.height+20}));});
   const stub=(p:{x:number;y:number},side:PortSide)=>({x:p.x+(side==='left'?-24:side==='right'?24:0),y:p.y+(side==='top'?-24:0)});
   const choices:{cost:number;route:WorkflowEdgeDef}[]=[];

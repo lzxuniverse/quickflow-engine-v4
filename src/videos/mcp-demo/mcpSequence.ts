@@ -8,19 +8,19 @@ export const MCP_SEQUENCE_DEMO:ArchitectureWorkflowConfig={
   durationInFrames:1800,fps:30,previewPlaybackRate:.75,sampleLabel:'Illustrative integration · fictional hotel data',narration:narration.segments,
   overviewActors:['you','chatgpt','mcp','hotel','rooms'],
   actors:[
-    {id:'you',label:'You',role:'Ask and approve',subject:'traveler',visual:'user',color:'#35DDF2',pixels:160,position:pos(.10,.59,.18,.54)},
-    {id:'chatgpt',label:'ChatGPT',role:'AI application / host',subject:'chat',visual:'chatgpt',color:'#25E2A3',pixels:178,position:pos(.29,.59,.50,.54),windowAnchor:pos(.30,.30,.26,.28)},
-    {id:'mcp',label:'MCP connection',role:'Standard tool requests and results',subject:'connector',visual:'link',color:'#B176FF',pixels:178,position:pos(.50,.59,.82,.54)},
-    {id:'hotel',label:'Hotel system',role:'Existing hotel API',subject:'hotel',visual:'hotel',color:'#409DFF',pixels:178,position:pos(.80,.59,.82,.78),windowAnchor:pos(.80,.30,.74,.31)},
-    {id:'rooms',label:'Room data',role:'Inventory, rates and dates',subject:'ticket',visual:'room-data',color:'#2DEBA1',pixels:168,position:pos(.80,.81,.30,.78)},
-    {id:'client',label:'MCP client',role:'Inside the AI host',subject:'connector',visual:'client',color:'#35DCE7',pixels:166,position:pos(.34,.59,.50,.54)},
-    {id:'server',label:'MCP server',role:'Exposes supported hotel tools',subject:'connector',visual:'server',color:'#A473FF',pixels:166,position:pos(.56,.59,.82,.54)},
+    {id:'you',narrationAliases:['you', 'your message'],label:'You',role:'Ask and approve',subject:'traveler',visual:'user',color:'#35DDF2',pixels:160,position:pos(.10,.60,.18,.54)},
+    {id:'chatgpt',narrationAliases:['ChatGPT'],label:'ChatGPT',role:'AI application / host',subject:'chat',visual:'chatgpt',color:'#25E2A3',pixels:178,position:pos(.29,.60,.50,.54),windowAnchor:pos(.30,.30,.26,.28)},
+    {id:'mcp',narrationAliases:['MCP', 'MCP connection'],label:'MCP connection',role:'Standard tool requests and results',subject:'connector',visual:'link',color:'#B176FF',pixels:178,position:pos(.50,.60,.82,.54)},
+    {id:'hotel',narrationAliases:['hotel', 'hotel system', 'hotel API'],label:'Hotel system',role:'Existing hotel API',subject:'hotel',visual:'hotel',color:'#409DFF',pixels:178,position:pos(.80,.60,.82,.78),windowAnchor:pos(.80,.30,.74,.31)},
+    {id:'rooms',narrationAliases:['room data', 'rooms', 'inventory', 'availability'],label:'Room data',role:'Inventory, rates and dates',subject:'ticket',visual:'room-data',color:'#2DEBA1',pixels:150,position:pos(.80,.81,.30,.78)},
+    {id:'client',narrationAliases:['client', 'MCP client'],label:'MCP client',role:'Inside the AI host',subject:'connector',visual:'client',color:'#35DCE7',pixels:166,position:pos(.34,.60,.50,.54)},
+    {id:'server',narrationAliases:['server', 'MCP server'],label:'MCP server',role:'Exposes supported hotel tools',subject:'connector',visual:'server',color:'#A473FF',pixels:166,position:pos(.56,.60,.82,.54)},
   ],
   connections:[{from:'you',to:'chatgpt'},{from:'chatgpt',to:'mcp'},{from:'mcp',to:'hotel'},{from:'hotel',to:'rooms'},{from:'chatgpt',to:'client'},{from:'client',to:'server'},{from:'server',to:'hotel'}],
   beats:[
     {id:'hook',start:0,end:180,title:'FROM QUESTION TO REAL DATA',caption:'A real request. A connected system. A real result.',messages:[{from:'you',to:'chatgpt',label:'Ask',detail:'2 guests',at:30,kind:'request',labelPosition:pos(.195,.50,.34,.44)}],platform:{entity:'chatgpt',kind:'chat',prompt:'Can you find and book a hotel for two?',status:'Natural-language request'}},
     {id:'ask',start:180,end:450,title:'YOU ASK IN NATURAL LANGUAGE',caption:'ChatGPT receives your dates, guests and budget.',messages:[{from:'you',to:'chatgpt',label:'Request',detail:'2 guests',at:25,kind:'request',labelPosition:pos(.195,.50,.34,.44)}],platform:{entity:'chatgpt',kind:'chat',prompt:`Find a room for two in Da Nang. ${trip.dates}. Budget: $300 total.`,status:'Trip details ready'}},
-    {id:'check',start:450,end:720,title:'HOW THE REQUEST REACHES THE HOTEL',caption:'The client calls a tool; the server connects to the hotel API.',visibleActors:['chatgpt','client','server','hotel','rooms'],actorPositions:{chatgpt:pos(.12,.59,.18,.54)},messages:[
+    {id:'check',start:450,end:720,title:'HOW THE REQUEST REACHES THE HOTEL',caption:'The client calls a tool; the server connects to the hotel API.',visibleActors:['chatgpt','client','server','hotel','rooms'],actorPositions:{chatgpt:pos(.12,.60,.18,.54)},messages:[
       {from:'chatgpt',to:'client',label:'Select tool',detail:'A supported hotel search',at:10,kind:'request',labelPosition:pos(.23,.43,.34,.44)},
       {from:'client',to:'server',label:'tools/call',detail:'search_rooms(dates, guests)',technical:'MCP request',at:65,kind:'request',labelPosition:pos(.45,.43,.66,.44)},
       {from:'server',to:'hotel',label:'Hotel API',detail:'Check actual availability',at:125,kind:'request',labelPosition:pos(.68,.43,.66,.65)},

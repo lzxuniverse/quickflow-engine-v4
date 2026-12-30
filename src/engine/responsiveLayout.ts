@@ -1,5 +1,5 @@
 import type { MasterDiagramDef, WorkflowSceneDef } from './types';
-import {routeDiagramEdge} from './diagramRouting';
+import {routeRadialEdge} from './diagramRouting';
 
 /** Diagram geometry depends only on its topology and viewport, never on popups. */
 export function layoutWorkflowScene(scene: WorkflowSceneDef, width: number, height: number, overview = false): WorkflowSceneDef {
@@ -26,7 +26,7 @@ export function layoutWorkflowScene(scene: WorkflowSceneDef, width: number, heig
       labelSubfontSize:22,
     };
   });
-  const edges=scene.edges.map(edge=>routeDiagramEdge(edge,nodes,width,height));
+  const edges=scene.edges.map(edge=>routeRadialEdge(edge,nodes,width,height));
   return {...scene,nodes,edges,layoutViewport:{width,height}};
 }
 

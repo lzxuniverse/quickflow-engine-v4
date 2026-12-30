@@ -43,7 +43,7 @@ for (const [width,height] of [[1920,1080],[1080,1920]]) {
       assert(node.x-dims.w/2 >= 0 && node.x+dims.w/2 <= width, `${scene.id}: tile horizontal bounds`);
       assert(node.y-dims.h/2 >= 185 && node.y+dims.h/2 <= height-120, `${scene.id}: tile vertical bounds`);
       assert(node.labelFontSize >= 28, `${scene.id}: readable label size`);
-      assert(getPortPoint(node,'left').x === node.x-dims.w/2);
+      const leftPort=getPortPoint(node,'left');assert(leftPort.x>node.x-dims.w/2&&leftPort.x<node.x&&leftPort.y>node.y,'Port must land on the left plinth sidewall');
       if (node.labelPlacement === 'right') assert(node.x+dims.w/2+18+node.labelWidth <= width);
     }
     for(const a of scene.nodes) for(const b of scene.nodes) {

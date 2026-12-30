@@ -1,11 +1,11 @@
 import React from 'react';
-import type {RadialBeat} from './radialStory';
+import type {ProjectionContent} from './entityProjection';
 import {ProjectionWindowFrame} from './ProjectionWindowFrame';
 import {ProofCrop} from './ProofArtwork';
 import {RoomPreview} from './RoomPreview';
 import {labelLines} from './layoutGeometry';
 
-type PlatformContent=NonNullable<RadialBeat['projection']>;
+type PlatformContent=ProjectionContent&{kind:'chat'|'hotel';entity?:string};
 const Send:React.FC=()=> <span style={{display:'flex',alignItems:'center',justifyContent:'center',width:65,height:42,borderRadius:28,background:'linear-gradient(180deg,#16F8AE,#00996F)',border:'1.5px solid #62FFD3',boxShadow:'inset 0 2px 2px #C1FFE988,0 2px 4px #0006'}}><svg width="31" height="31" viewBox="0 0 24 24"><path d="M3 11L21 3L15 21L11 14L3 11ZM11 14L21 3" fill="#A1FFE1" stroke="#35EFB3" strokeWidth="1.5" strokeLinejoin="round"/></svg></span>;
 const priceStyle:React.CSSProperties={display:'inline-block',padding:'9px 20px',borderRadius:19,background:'linear-gradient(180deg,#2DFF8B,#00DC64)',border:'2px solid #80FFB8',boxShadow:'inset 0 2px 2px #C3FFD988,0 5px 9px #01072088',fontSize:40,lineHeight:1.05,fontWeight:800,color:'#00251E',whiteSpace:'nowrap'};
 

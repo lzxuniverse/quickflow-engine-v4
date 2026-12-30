@@ -1,9 +1,12 @@
+import {subjectIdentityMarks} from './subjectIdentity';
+import {entityProjectionCues} from './entityProjection';
 import type {SequenceWorkflowConfig,SequenceBeat,SequenceActor,ProjectionCue,GraphPoint} from './sequenceWorkflow';
 import type {WorkflowNodeDef} from './types';
 import {routeRadialEdge} from './diagramRouting';
 import {getPortPoint} from './nodeGeometry';
 import {routePolyline} from './orthogonalRoute';
 import {intersects,nodeRects,segmentHitsRect,labelLines} from './layoutGeometry';
+import {subjectPort} from './subjectGeometry';
 import {glassWindowBounds} from './referenceGlass';
 
 type GraphActor=SequenceActor&{x:number;y:number;pixels:number;tileHeight:number};
@@ -14,13 +17,28 @@ function buildGraph(width:number,height:number,config:SequenceWorkflowConfig,bea
   const actors:GraphActor[]=ids.map((id,i)=>{
     const actor=config.actors.find(a=>a.id===id);if(!actor)throw new Error(`Unknown graph actor: ${id}`);
     const point=beat.actorPositions?.[id]?.[key]??actor.position?.[key]??{x:.12+(i%columns)*.76/Math.max(1,columns-1),y:.48+Math.floor(i/columns)*.3/Math.max(1,rows-1)};
-    return {...actor,x:point.x*width,y:point.y*height,pixels:portrait?140:actor.pixels??174,tileHeight:portrait?140:actor.pixels??174};
+    const pixels=portrait?140:actor.pixels??174;
+    const baselineOffset=subjectPort(pixels,pixels,'left').y-pixels/2;
+    return {...actor,identityMarks:subjectIdentityMarks(actor.visual??actor.subject,actor.identityMarks),x:point.x*width,y:point.y*height-baselineOffset,pixels,tileHeight:pixels};
   });
-  const nodes:WorkflowNodeDef[]=actors.map(a=>({id:a.id,x:a.x,y:a.y,icon:'iso-cube',label:a.label,sublabel:a.visual==='client'||a.visual==='server'?a.role:undefined,accent:'cyan',tilePixels:a.pixels,labelPlacement:'below',labelWidth:portrait?230:270,labelFontSize:portrait?29:31,labelSubfontSize:19}));
+  const nodes:WorkflowNodeDef[]=actors.map(a=>({identityMarks:a.identityMarks,id:a.id,x:a.x,y:a.y,icon:'iso-cube',label:a.label,sublabel:a.visual==='client'||a.visual==='server'?a.role:undefined,accent:'cyan',tilePixels:a.pixels,labelPlacement:'below',labelWidth:portrait?230:270,labelFontSize:portrait?29:31,labelSubfontSize:19}));
+  // Center the complete authored graph (including labels), independently of transient popup state.
+  const bounds=nodes.map(n=>nodeRects(n).bounds);
+  const left=Math.min(...bounds.map(r=>r.x)),right=Math.max(...bounds.map(r=>r.x+r.width));
+  const bottom=Math.max(...bounds.map(r=>r.y+r.height));
+  const shiftX=width/2-(left+right)/2,shiftY=Math.min(0,height-(portrait?290:110)-bottom);
+  nodes.forEach(n=>{n.x+=shiftX;n.y+=shiftY;});
+  actors.forEach(a=>{a.x+=shiftX;a.y+=shiftY;if(a.windowAnchor)a.windowAnchor={...a.windowAnchor,[key]:{x:a.windowAnchor[key].x+shiftX/width,y:a.windowAnchor[key].y+shiftY/height}};});
+  const pairRoutes=new Map<string,{x:number;y:number}[]>();
   const route=(from:string,to:string,id:string)=>{
-    const a=nodes.find(n=>n.id===from),b=nodes.find(n=>n.id===to);if(!a||!b)throw new Error(`Unknown visible endpoint: ${from} -> ${to}`);
-    const edge=routeRadialEdge({id,from,to,accent:'cyan',activeRange:[0,1]},nodes,width,height);
-    const points=[getPortPoint(a,edge.fromPort!),...(edge.waypoints??[]),getPortPoint(b,edge.toPort!)];
+    const pair=[from,to].sort(),key=JSON.stringify(pair);
+    let canonical=pairRoutes.get(key);
+    if(!canonical){
+      const a=nodes.find(n=>n.id===pair[0]),b=nodes.find(n=>n.id===pair[1]);if(!a||!b)throw new Error(`Unknown visible endpoints: ${key}`);
+      const edge=routeRadialEdge({id,from:pair[0],to:pair[1],accent:'cyan',activeRange:[0,1]},nodes,width,height);
+      canonical=[getPortPoint(a,edge.fromPort!),...(edge.waypoints??[]),getPortPoint(b,edge.toPort!)];pairRoutes.set(key,canonical);
+    }
+    const points=from===pair[0]?canonical:[...canonical].reverse();
     return {...routePolyline(points),points};
   };
   const connections=(config.connections??[]).filter(c=>ids.includes(c.from)&&ids.includes(c.to)).map((c,i)=>({...c,...route(c.from,c.to,`architecture-${i}`)}));
@@ -30,7 +48,7 @@ function buildGraph(width:number,height:number,config:SequenceWorkflowConfig,bea
     const a=actors.find(n=>n.id===message.from)!,b=actors.find(n=>n.id===message.to)!;
     const aligned=Math.abs(a.y-b.y)<25;
     const labelWidth=aligned?Math.min(portrait?270:330,Math.max(140,Math.abs(a.x-b.x)-(a.pixels+b.pixels)/2-24)):portrait?270:330;
-    const labelX=label?label.x*width:middle.x,labelTop=label?label.y*height:middle.y-75;
+    const labelX=label?label.x*width+shiftX:middle.x,labelTop=label?label.y*height+shiftY:middle.y-75;
     const textHeight=labelLines(message.label,labelWidth-28,portrait?25:26)*(portrait?25:26)*1.25+12+6+labelLines(message.detail,labelWidth,portrait?22:21)*(portrait?22:21)*1.25+(message.technical?27:0);
     return {...message,path,startX:path.points[0].x,endX:path.points.at(-1)!.x,y:path.points[0].y,labelX,labelTop,labelWidth,textBounds:{x:labelX-labelWidth/2,y:labelTop,width:labelWidth,height:textHeight}};
   });
@@ -44,7 +62,7 @@ export function layoutWorkflowGraph(width:number,height:number,config:SequenceWo
   const size=`${width}x${height}`;
   let base=bySize.get(size);if(!base){base=buildGraph(width,height,config,beat);bySize.set(size,base);}
   const {actors,nodes,portrait}=base,key=portrait?'portrait':'landscape';
-  const cues=beat.platforms??(beat.platform?[beat.platform]:[]);
+  const cues=entityProjectionCues(config,beat);
   const activeAt=(time:number)=>{
     const active=new Map<string,ProjectionCue>();
     cues.filter(c=>time>=(c.start??0)&&time<(c.end??beat.end-beat.start)).sort((a,b)=>(a.start??0)-(b.start??0)).forEach(c=>active.set(c.entity,c));
@@ -57,7 +75,9 @@ export function layoutWorkflowGraph(width:number,height:number,config:SequenceWo
       const owner=actors.find(a=>a.id===cue.entity);if(!owner)throw new Error(`Projection owner not visible: ${cue.entity}`);
       const preferred=owner.windowAnchor?.[key]??{x:owner.x/width,y:(owner.y-owner.pixels/2-h/2-60)/height};
       const choices:GraphPoint[]=[];
-      for(const dy of [0,-45,45,-100,100,-180,180])for(const dx of [0,-40,40,-100,100,-200,200])choices.push({x:Math.max(48,Math.min(width-w-48,preferred.x*width-w/2+dx)),y:Math.max(portrait?280:150,Math.min(height-h-260,preferred.y*height-h/2+dy))});
+      for(const dy of [0,-45,45,-100,100,-180,180])for(const dx of [0,-40,40,-100,100,-200,200])choices.push({x:Math.max(48,Math.min(width-w-48,preferred.x*width-w/2+dx)),y:Math.max(portrait?280:125,Math.min(height-h-260,preferred.y*height-h/2+dy))});
+      // Last-resort safe candidates support low/right/internal owners too; identity never selects a slot.
+      for(const x of [preferred.x*width-w/2,48,width-w-48])choices.push({x:Math.max(48,Math.min(width-w-48,x)),y:portrait?280:125});
       const selected=choices.find(p=>{
         const box=glassWindowBounds({...p,width:w,height:h,compact:count>1});
         return !obstacles.some(o=>intersects(box,o,18))&&!placed.some(o=>intersects(box,glassWindowBounds(o),20));

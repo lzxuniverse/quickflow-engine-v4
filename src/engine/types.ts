@@ -1,3 +1,4 @@
+import type {SubjectIdentityMark} from './subjectIdentity';
 import type { AccentTone } from '../theme/quickflowTheme';
 import type { ReviewCue } from '../studio/ReviewCaptions';
 
@@ -37,6 +38,10 @@ export type NodeSizeVariant = 'sm' | 'md' | 'lg' | 'wide' | 'hero' | 'tall' | 'g
 export type NodeShape = 'card' | 'diamond' | 'pill' | 'group';
 
 export interface WorkflowNodeDef {
+  identityMarks?:SubjectIdentityMark[];
+  semanticActor?:string;
+  activationFrame?:number;
+  signalArrivals?:{at:number;side:'left'|'right'|'top'|'bottom'}[];
   id: string;
   label?: string;
   sublabel?: string;
@@ -185,6 +190,7 @@ export interface PortalTarget {
 }
 
 export interface WorkflowSceneDef {
+  activationCues?:{nodeId:string;frame:number}[];
   layoutViewport?: { width: number; height: number };
   id: string;
   frameRange: [number, number];

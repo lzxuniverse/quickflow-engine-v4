@@ -1,14 +1,16 @@
-import type {NarrationSegment} from './types';
+import type {SubjectIdentityMark} from './subjectIdentity';
+import type {NarrationSegment,PlatformMockupKind} from './types';
+import type {ActorProjection,EntityProjectionCue} from './entityProjection';
 import type {RadialBeat,SculptedSubject} from './radialStory';
 import {layoutWorkflowGraph} from './workflowGraphLayout';
 
 export type GraphPoint={x:number;y:number};
 export type OrientationPoints={landscape:GraphPoint;portrait:GraphPoint};
-export interface SequenceActor {id:string;label:string;role:string;subject:SculptedSubject;color:string;visual?:'user'|'chatgpt'|'link'|'hotel'|'room-data'|'client'|'server';position?:OrientationPoints;windowAnchor?:OrientationPoints;pixels?:number}
+export interface SequenceActor {identityMarks?:SubjectIdentityMark[];platform?:PlatformMockupKind;projection?:ActorProjection;narrationAliases?:string[];semanticActor?:string;id:string;label:string;role:string;subject:SculptedSubject;color:string;visual?:'user'|'chatgpt'|'link'|'hotel'|'room-data'|'client'|'server';position?:OrientationPoints;windowAnchor?:OrientationPoints;pixels?:number}
 export interface WorkflowMessage {from:string;to:string;label:string;detail:string;at:number;kind:'request'|'result';labelPosition?:OrientationPoints;technical?:string}
 export interface ArchitectureConnection {from:string;to:string;label?:string}
-export type ProjectionCue=NonNullable<RadialBeat['projection']>&{start?:number;end?:number;summary?:string};
-export interface SequenceBeat {id:string;start:number;end:number;title:string;caption:string;messages:WorkflowMessage[];platform?:ProjectionCue;platforms?:ProjectionCue[];visibleActors?:string[];actorPositions?:Record<string,OrientationPoints>}
+export type ProjectionCue=EntityProjectionCue;
+export interface SequenceBeat {activationCues?:{entity:string;at:number}[];id:string;start:number;end:number;title:string;caption:string;messages:WorkflowMessage[];platform?:ProjectionCue;platforms?:ProjectionCue[];visibleActors?:string[];actorPositions?:Record<string,OrientationPoints>}
 export interface SequenceWorkflowConfig {durationInFrames:number;fps:number;previewPlaybackRate?:number;actors:SequenceActor[];overviewActors?:string[];connections?:ArchitectureConnection[];beats:SequenceBeat[];narration:NarrationSegment[];sampleLabel:string}
 
 export type ArchitectureWorkflowConfig=SequenceWorkflowConfig;

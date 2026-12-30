@@ -1,3 +1,4 @@
+import {subjectIdentityMarks} from './subjectIdentity';
 import { getNodeDims } from './nodeGeometry';
 import type { WorkflowNodeDef } from './types';
 
@@ -17,7 +18,8 @@ export function labelLines(text: string, width: number, fontSize: number) {
 export function nodeRects(node: WorkflowNodeDef): {tile:Rect; label:Rect; bounds:Rect} {
   const {w,h}=getNodeDims(node), font=node.labelFontSize??28, width=node.labelWidth??280;
   const subtitle=node.sublabel ? labelLines(node.sublabel,width,node.labelSubfontSize??22)*(node.labelSubfontSize??22)*1.2+5 : 0;
-  const labelHeight=labelLines(node.label??'',width,font)*font*1.2+subtitle;
+  const identity=subjectIdentityMarks(node.platform,node.identityMarks).length?44:0;
+  const labelHeight=labelLines(node.label??'',width,font)*font*1.2+subtitle+identity;
   const tile={x:node.x-w/2,y:node.y-h/2,width:w,height:h};
   const label=node.labelPlacement==='right'
     ? {x:node.x+w/2+18,y:node.y-labelHeight/2,width,height:labelHeight}

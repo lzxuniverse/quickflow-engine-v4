@@ -5,7 +5,7 @@ import {routeRadialEdge} from './diagramRouting';
 import {getPortPoint,getNodeDims} from './nodeGeometry';
 import {routePolyline} from './orthogonalRoute';
 import {layoutRadialStory,storyCallouts,storyEdges,type RadialBeat,type RadialStoryConfig} from './radialStory';
-import {RadialPlatformWindow} from './RadialPlatformWindow';
+import {EntityPlatformWindow} from './EntityPlatformWindow';
 import {SculptedSubject} from './SculptedSubject';
 
 const clamp={extrapolateLeft:'clamp',extrapolateRight:'clamp'} as const;
@@ -44,7 +44,7 @@ const Diagram:React.FC<{config:RadialStoryConfig;beat:RadialBeat;frame:number;op
         <div style={{position:'absolute',top:pixels+12,left:pixels/2-(node.labelWidth??280)/2,width:node.labelWidth,textAlign:'center',color:active?'#d9e9fa':'#98acc8',fontWeight:650,fontSize:node.labelFontSize,lineHeight:1.2}}>{entity.label}</div>
       </div>;
     })}
-    {projections.map(p=><div key={p.nodeId} data-radial-projection={p.nodeId} style={{position:'absolute',left:p.x,top:p.y,width:p.width,height:p.height,opacity:projectionOpacity,transform:`perspective(1600px) rotateX(${(1-projectionOpacity)*7}deg) translateY(${(1-projectionOpacity)*20}px)`,transformOrigin:`${p.anchorX-p.x}px ${p.anchorY-p.y}px`}}><RadialPlatformWindow projection={beat.projection!} elapsed={elapsed*270/(beat.end-beat.start)} portrait={portrait}/></div>)}
+    {projections.map(p=><div key={p.nodeId} data-radial-projection={p.nodeId} style={{position:'absolute',left:p.x,top:p.y,width:p.width,height:p.height,opacity:projectionOpacity,transform:`perspective(1600px) rotateX(${(1-projectionOpacity)*7}deg) translateY(${(1-projectionOpacity)*20}px)`,transformOrigin:`${p.anchorX-p.x}px ${p.anchorY-p.y}px`}}><EntityPlatformWindow cue={beat.projection!} elapsed={elapsed*270/(beat.end-beat.start)} portrait={portrait} width={p.width} height={p.height}/></div>)}
   </AbsoluteFill>;
 };
 

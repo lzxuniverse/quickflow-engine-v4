@@ -29,7 +29,7 @@ for(const [i,beat] of config.beats.entries()){
     assert.equal(connections.length,(config.connections??[]).filter(c=>actors.some(a=>a.id===c.from)&&actors.some(a=>a.id===c.to)).length,'No implicit adjacency edges');
     for(const message of rows){assert(message.at>=0&&message.at+50<=beat.end-beat.start);assert(message.detail&&message.label);assert(message.path.d.startsWith('M '));nodes.forEach(n=>{const r=nodeRects(n);[r.tile,r.label].forEach(box=>assert(!intersects(message.textBounds,box),`${beat.id}: workflow annotation overlaps architecture`));});
       for(let j=1;j<message.path.points.length;j++){
-        const a=message.path.points[j-1],b=message.path.points[j];assert(a.x===b.x||a.y===b.y);
+        const a=message.path.points[j-1],b=message.path.points[j];assert(a.x===b.x||a.y===b.y,JSON.stringify({beat:beat.id,a,b,route:message.path.points}));
         nodes.filter(n=>n.id!==message.from&&n.id!==message.to).forEach(n=>{const r=nodeRects(n);[r.tile,r.label].forEach(box=>assert(!segmentHitsRect(a,b,box),`${beat.id}: path through actor/label`));});
       }routes++;
     }
@@ -49,7 +49,7 @@ assert(config.beats.find(b=>b.id==='reserve').start>=config.beats.find(b=>b.id==
 const seven={...technical,visibleActors:config.actors.map(a=>a.id),messages:[],actorPositions:undefined,platform:undefined,platforms:[]};
 const expanded={...config,connections:[],actors:config.actors.map((a,i)=>({...a,position:{landscape:{x:.10+(i%4)*.24,y:i<4?.45:.75},portrait:{x:.18+(i%3)*.32,y:.35+Math.floor(i/3)*.20}}}))};
 for(const [w,h] of [[1920,1080],[1080,1920]]){const g=sequenceGeometry(w,h,expanded,seven);assert.equal(g.actors.length,7);g.nodes.forEach((a,i)=>g.nodes.slice(i+1).forEach(b=>assert(!intersects(nodeRects(a).bounds,nodeRects(b).bounds,8),'Seven-node authored layout fits without a cap')));}
-for(const actor of config.actors){const markup=renderToStaticMarkup(React.createElement(WorkflowSubjectTile,{actor,active:false,width:174,height:174}));assert(markup.includes('data-subject-style="proof-v1"'));assert(!markup.includes('#FFFFFF'));assert(markup.includes('data-proof-artwork='));}
+for(const actor of config.actors){const markup=renderToStaticMarkup(React.createElement(WorkflowSubjectTile,{actor,active:false,width:174,height:174}));assert(markup.includes('data-subject-style="isometric-plinth"'));assert(!markup.includes('#FFFFFF'));assert(markup.includes('data-engine-platform="layered-isometric"'));assert(markup.includes('data-subject-artwork='));}
 for(const cue of projectionCues(config.beats.find(b=>b.id==='options')))for(const density of ['full','compact','mini']){
   const markup=renderToStaticMarkup(React.createElement(RadialPlatformWindow,{projection:cue,elapsed:100,portrait:false,density,summary:cue.summary}));assert(markup.includes(cue.kind==='chat'?'ChatGPT':'Room availability'));assert(markup.includes(cue.kind==='hotel'?'$80/night':'$240'));assert(!markup.includes('Checking the request'));assert(markup.includes('data-platform-window-design="proof-v2"'));assert(markup.includes(cue.kind==='chat'?'Message ChatGPT...':'Warm hotel room'));assert(!markup.includes('Trip details ready'));
 }
