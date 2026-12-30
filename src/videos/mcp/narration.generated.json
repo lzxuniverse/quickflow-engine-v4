@@ -1,0 +1,1640 @@
+{
+  "compositionId": "McpHowItWorks",
+  "voice": "en-US-GuyNeural",
+  "fps": 30,
+  "segments": [
+    {
+      "id": "01-problem",
+      "startFrame": 15,
+      "windowFrames": 840,
+      "text": "Before Model Context Protocol, connecting AI models to real-world tools meant writing custom glue code for every single pair. Five AI apps talking to ten databases or APIs required fifty fragile integrations. Model Context Protocol, or MCP, replaces that tangled web with one open, universal standard, much like USB-C for AI.",
+      "asset": "audio/mcp/01-problem.mp3",
+      "voice": "en-US-GuyNeural",
+      "rate": "+0%",
+      "audioDurationSeconds": 21.96,
+      "sha256": "04d10d4959dccbf202085c9d80cf1a077d97ea55789b94f5cc18303751cb9b46",
+      "words": [
+        {
+          "text": "Before",
+          "startSeconds": 0.1,
+          "endSeconds": 0.42500000000000004
+        },
+        {
+          "text": "Model",
+          "startSeconds": 0.4375,
+          "endSeconds": 0.7375
+        },
+        {
+          "text": "Context",
+          "startSeconds": 0.7625,
+          "endSeconds": 1.2625
+        },
+        {
+          "text": "Protocol",
+          "startSeconds": 1.2875,
+          "endSeconds": 1.875
+        },
+        {
+          "text": "connecting",
+          "startSeconds": 2.075,
+          "endSeconds": 2.5250000000000004
+        },
+        {
+          "text": "AI",
+          "startSeconds": 2.5375,
+          "endSeconds": 2.75
+        },
+        {
+          "text": "models",
+          "startSeconds": 2.7625,
+          "endSeconds": 3.1375
+        },
+        {
+          "text": "to",
+          "startSeconds": 3.1625,
+          "endSeconds": 3.2625
+        },
+        {
+          "text": "real-world",
+          "startSeconds": 3.2875,
+          "endSeconds": 3.775
+        },
+        {
+          "text": "tools",
+          "startSeconds": 3.8,
+          "endSeconds": 4.1375
+        },
+        {
+          "text": "meant",
+          "startSeconds": 4.1625,
+          "endSeconds": 4.387499999999999
+        },
+        {
+          "text": "writing",
+          "startSeconds": 4.4,
+          "endSeconds": 4.6875
+        },
+        {
+          "text": "custom",
+          "startSeconds": 4.7125,
+          "endSeconds": 5.0875
+        },
+        {
+          "text": "glue",
+          "startSeconds": 5.1125,
+          "endSeconds": 5.3125
+        },
+        {
+          "text": "code",
+          "startSeconds": 5.325,
+          "endSeconds": 5.55
+        },
+        {
+          "text": "for",
+          "startSeconds": 5.575,
+          "endSeconds": 5.7625
+        },
+        {
+          "text": "every",
+          "startSeconds": 5.7875,
+          "endSeconds": 6.012499999999999
+        },
+        {
+          "text": "single",
+          "startSeconds": 6.0375,
+          "endSeconds": 6.324999999999999
+        },
+        {
+          "text": "pair",
+          "startSeconds": 6.35,
+          "endSeconds": 6.725
+        },
+        {
+          "text": "Five",
+          "startSeconds": 7.6125,
+          "endSeconds": 7.95
+        },
+        {
+          "text": "AI",
+          "startSeconds": 7.9625,
+          "endSeconds": 8.1875
+        },
+        {
+          "text": "apps",
+          "startSeconds": 8.2125,
+          "endSeconds": 8.4375
+        },
+        {
+          "text": "talking",
+          "startSeconds": 8.45,
+          "endSeconds": 8.737499999999999
+        },
+        {
+          "text": "to",
+          "startSeconds": 8.75,
+          "endSeconds": 8.8375
+        },
+        {
+          "text": "ten",
+          "startSeconds": 8.8625,
+          "endSeconds": 9.100000000000001
+        },
+        {
+          "text": "databases",
+          "startSeconds": 9.125,
+          "endSeconds": 9.75
+        },
+        {
+          "text": "or",
+          "startSeconds": 9.775,
+          "endSeconds": 9.9
+        },
+        {
+          "text": "APIs",
+          "startSeconds": 9.925,
+          "endSeconds": 10.4625
+        },
+        {
+          "text": "required",
+          "startSeconds": 10.4875,
+          "endSeconds": 10.925
+        },
+        {
+          "text": "fifty",
+          "startSeconds": 10.95,
+          "endSeconds": 11.274999999999999
+        },
+        {
+          "text": "fragile",
+          "startSeconds": 11.3,
+          "endSeconds": 11.7125
+        },
+        {
+          "text": "integrations",
+          "startSeconds": 11.7375,
+          "endSeconds": 12.4875
+        },
+        {
+          "text": "Model",
+          "startSeconds": 13.375,
+          "endSeconds": 13.75
+        },
+        {
+          "text": "Context",
+          "startSeconds": 13.775,
+          "endSeconds": 14.275
+        },
+        {
+          "text": "Protocol",
+          "startSeconds": 14.3,
+          "endSeconds": 14.8625
+        },
+        {
+          "text": "or",
+          "startSeconds": 15.025,
+          "endSeconds": 15.15
+        },
+        {
+          "text": "MCP",
+          "startSeconds": 15.175,
+          "endSeconds": 15.7125
+        },
+        {
+          "text": "replaces",
+          "startSeconds": 15.975,
+          "endSeconds": 16.4625
+        },
+        {
+          "text": "that",
+          "startSeconds": 16.4875,
+          "endSeconds": 16.625
+        },
+        {
+          "text": "tangled",
+          "startSeconds": 16.65,
+          "endSeconds": 17.025
+        },
+        {
+          "text": "web",
+          "startSeconds": 17.05,
+          "endSeconds": 17.25
+        },
+        {
+          "text": "with",
+          "startSeconds": 17.275,
+          "endSeconds": 17.4
+        },
+        {
+          "text": "one",
+          "startSeconds": 17.425,
+          "endSeconds": 17.6125
+        },
+        {
+          "text": "open",
+          "startSeconds": 17.6375,
+          "endSeconds": 17.925
+        },
+        {
+          "text": "universal",
+          "startSeconds": 18.1,
+          "endSeconds": 18.650000000000002
+        },
+        {
+          "text": "standard",
+          "startSeconds": 18.675,
+          "endSeconds": 19.1125
+        },
+        {
+          "text": "much",
+          "startSeconds": 19.2875,
+          "endSeconds": 19.5
+        },
+        {
+          "text": "like",
+          "startSeconds": 19.5125,
+          "endSeconds": 19.6875
+        },
+        {
+          "text": "USB-C",
+          "startSeconds": 19.7125,
+          "endSeconds": 20.375
+        },
+        {
+          "text": "for",
+          "startSeconds": 20.4,
+          "endSeconds": 20.5875
+        },
+        {
+          "text": "AI",
+          "startSeconds": 20.6125,
+          "endSeconds": 21.0625
+        }
+      ]
+    },
+    {
+      "id": "02-architecture",
+      "startFrame": 870,
+      "windowFrames": 900,
+      "text": "MCP splits the system into three clean roles. First is the MCP Host, the AI app you use every day, like Claude, Cursor, or an IDE. Inside the Host lives an MCP Client, which maintains a dedicated one-to-one connection to an MCP Server. Each MCP Server is a lightweight adapter wrapping a real tool, like GitHub, PostgreSQL, or Shopify.",
+      "asset": "audio/mcp/02-architecture.mp3",
+      "voice": "en-US-GuyNeural",
+      "rate": "+0%",
+      "audioDurationSeconds": 24.336,
+      "sha256": "8ac232f715892f91750c83b8145893c0a4eb0011a92dd23adf53df19a8a5c608",
+      "words": [
+        {
+          "text": "MCP",
+          "startSeconds": 0.1,
+          "endSeconds": 0.775
+        },
+        {
+          "text": "splits",
+          "startSeconds": 0.7875,
+          "endSeconds": 1.1625
+        },
+        {
+          "text": "the",
+          "startSeconds": 1.1875,
+          "endSeconds": 1.3125
+        },
+        {
+          "text": "system",
+          "startSeconds": 1.3375,
+          "endSeconds": 1.7374999999999998
+        },
+        {
+          "text": "into",
+          "startSeconds": 1.7625,
+          "endSeconds": 1.9625
+        },
+        {
+          "text": "three",
+          "startSeconds": 1.9875,
+          "endSeconds": 2.25
+        },
+        {
+          "text": "clean",
+          "startSeconds": 2.275,
+          "endSeconds": 2.55
+        },
+        {
+          "text": "roles",
+          "startSeconds": 2.575,
+          "endSeconds": 3.0375
+        },
+        {
+          "text": "First",
+          "startSeconds": 3.925,
+          "endSeconds": 4.3
+        },
+        {
+          "text": "is",
+          "startSeconds": 4.325,
+          "endSeconds": 4.425
+        },
+        {
+          "text": "the",
+          "startSeconds": 4.45,
+          "endSeconds": 4.5375000000000005
+        },
+        {
+          "text": "MCP",
+          "startSeconds": 4.55,
+          "endSeconds": 5.075
+        },
+        {
+          "text": "Host",
+          "startSeconds": 5.1,
+          "endSeconds": 5.449999999999999
+        },
+        {
+          "text": "the",
+          "startSeconds": 5.6625,
+          "endSeconds": 5.7749999999999995
+        },
+        {
+          "text": "AI",
+          "startSeconds": 5.8,
+          "endSeconds": 6.0874999999999995
+        },
+        {
+          "text": "app",
+          "startSeconds": 6.1125,
+          "endSeconds": 6.2375
+        },
+        {
+          "text": "you",
+          "startSeconds": 6.25,
+          "endSeconds": 6.35
+        },
+        {
+          "text": "use",
+          "startSeconds": 6.375,
+          "endSeconds": 6.575
+        },
+        {
+          "text": "every",
+          "startSeconds": 6.6,
+          "endSeconds": 6.8
+        },
+        {
+          "text": "day",
+          "startSeconds": 6.8125,
+          "endSeconds": 7.0625
+        },
+        {
+          "text": "like",
+          "startSeconds": 7.2875,
+          "endSeconds": 7.425
+        },
+        {
+          "text": "Claude",
+          "startSeconds": 7.45,
+          "endSeconds": 7.8375
+        },
+        {
+          "text": "Cursor",
+          "startSeconds": 7.9375,
+          "endSeconds": 8.3625
+        },
+        {
+          "text": "or",
+          "startSeconds": 8.525,
+          "endSeconds": 8.6625
+        },
+        {
+          "text": "an",
+          "startSeconds": 8.6875,
+          "endSeconds": 8.7625
+        },
+        {
+          "text": "IDE",
+          "startSeconds": 8.775,
+          "endSeconds": 9.3
+        },
+        {
+          "text": "Inside",
+          "startSeconds": 10.1875,
+          "endSeconds": 10.6625
+        },
+        {
+          "text": "the",
+          "startSeconds": 10.6875,
+          "endSeconds": 10.7625
+        },
+        {
+          "text": "Host",
+          "startSeconds": 10.7875,
+          "endSeconds": 11.1
+        },
+        {
+          "text": "lives",
+          "startSeconds": 11.125,
+          "endSeconds": 11.3375
+        },
+        {
+          "text": "an",
+          "startSeconds": 11.3625,
+          "endSeconds": 11.4625
+        },
+        {
+          "text": "MCP",
+          "startSeconds": 11.4875,
+          "endSeconds": 11.950000000000001
+        },
+        {
+          "text": "Client",
+          "startSeconds": 11.975,
+          "endSeconds": 12.4
+        },
+        {
+          "text": "which",
+          "startSeconds": 12.675,
+          "endSeconds": 12.8625
+        },
+        {
+          "text": "maintains",
+          "startSeconds": 12.8875,
+          "endSeconds": 13.3875
+        },
+        {
+          "text": "a",
+          "startSeconds": 13.4,
+          "endSeconds": 13.475
+        },
+        {
+          "text": "dedicated",
+          "startSeconds": 13.4875,
+          "endSeconds": 14.05
+        },
+        {
+          "text": "one-to-one",
+          "startSeconds": 14.075,
+          "endSeconds": 14.549999999999999
+        },
+        {
+          "text": "connection",
+          "startSeconds": 14.575,
+          "endSeconds": 15.075
+        },
+        {
+          "text": "to",
+          "startSeconds": 15.1,
+          "endSeconds": 15.225
+        },
+        {
+          "text": "an",
+          "startSeconds": 15.25,
+          "endSeconds": 15.3375
+        },
+        {
+          "text": "MCP",
+          "startSeconds": 15.3625,
+          "endSeconds": 15.875
+        },
+        {
+          "text": "Server",
+          "startSeconds": 15.9,
+          "endSeconds": 16.4
+        },
+        {
+          "text": "Each",
+          "startSeconds": 17.2875,
+          "endSeconds": 17.5375
+        },
+        {
+          "text": "MCP",
+          "startSeconds": 17.5625,
+          "endSeconds": 18.0625
+        },
+        {
+          "text": "Server",
+          "startSeconds": 18.0875,
+          "endSeconds": 18.4625
+        },
+        {
+          "text": "is",
+          "startSeconds": 18.4875,
+          "endSeconds": 18.587500000000002
+        },
+        {
+          "text": "a",
+          "startSeconds": 18.6125,
+          "endSeconds": 18.675
+        },
+        {
+          "text": "lightweight",
+          "startSeconds": 18.7,
+          "endSeconds": 19.1125
+        },
+        {
+          "text": "adapter",
+          "startSeconds": 19.1375,
+          "endSeconds": 19.5625
+        },
+        {
+          "text": "wrapping",
+          "startSeconds": 19.5875,
+          "endSeconds": 19.924999999999997
+        },
+        {
+          "text": "a",
+          "startSeconds": 19.9375,
+          "endSeconds": 20.0
+        },
+        {
+          "text": "real",
+          "startSeconds": 20.025,
+          "endSeconds": 20.25
+        },
+        {
+          "text": "tool",
+          "startSeconds": 20.275,
+          "endSeconds": 20.5625
+        },
+        {
+          "text": "like",
+          "startSeconds": 20.8,
+          "endSeconds": 20.962500000000002
+        },
+        {
+          "text": "GitHub",
+          "startSeconds": 20.9875,
+          "endSeconds": 21.4125
+        },
+        {
+          "text": "PostgreSQL",
+          "startSeconds": 21.5625,
+          "endSeconds": 22.4875
+        },
+        {
+          "text": "or",
+          "startSeconds": 22.675,
+          "endSeconds": 22.775000000000002
+        },
+        {
+          "text": "Shopify",
+          "startSeconds": 22.8,
+          "endSeconds": 23.45
+        }
+      ]
+    },
+    {
+      "id": "03-handshake",
+      "startFrame": 1790,
+      "windowFrames": 900,
+      "text": "How do they actually talk? Every message uses JSON-RPC 2.0 over a transport layer: standard input-output for fast local tools, or Streamable HTTP for remote cloud servers. When a session starts, the Client sends an initialize request. Both sides exchange protocol versions and negotiate capabilities before any data moves.",
+      "asset": "audio/mcp/03-handshake.mp3",
+      "voice": "en-US-GuyNeural",
+      "rate": "+0%",
+      "audioDurationSeconds": 22.608,
+      "sha256": "c9199c11bcb091c6a1dcbcebc673060156e711163cdcaed72f2527d82f24b0db",
+      "words": [
+        {
+          "text": "How",
+          "startSeconds": 0.1,
+          "endSeconds": 0.275
+        },
+        {
+          "text": "do",
+          "startSeconds": 0.3,
+          "endSeconds": 0.4
+        },
+        {
+          "text": "they",
+          "startSeconds": 0.425,
+          "endSeconds": 0.55
+        },
+        {
+          "text": "actually",
+          "startSeconds": 0.575,
+          "endSeconds": 1.0499999999999998
+        },
+        {
+          "text": "talk",
+          "startSeconds": 1.075,
+          "endSeconds": 1.525
+        },
+        {
+          "text": "Every",
+          "startSeconds": 2.4,
+          "endSeconds": 2.675
+        },
+        {
+          "text": "message",
+          "startSeconds": 2.6875,
+          "endSeconds": 3.025
+        },
+        {
+          "text": "uses",
+          "startSeconds": 3.05,
+          "endSeconds": 3.375
+        },
+        {
+          "text": "JSON-RPC",
+          "startSeconds": 3.4,
+          "endSeconds": 4.3125
+        },
+        {
+          "text": "2.0",
+          "startSeconds": 4.3375,
+          "endSeconds": 5.1375
+        },
+        {
+          "text": "over",
+          "startSeconds": 5.1625,
+          "endSeconds": 5.375
+        },
+        {
+          "text": "a",
+          "startSeconds": 5.3875,
+          "endSeconds": 5.425
+        },
+        {
+          "text": "transport",
+          "startSeconds": 5.45,
+          "endSeconds": 5.9875
+        },
+        {
+          "text": "layer",
+          "startSeconds": 6.0125,
+          "endSeconds": 6.2875000000000005
+        },
+        {
+          "text": "standard",
+          "startSeconds": 6.5625,
+          "endSeconds": 6.975
+        },
+        {
+          "text": "input-output",
+          "startSeconds": 7.0,
+          "endSeconds": 7.625
+        },
+        {
+          "text": "for",
+          "startSeconds": 7.65,
+          "endSeconds": 7.7875000000000005
+        },
+        {
+          "text": "fast",
+          "startSeconds": 7.8,
+          "endSeconds": 8.125
+        },
+        {
+          "text": "local",
+          "startSeconds": 8.15,
+          "endSeconds": 8.450000000000001
+        },
+        {
+          "text": "tools",
+          "startSeconds": 8.475,
+          "endSeconds": 8.825
+        },
+        {
+          "text": "or",
+          "startSeconds": 9.025,
+          "endSeconds": 9.1625
+        },
+        {
+          "text": "Streamable",
+          "startSeconds": 9.175,
+          "endSeconds": 9.700000000000001
+        },
+        {
+          "text": "HTTP",
+          "startSeconds": 9.725,
+          "endSeconds": 10.4625
+        },
+        {
+          "text": "for",
+          "startSeconds": 10.475,
+          "endSeconds": 10.625
+        },
+        {
+          "text": "remote",
+          "startSeconds": 10.6375,
+          "endSeconds": 10.95
+        },
+        {
+          "text": "cloud",
+          "startSeconds": 10.975,
+          "endSeconds": 11.237499999999999
+        },
+        {
+          "text": "servers",
+          "startSeconds": 11.2625,
+          "endSeconds": 11.75
+        },
+        {
+          "text": "When",
+          "startSeconds": 12.6375,
+          "endSeconds": 12.825
+        },
+        {
+          "text": "a",
+          "startSeconds": 12.85,
+          "endSeconds": 12.9125
+        },
+        {
+          "text": "session",
+          "startSeconds": 12.9375,
+          "endSeconds": 13.2875
+        },
+        {
+          "text": "starts",
+          "startSeconds": 13.3125,
+          "endSeconds": 13.7
+        },
+        {
+          "text": "the",
+          "startSeconds": 13.9,
+          "endSeconds": 14.025
+        },
+        {
+          "text": "Client",
+          "startSeconds": 14.05,
+          "endSeconds": 14.4
+        },
+        {
+          "text": "sends",
+          "startSeconds": 14.425,
+          "endSeconds": 14.7125
+        },
+        {
+          "text": "an",
+          "startSeconds": 14.7375,
+          "endSeconds": 14.825000000000001
+        },
+        {
+          "text": "initialize",
+          "startSeconds": 14.85,
+          "endSeconds": 15.4375
+        },
+        {
+          "text": "request",
+          "startSeconds": 15.45,
+          "endSeconds": 16.05
+        },
+        {
+          "text": "Both",
+          "startSeconds": 16.9375,
+          "endSeconds": 17.1875
+        },
+        {
+          "text": "sides",
+          "startSeconds": 17.2125,
+          "endSeconds": 17.5
+        },
+        {
+          "text": "exchange",
+          "startSeconds": 17.525,
+          "endSeconds": 17.95
+        },
+        {
+          "text": "protocol",
+          "startSeconds": 17.9625,
+          "endSeconds": 18.487499999999997
+        },
+        {
+          "text": "versions",
+          "startSeconds": 18.5125,
+          "endSeconds": 18.9375
+        },
+        {
+          "text": "and",
+          "startSeconds": 18.9625,
+          "endSeconds": 19.0625
+        },
+        {
+          "text": "negotiate",
+          "startSeconds": 19.0875,
+          "endSeconds": 19.65
+        },
+        {
+          "text": "capabilities",
+          "startSeconds": 19.675,
+          "endSeconds": 20.4125
+        },
+        {
+          "text": "before",
+          "startSeconds": 20.4375,
+          "endSeconds": 20.7875
+        },
+        {
+          "text": "any",
+          "startSeconds": 20.8,
+          "endSeconds": 21.0
+        },
+        {
+          "text": "data",
+          "startSeconds": 21.025,
+          "endSeconds": 21.299999999999997
+        },
+        {
+          "text": "moves",
+          "startSeconds": 21.3125,
+          "endSeconds": 21.7125
+        }
+      ]
+    },
+    {
+      "id": "04-discovery",
+      "startFrame": 2710,
+      "windowFrames": 900,
+      "text": "Next comes discovery. The Client queries tools/list, resources/list, and prompts/list from each connected server. Servers respond with structured JSON schemas describing their functions, read-only data sources, and reusable templates. The Host injects these schemas into the language model's context so the AI knows exactly what it can do.",
+      "asset": "audio/mcp/04-discovery.mp3",
+      "voice": "en-US-GuyNeural",
+      "rate": "+0%",
+      "audioDurationSeconds": 22.8,
+      "sha256": "3a8269fad552362b1ffe62395409cdeced35729d4227960f8d9cc5a3ca09704c",
+      "words": [
+        {
+          "text": "Next",
+          "startSeconds": 0.1,
+          "endSeconds": 0.525
+        },
+        {
+          "text": "comes",
+          "startSeconds": 0.55,
+          "endSeconds": 0.8250000000000001
+        },
+        {
+          "text": "discovery",
+          "startSeconds": 0.85,
+          "endSeconds": 1.625
+        },
+        {
+          "text": "The",
+          "startSeconds": 2.5125,
+          "endSeconds": 2.6375
+        },
+        {
+          "text": "Client",
+          "startSeconds": 2.6625,
+          "endSeconds": 2.9625
+        },
+        {
+          "text": "queries",
+          "startSeconds": 2.9875,
+          "endSeconds": 3.3625
+        },
+        {
+          "text": "tools",
+          "startSeconds": 3.3875,
+          "endSeconds": 3.6875
+        },
+        {
+          "text": "/",
+          "startSeconds": 3.7125,
+          "endSeconds": 4.0125
+        },
+        {
+          "text": "list",
+          "startSeconds": 4.0375,
+          "endSeconds": 4.35
+        },
+        {
+          "text": "resources",
+          "startSeconds": 4.525,
+          "endSeconds": 5.0125
+        },
+        {
+          "text": "/",
+          "startSeconds": 5.0375,
+          "endSeconds": 5.3374999999999995
+        },
+        {
+          "text": "list",
+          "startSeconds": 5.3625,
+          "endSeconds": 5.675
+        },
+        {
+          "text": "and",
+          "startSeconds": 5.9,
+          "endSeconds": 6.0125
+        },
+        {
+          "text": "prompts",
+          "startSeconds": 6.0375,
+          "endSeconds": 6.35
+        },
+        {
+          "text": "/",
+          "startSeconds": 6.375,
+          "endSeconds": 6.675
+        },
+        {
+          "text": "list",
+          "startSeconds": 6.7,
+          "endSeconds": 6.925
+        },
+        {
+          "text": "from",
+          "startSeconds": 6.95,
+          "endSeconds": 7.1125
+        },
+        {
+          "text": "each",
+          "startSeconds": 7.1375,
+          "endSeconds": 7.275
+        },
+        {
+          "text": "connected",
+          "startSeconds": 7.2875,
+          "endSeconds": 7.7124999999999995
+        },
+        {
+          "text": "server",
+          "startSeconds": 7.7375,
+          "endSeconds": 8.2
+        },
+        {
+          "text": "Servers",
+          "startSeconds": 9.0875,
+          "endSeconds": 9.6
+        },
+        {
+          "text": "respond",
+          "startSeconds": 9.625,
+          "endSeconds": 10.05
+        },
+        {
+          "text": "with",
+          "startSeconds": 10.0625,
+          "endSeconds": 10.2
+        },
+        {
+          "text": "structured",
+          "startSeconds": 10.2125,
+          "endSeconds": 10.6875
+        },
+        {
+          "text": "JSON",
+          "startSeconds": 10.7125,
+          "endSeconds": 11.1625
+        },
+        {
+          "text": "schemas",
+          "startSeconds": 11.1875,
+          "endSeconds": 11.6125
+        },
+        {
+          "text": "describing",
+          "startSeconds": 11.625,
+          "endSeconds": 12.1625
+        },
+        {
+          "text": "their",
+          "startSeconds": 12.1875,
+          "endSeconds": 12.325
+        },
+        {
+          "text": "functions",
+          "startSeconds": 12.3375,
+          "endSeconds": 12.8125
+        },
+        {
+          "text": "read-only",
+          "startSeconds": 13.0875,
+          "endSeconds": 13.512500000000001
+        },
+        {
+          "text": "data",
+          "startSeconds": 13.525,
+          "endSeconds": 13.8
+        },
+        {
+          "text": "sources",
+          "startSeconds": 13.825,
+          "endSeconds": 14.274999999999999
+        },
+        {
+          "text": "and",
+          "startSeconds": 14.5,
+          "endSeconds": 14.675
+        },
+        {
+          "text": "reusable",
+          "startSeconds": 14.7,
+          "endSeconds": 15.237499999999999
+        },
+        {
+          "text": "templates",
+          "startSeconds": 15.2625,
+          "endSeconds": 15.825
+        },
+        {
+          "text": "The",
+          "startSeconds": 16.6875,
+          "endSeconds": 16.8125
+        },
+        {
+          "text": "Host",
+          "startSeconds": 16.8375,
+          "endSeconds": 17.125
+        },
+        {
+          "text": "injects",
+          "startSeconds": 17.15,
+          "endSeconds": 17.525
+        },
+        {
+          "text": "these",
+          "startSeconds": 17.55,
+          "endSeconds": 17.7375
+        },
+        {
+          "text": "schemas",
+          "startSeconds": 17.7625,
+          "endSeconds": 18.175
+        },
+        {
+          "text": "into",
+          "startSeconds": 18.2,
+          "endSeconds": 18.3625
+        },
+        {
+          "text": "the",
+          "startSeconds": 18.3875,
+          "endSeconds": 18.5
+        },
+        {
+          "text": "language",
+          "startSeconds": 18.525,
+          "endSeconds": 18.912499999999998
+        },
+        {
+          "text": "model's",
+          "startSeconds": 18.9375,
+          "endSeconds": 19.3
+        },
+        {
+          "text": "context",
+          "startSeconds": 19.325,
+          "endSeconds": 19.849999999999998
+        },
+        {
+          "text": "so",
+          "startSeconds": 19.8625,
+          "endSeconds": 19.962500000000002
+        },
+        {
+          "text": "the",
+          "startSeconds": 19.9875,
+          "endSeconds": 20.1
+        },
+        {
+          "text": "AI",
+          "startSeconds": 20.1125,
+          "endSeconds": 20.375
+        },
+        {
+          "text": "knows",
+          "startSeconds": 20.4,
+          "endSeconds": 20.65
+        },
+        {
+          "text": "exactly",
+          "startSeconds": 20.675,
+          "endSeconds": 21.175
+        },
+        {
+          "text": "what",
+          "startSeconds": 21.2,
+          "endSeconds": 21.3375
+        },
+        {
+          "text": "it",
+          "startSeconds": 21.35,
+          "endSeconds": 21.425
+        },
+        {
+          "text": "can",
+          "startSeconds": 21.45,
+          "endSeconds": 21.575
+        },
+        {
+          "text": "do",
+          "startSeconds": 21.6,
+          "endSeconds": 21.900000000000002
+        }
+      ]
+    },
+    {
+      "id": "05-execution",
+      "startFrame": 3630,
+      "windowFrames": 930,
+      "text": "Now watch a live request in action. You ask the Host to check open pull requests and log them to your database. The model selects a tool call. The Client sends tools/call over JSON-RPC. A permission gate verifies user approval, then the GitHub server fetches live PRs and the PostgreSQL server writes the record.",
+      "asset": "audio/mcp/05-execution.mp3",
+      "voice": "en-US-GuyNeural",
+      "rate": "+0%",
+      "audioDurationSeconds": 22.08,
+      "sha256": "556b55cf14e3a6561d4d7242f0cf01b197fe90e7ef5e827852e8e272c38115da",
+      "words": [
+        {
+          "text": "Now",
+          "startSeconds": 0.1,
+          "endSeconds": 0.325
+        },
+        {
+          "text": "watch",
+          "startSeconds": 0.3375,
+          "endSeconds": 0.575
+        },
+        {
+          "text": "a",
+          "startSeconds": 0.5875,
+          "endSeconds": 0.65
+        },
+        {
+          "text": "live",
+          "startSeconds": 0.675,
+          "endSeconds": 0.9750000000000001
+        },
+        {
+          "text": "request",
+          "startSeconds": 0.9875,
+          "endSeconds": 1.425
+        },
+        {
+          "text": "in",
+          "startSeconds": 1.45,
+          "endSeconds": 1.5374999999999999
+        },
+        {
+          "text": "action",
+          "startSeconds": 1.5625,
+          "endSeconds": 1.9875
+        },
+        {
+          "text": "You",
+          "startSeconds": 2.875,
+          "endSeconds": 3.0875
+        },
+        {
+          "text": "ask",
+          "startSeconds": 3.1,
+          "endSeconds": 3.3125
+        },
+        {
+          "text": "the",
+          "startSeconds": 3.3375,
+          "endSeconds": 3.4375
+        },
+        {
+          "text": "Host",
+          "startSeconds": 3.4625,
+          "endSeconds": 3.75
+        },
+        {
+          "text": "to",
+          "startSeconds": 3.775,
+          "endSeconds": 3.8625
+        },
+        {
+          "text": "check",
+          "startSeconds": 3.875,
+          "endSeconds": 4.1375
+        },
+        {
+          "text": "open",
+          "startSeconds": 4.1625,
+          "endSeconds": 4.4375
+        },
+        {
+          "text": "pull",
+          "startSeconds": 4.4625,
+          "endSeconds": 4.675000000000001
+        },
+        {
+          "text": "requests",
+          "startSeconds": 4.7,
+          "endSeconds": 5.2125
+        },
+        {
+          "text": "and",
+          "startSeconds": 5.2375,
+          "endSeconds": 5.35
+        },
+        {
+          "text": "log",
+          "startSeconds": 5.375,
+          "endSeconds": 5.6
+        },
+        {
+          "text": "them",
+          "startSeconds": 5.625,
+          "endSeconds": 5.775
+        },
+        {
+          "text": "to",
+          "startSeconds": 5.8,
+          "endSeconds": 5.8875
+        },
+        {
+          "text": "your",
+          "startSeconds": 5.9125,
+          "endSeconds": 6.05
+        },
+        {
+          "text": "database",
+          "startSeconds": 6.0625,
+          "endSeconds": 6.7375
+        },
+        {
+          "text": "The",
+          "startSeconds": 7.6125,
+          "endSeconds": 7.75
+        },
+        {
+          "text": "model",
+          "startSeconds": 7.7625,
+          "endSeconds": 8.1125
+        },
+        {
+          "text": "selects",
+          "startSeconds": 8.1375,
+          "endSeconds": 8.5375
+        },
+        {
+          "text": "a",
+          "startSeconds": 8.5625,
+          "endSeconds": 8.65
+        },
+        {
+          "text": "tool",
+          "startSeconds": 8.675,
+          "endSeconds": 8.9625
+        },
+        {
+          "text": "call",
+          "startSeconds": 8.975,
+          "endSeconds": 9.424999999999999
+        },
+        {
+          "text": "The",
+          "startSeconds": 10.3,
+          "endSeconds": 10.4375
+        },
+        {
+          "text": "Client",
+          "startSeconds": 10.4625,
+          "endSeconds": 10.7875
+        },
+        {
+          "text": "sends",
+          "startSeconds": 10.8125,
+          "endSeconds": 11.1375
+        },
+        {
+          "text": "tools",
+          "startSeconds": 11.1625,
+          "endSeconds": 11.5
+        },
+        {
+          "text": "/",
+          "startSeconds": 11.525,
+          "endSeconds": 11.8375
+        },
+        {
+          "text": "call",
+          "startSeconds": 11.8625,
+          "endSeconds": 12.15
+        },
+        {
+          "text": "over",
+          "startSeconds": 12.175,
+          "endSeconds": 12.375
+        },
+        {
+          "text": "JSON-RPC",
+          "startSeconds": 12.4,
+          "endSeconds": 13.525
+        },
+        {
+          "text": "A",
+          "startSeconds": 14.4125,
+          "endSeconds": 14.549999999999999
+        },
+        {
+          "text": "permission",
+          "startSeconds": 14.575,
+          "endSeconds": 15.024999999999999
+        },
+        {
+          "text": "gate",
+          "startSeconds": 15.05,
+          "endSeconds": 15.2375
+        },
+        {
+          "text": "verifies",
+          "startSeconds": 15.25,
+          "endSeconds": 15.8
+        },
+        {
+          "text": "user",
+          "startSeconds": 15.825,
+          "endSeconds": 16.125
+        },
+        {
+          "text": "approval",
+          "startSeconds": 16.15,
+          "endSeconds": 16.5625
+        },
+        {
+          "text": "then",
+          "startSeconds": 16.7625,
+          "endSeconds": 16.912499999999998
+        },
+        {
+          "text": "the",
+          "startSeconds": 16.9375,
+          "endSeconds": 17.0375
+        },
+        {
+          "text": "GitHub",
+          "startSeconds": 17.05,
+          "endSeconds": 17.400000000000002
+        },
+        {
+          "text": "server",
+          "startSeconds": 17.425,
+          "endSeconds": 17.775000000000002
+        },
+        {
+          "text": "fetches",
+          "startSeconds": 17.8,
+          "endSeconds": 18.175
+        },
+        {
+          "text": "live",
+          "startSeconds": 18.2,
+          "endSeconds": 18.425
+        },
+        {
+          "text": "PRs",
+          "startSeconds": 18.45,
+          "endSeconds": 18.912499999999998
+        },
+        {
+          "text": "and",
+          "startSeconds": 18.9375,
+          "endSeconds": 19.0
+        },
+        {
+          "text": "the",
+          "startSeconds": 19.0125,
+          "endSeconds": 19.125
+        },
+        {
+          "text": "PostgreSQL",
+          "startSeconds": 19.1375,
+          "endSeconds": 19.9625
+        },
+        {
+          "text": "server",
+          "startSeconds": 19.9875,
+          "endSeconds": 20.3625
+        },
+        {
+          "text": "writes",
+          "startSeconds": 20.3875,
+          "endSeconds": 20.6375
+        },
+        {
+          "text": "the",
+          "startSeconds": 20.65,
+          "endSeconds": 20.75
+        },
+        {
+          "text": "record",
+          "startSeconds": 20.775,
+          "endSeconds": 21.1875
+        }
+      ]
+    },
+    {
+      "id": "06-outcome",
+      "startFrame": 4580,
+      "windowFrames": 800,
+      "text": "Finally, structured results flow back through the Client into the model's context, and the Host delivers a grounded, accurate answer. Because MCP decouples AI apps from tool integrations, you build an MCP Server once, and every MCP-compatible Host can use it immediately.",
+      "asset": "audio/mcp/06-outcome.mp3",
+      "voice": "en-US-GuyNeural",
+      "rate": "+0%",
+      "audioDurationSeconds": 16.896,
+      "sha256": "ee810c8cef2e0620784ed4fd5e5c9dbebe97a83721626126205e9eb16e89779f",
+      "words": [
+        {
+          "text": "Finally",
+          "startSeconds": 0.1,
+          "endSeconds": 0.6375
+        },
+        {
+          "text": "structured",
+          "startSeconds": 0.8875,
+          "endSeconds": 1.35
+        },
+        {
+          "text": "results",
+          "startSeconds": 1.375,
+          "endSeconds": 1.7875
+        },
+        {
+          "text": "flow",
+          "startSeconds": 1.8,
+          "endSeconds": 1.9875
+        },
+        {
+          "text": "back",
+          "startSeconds": 2.0,
+          "endSeconds": 2.225
+        },
+        {
+          "text": "through",
+          "startSeconds": 2.25,
+          "endSeconds": 2.425
+        },
+        {
+          "text": "the",
+          "startSeconds": 2.4375,
+          "endSeconds": 2.5375
+        },
+        {
+          "text": "Client",
+          "startSeconds": 2.5625,
+          "endSeconds": 2.95
+        },
+        {
+          "text": "into",
+          "startSeconds": 2.9625,
+          "endSeconds": 3.125
+        },
+        {
+          "text": "the",
+          "startSeconds": 3.15,
+          "endSeconds": 3.2375
+        },
+        {
+          "text": "model's",
+          "startSeconds": 3.25,
+          "endSeconds": 3.6
+        },
+        {
+          "text": "context",
+          "startSeconds": 3.625,
+          "endSeconds": 4.1875
+        },
+        {
+          "text": "and",
+          "startSeconds": 4.4625,
+          "endSeconds": 4.550000000000001
+        },
+        {
+          "text": "the",
+          "startSeconds": 4.575,
+          "endSeconds": 4.6625000000000005
+        },
+        {
+          "text": "Host",
+          "startSeconds": 4.675,
+          "endSeconds": 4.9125
+        },
+        {
+          "text": "delivers",
+          "startSeconds": 4.925,
+          "endSeconds": 5.3374999999999995
+        },
+        {
+          "text": "a",
+          "startSeconds": 5.3625,
+          "endSeconds": 5.425
+        },
+        {
+          "text": "grounded",
+          "startSeconds": 5.4375,
+          "endSeconds": 5.85
+        },
+        {
+          "text": "accurate",
+          "startSeconds": 6.0375,
+          "endSeconds": 6.4624999999999995
+        },
+        {
+          "text": "answer",
+          "startSeconds": 6.4875,
+          "endSeconds": 6.925
+        },
+        {
+          "text": "Because",
+          "startSeconds": 7.8125,
+          "endSeconds": 8.1625
+        },
+        {
+          "text": "MCP",
+          "startSeconds": 8.1875,
+          "endSeconds": 8.6375
+        },
+        {
+          "text": "decouples",
+          "startSeconds": 8.65,
+          "endSeconds": 9.225
+        },
+        {
+          "text": "AI",
+          "startSeconds": 9.2375,
+          "endSeconds": 9.5
+        },
+        {
+          "text": "apps",
+          "startSeconds": 9.525,
+          "endSeconds": 9.7375
+        },
+        {
+          "text": "from",
+          "startSeconds": 9.7625,
+          "endSeconds": 9.9375
+        },
+        {
+          "text": "tool",
+          "startSeconds": 9.9625,
+          "endSeconds": 10.2125
+        },
+        {
+          "text": "integrations",
+          "startSeconds": 10.2375,
+          "endSeconds": 10.875
+        },
+        {
+          "text": "you",
+          "startSeconds": 11.125,
+          "endSeconds": 11.225
+        },
+        {
+          "text": "build",
+          "startSeconds": 11.25,
+          "endSeconds": 11.4875
+        },
+        {
+          "text": "an",
+          "startSeconds": 11.5125,
+          "endSeconds": 11.6
+        },
+        {
+          "text": "MCP",
+          "startSeconds": 11.625,
+          "endSeconds": 12.075
+        },
+        {
+          "text": "Server",
+          "startSeconds": 12.1,
+          "endSeconds": 12.487499999999999
+        },
+        {
+          "text": "once",
+          "startSeconds": 12.5125,
+          "endSeconds": 12.7875
+        },
+        {
+          "text": "and",
+          "startSeconds": 13.0375,
+          "endSeconds": 13.1875
+        },
+        {
+          "text": "every",
+          "startSeconds": 13.2125,
+          "endSeconds": 13.4375
+        },
+        {
+          "text": "MCP-compatible",
+          "startSeconds": 13.4625,
+          "endSeconds": 14.4875
+        },
+        {
+          "text": "Host",
+          "startSeconds": 14.5125,
+          "endSeconds": 14.825
+        },
+        {
+          "text": "can",
+          "startSeconds": 14.85,
+          "endSeconds": 15.0
+        },
+        {
+          "text": "use",
+          "startSeconds": 15.025,
+          "endSeconds": 15.2125
+        },
+        {
+          "text": "it",
+          "startSeconds": 15.2375,
+          "endSeconds": 15.325000000000001
+        },
+        {
+          "text": "immediately",
+          "startSeconds": 15.35,
+          "endSeconds": 15.987499999999999
+        }
+      ]
+    }
+  ]
+}

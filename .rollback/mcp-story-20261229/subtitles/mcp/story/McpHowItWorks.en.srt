@@ -1,0 +1,818 @@
+1
+00:00:00,500 --> 00:00:05,025
+Imagine you are planning a weekend away You open
+ChatGPT and
+
+2
+00:00:05,050 --> 00:00:07,725
+type one ordinary sentence find a room for two
+in Da
+
+3
+00:00:07,750 --> 00:00:11,012
+Nang this weekend You do not want to learn how a
+
+4
+00:00:11,038 --> 00:00:14,638
+hotel computer works You want to know whether a
+room is
+
+5
+00:00:14,662 --> 00:00:18,562
+available what it costs and what you can do next
+Let
+
+6
+00:00:18,575 --> 00:00:21,675
+us follow that familiar request one small step
+at a time
+
+7
+00:00:21,838 --> 00:00:23,600
+from your chat to the hotel and back
+
+8
+00:00:25,800 --> 00:00:30,012
+There is one important catch A helpful sounding
+answer is not
+
+9
+00:00:30,025 --> 00:00:33,700
+the same as a checked answer Rooms can sell out
+and
+
+10
+00:00:33,712 --> 00:00:38,612
+prices can change Without a suitable connection
+the assistant cannot simply
+
+11
+00:00:38,638 --> 00:00:42,300
+know what is available in this hotel's system
+right now In
+
+12
+00:00:42,325 --> 00:00:45,450
+our example it needs to ask a real tool for
+information
+
+13
+00:00:45,475 --> 00:00:49,500
+before it answers The question is simple how
+does your everyday
+
+14
+00:00:49,512 --> 00:00:51,800
+message reach the place that has the information
+
+15
+00:00:54,000 --> 00:00:56,812
+There are only two places you need to recognize
+for now
+
+16
+00:00:57,700 --> 00:01:00,100
+On one side is the chat where you describe what
+you
+
+17
+00:01:00,125 --> 00:01:04,500
+want On the other is the hotel's system where
+room information
+
+18
+00:01:04,525 --> 00:01:09,350
+is kept You do not type directly into that
+system You
+
+19
+00:01:09,375 --> 00:01:13,850
+stay in the conversation A connected application
+can ask the hotel
+
+20
+00:01:13,875 --> 00:01:18,300
+a specific question on your behalf This is an
+illustrated example
+
+21
+00:01:18,562 --> 00:01:21,362
+rather than a claim that every hotel is already
+connected to
+
+22
+00:01:21,388 --> 00:01:22,400
+ChatGPT
+
+23
+00:01:24,600 --> 00:01:28,575
+The connection in this example uses MCP short
+for Model Context
+
+24
+00:01:28,600 --> 00:01:32,038
+Protocol Think of it as an agreed way for an AI
+
+25
+00:01:32,050 --> 00:01:35,988
+application to work with an outside tool It does
+not contain
+
+26
+00:01:36,012 --> 00:01:38,500
+the hotel rooms and it does not create the
+answer by
+
+27
+00:01:38,525 --> 00:01:43,412
+itself The assistant interprets your request the
+connected tool asks the
+
+28
+00:01:43,438 --> 00:01:47,963
+hotel's system and the hotel provides the data
+You can understand
+
+29
+00:01:47,975 --> 00:01:51,238
+the journey without learning the technical names
+inside that connection
+
+30
+00:01:53,433 --> 00:01:56,933
+Before we continue separate two actions that can
+look similar in
+
+31
+00:01:56,958 --> 00:02:02,321
+a conversation Looking for a room asks for
+information Booking a
+
+32
+00:02:02,333 --> 00:02:06,633
+room changes something in the outside world In
+this example the
+
+33
+00:02:06,658 --> 00:02:10,858
+first request is only a search No reservation is
+made and
+
+34
+00:02:10,883 --> 00:02:15,395
+no payment is taken That boundary matters
+because a useful assistant
+
+35
+00:02:15,421 --> 00:02:19,571
+should not turn a casual question into an
+unwanted commitment We
+
+36
+00:02:19,583 --> 00:02:22,745
+will return to confirmation after we have seen
+the search result
+
+37
+00:02:24,933 --> 00:02:28,658
+Let us follow the request now The user writes
+the same
+
+38
+00:02:28,683 --> 00:02:31,071
+kind of message they might send to a person find
+a
+
+39
+00:02:31,095 --> 00:02:34,645
+room for two in Da Nang this weekend The
+assistant needs
+
+40
+00:02:34,658 --> 00:02:38,383
+enough detail for a useful search including the
+destination the number
+
+41
+00:02:38,408 --> 00:02:42,133
+of guests and the dates A real application may
+need to
+
+42
+00:02:42,145 --> 00:02:45,921
+ask which dates you mean by this weekend For
+this walkthrough
+
+43
+00:02:46,145 --> 00:02:49,271
+assume those dates have already been confirmed
+in the conversation
+
+44
+00:02:51,500 --> 00:02:54,712
+The assistant turns the message into a specific
+action the connected
+
+45
+00:02:54,738 --> 00:02:59,162
+tool understands check availability for this
+destination these guests and these
+
+46
+00:02:59,175 --> 00:03:04,325
+dates Your sentence does not magically become a
+room It becomes
+
+47
+00:03:04,350 --> 00:03:08,325
+a request to look up information This is the
+useful bridge
+
+48
+00:03:08,338 --> 00:03:13,100
+between conversation and a practical task On
+screen we only need
+
+49
+00:03:13,112 --> 00:03:16,838
+to see the action and the details that matter
+The formatting
+
+50
+00:03:16,862 --> 00:03:19,388
+used behind the scenes can stay behind the
+scenes
+
+51
+00:03:21,600 --> 00:03:25,038
+The connected tool asks the hotel system to
+check those details
+
+52
+00:03:25,925 --> 00:03:28,712
+The hotel system is the source of the room
+information in
+
+53
+00:03:28,738 --> 00:03:32,725
+this example The assistant is not browsing its
+own memory for
+
+54
+00:03:32,738 --> 00:03:35,350
+an old price and it is not deciding how many
+rooms
+
+55
+00:03:35,375 --> 00:03:38,787
+the hotel has It is waiting for the result of
+the
+
+56
+00:03:38,800 --> 00:03:42,500
+request The important thing to notice is where
+the answer will
+
+57
+00:03:42,525 --> 00:03:46,025
+come from the outside system that manages the
+information you need
+
+58
+00:03:48,233 --> 00:03:52,170
+Suppose the hotel returns three available rooms
+with prices starting at
+
+59
+00:03:52,195 --> 00:03:56,021
+eighty dollars per night Those numbers are
+sample data for our
+
+60
+00:03:56,045 --> 00:04:00,046
+story not a live offer What matters is the
+change we
+
+61
+00:04:00,071 --> 00:04:02,908
+now have a result from a tool rather than an
+unsupported
+
+62
+00:04:02,933 --> 00:04:07,695
+suggestion A complete real search may also
+include room types cancellation
+
+63
+00:04:07,721 --> 00:04:11,346
+terms taxes and the time of the check Here we
+show
+
+64
+00:04:11,371 --> 00:04:14,846
+only the two facts needed to understand the
+journey availability and
+
+65
+00:04:14,858 --> 00:04:15,333
+price
+
+66
+00:04:17,567 --> 00:04:22,417
+The result travels back to the application
+hosting the conversation Notice
+
+67
+00:04:22,442 --> 00:04:26,655
+what comes back information about rooms and
+prices It is not
+
+68
+00:04:26,679 --> 00:04:30,617
+yet the friendly answer the user reads The
+assistant can use
+
+69
+00:04:30,642 --> 00:04:35,355
+that returned information to respond in ordinary
+language Keeping these two
+
+70
+00:04:35,379 --> 00:04:39,755
+steps separate helps explain the whole idea The
+hotel supplies the
+
+71
+00:04:39,767 --> 00:04:43,929
+facts for this search The assistant helps you
+understand those facts
+
+72
+00:04:43,955 --> 00:04:46,592
+in the context of the question you originally
+asked
+
+73
+00:04:48,800 --> 00:04:52,425
+Now ChatGPT can give a useful answer the hotel
+returned three
+
+74
+00:04:52,450 --> 00:04:56,588
+available rooms starting at eighty dollars per
+night Would you like
+
+75
+00:04:56,612 --> 00:05:00,738
+to see the options The wording is conversational
+but the key
+
+76
+00:05:00,762 --> 00:05:04,512
+facts come from the returned result You have
+stayed in one
+
+77
+00:05:04,538 --> 00:05:08,900
+familiar chat while information moved to and
+from another system That
+
+78
+00:05:08,925 --> 00:05:13,075
+is the outcome we wanted to explain A natural
+language question
+
+79
+00:05:13,100 --> 00:05:16,350
+led to a concrete lookup and the lookup
+supported the reply
+
+80
+00:05:18,567 --> 00:05:22,317
+We have already seen the useful part Now we can
+name
+
+81
+00:05:22,342 --> 00:05:26,805
+the connection more precisely MCP provides a
+standard way for the
+
+82
+00:05:26,829 --> 00:05:30,905
+application and a compatible tool to describe
+available operations and exchange
+
+83
+00:05:30,917 --> 00:05:35,279
+requests and results The hotel still needs an
+integration and the
+
+84
+00:05:35,305 --> 00:05:39,805
+application still needs permission to use it MCP
+does not make
+
+85
+00:05:39,829 --> 00:05:44,079
+every service available automatically Its role
+is to make this kind
+
+86
+00:05:44,092 --> 00:05:47,167
+of connection more consistent so the assistant
+can work with a
+
+87
+00:05:47,192 --> 00:05:49,492
+tool the application has actually connected
+
+88
+00:05:51,700 --> 00:05:56,462
+Here is the distinction worth remembering The
+assistant helps interpret the
+
+89
+00:05:56,488 --> 00:06:01,112
+question and explain the result The connected
+hotel tool supplies the
+
+90
+00:06:01,138 --> 00:06:06,738
+information returned by the hotel system Those
+are different jobs If
+
+91
+00:06:06,750 --> 00:06:09,962
+the tool returns no price the assistant should
+not invent one
+
+92
+00:06:09,988 --> 00:06:13,938
+to make the answer look complete If the result
+includes limits
+
+93
+00:06:13,950 --> 00:06:18,200
+or warnings the answer should preserve them A
+useful connection makes
+
+94
+00:06:18,225 --> 00:06:22,225
+information available a careful response makes
+clear what that information does
+
+95
+00:06:22,238 --> 00:06:23,100
+and does not say
+
+96
+00:06:25,300 --> 00:06:29,975
+A connected assistant is not automatically
+connected to everything It can
+
+97
+00:06:30,000 --> 00:06:32,600
+use only the tools that have been made available
+with the
+
+98
+00:06:32,612 --> 00:06:36,588
+access those tools are allowed to have The hotel
+result can
+
+99
+00:06:36,612 --> 00:06:40,875
+also be incomplete or become out of date MCP
+does not
+
+100
+00:06:40,888 --> 00:06:45,262
+remove these limits That is why a good
+conversation sometimes includes
+
+101
+00:06:45,288 --> 00:06:48,575
+a follow-up question a warning or an honest
+explanation that a
+
+102
+00:06:48,588 --> 00:06:52,675
+check could not be completed Being connected
+helps it is not
+
+103
+00:06:52,700 --> 00:06:54,425
+a guarantee of a perfect answer
+
+104
+00:06:56,633 --> 00:06:59,633
+Now imagine you take a few minutes to decide and
+another
+
+105
+00:06:59,658 --> 00:07:03,671
+guest books the last suitable room The result
+you saw earlier
+
+106
+00:07:03,695 --> 00:07:08,033
+is no longer enough to complete a reservation
+The application needs
+
+107
+00:07:08,058 --> 00:07:10,845
+a fresh check before making the booking and the
+hotel may
+
+108
+00:07:10,871 --> 00:07:14,745
+return no availability This is not a reason to
+hide the
+
+109
+00:07:14,771 --> 00:07:18,445
+problem It is a normal part of working with a
+changing
+
+110
+00:07:18,471 --> 00:07:22,658
+outside system A search result describes what
+was returned for that
+
+111
+00:07:22,683 --> 00:07:25,883
+check not a promise that a room will remain
+available forever
+
+112
+00:07:28,100 --> 00:07:30,887
+The assistant should tell you what happened that
+room is no
+
+113
+00:07:30,900 --> 00:07:35,750
+longer available Would you like me to check
+another option It
+
+114
+00:07:35,762 --> 00:07:38,912
+should not say the booking succeeded just
+because an earlier search
+
+115
+00:07:38,938 --> 00:07:43,075
+found a room The same principle applies if the
+connection fails
+
+116
+00:07:43,100 --> 00:07:47,612
+or the hotel does not respond An unsuccessful
+tool request must
+
+117
+00:07:47,625 --> 00:07:51,650
+not be presented as a successful action For the
+user a
+
+118
+00:07:51,675 --> 00:07:55,188
+short honest explanation is more useful than
+technical error codes or
+
+119
+00:07:55,200 --> 00:07:57,287
+a confident but incorrect confirmation
+
+120
+00:07:59,500 --> 00:08:02,238
+If another suitable room is found a booking is a
+new
+
+121
+00:08:02,250 --> 00:08:07,000
+action In this example the application shows the
+selected room two
+
+122
+00:08:07,012 --> 00:08:09,462
+nights at eighty dollars per night and a total
+of one
+
+123
+00:08:09,488 --> 00:08:13,988
+hundred sixty dollars before taxes It asks the
+user to confirm
+
+124
+00:08:14,000 --> 00:08:18,488
+before proceeding This confirmation is a safety
+choice in our application
+
+125
+00:08:18,712 --> 00:08:22,038
+not a claim that MCP automatically adds the same
+approval screen
+
+126
+00:08:22,062 --> 00:08:26,412
+everywhere The point is simple checking
+information and committing to a
+
+127
+00:08:26,425 --> 00:08:28,638
+reservation should be clearly different steps
+
+128
+00:08:30,867 --> 00:08:35,192
+Return to what the user actually experienced
+They opened a chat
+
+129
+00:08:35,442 --> 00:08:39,067
+asked a question received information checked
+through a connected tool and
+
+130
+00:08:39,092 --> 00:08:42,517
+kept control over the next action They did not
+need to
+
+131
+00:08:42,529 --> 00:08:47,142
+see the messages passed between technical
+components That is the simple
+
+132
+00:08:47,167 --> 00:08:52,167
+story behind the complex machinery When
+explaining an AI workflow start
+
+133
+00:08:52,192 --> 00:08:55,679
+with the task someone recognizes show where the
+relevant information comes
+
+134
+00:08:55,705 --> 00:08:58,467
+from and finish with the answer or action the
+person can
+
+135
+00:08:58,492 --> 00:08:59,167
+understand
+
+136
+00:09:01,400 --> 00:09:05,025
+The memorable idea is this asking checking and
+answering are not
+
+137
+00:09:05,050 --> 00:09:10,475
+the same step Your message expresses what you
+want The application
+
+138
+00:09:10,500 --> 00:09:14,650
+uses a suitable connected tool to check the
+outside system The
+
+139
+00:09:14,662 --> 00:09:20,175
+assistant then explains the returned result MCP
+helps standardize that connection
+
+140
+00:09:20,438 --> 00:09:22,400
+it is not the source of every fact and it is
+
+141
+00:09:22,412 --> 00:09:25,888
+not the intelligence doing every part of the job
+You can
+
+142
+00:09:25,900 --> 00:09:29,000
+carry this picture into other tasks from
+checking an order to
+
+143
+00:09:29,012 --> 00:09:32,275
+finding a document without learning a new
+diagram each time
+
+144
+00:09:34,500 --> 00:09:37,312
+If you want to build this example the first
+prompt is
+
+145
+00:09:37,338 --> 00:09:41,375
+for a TypeScript project Ask your coding agent
+to inspect the
+
+146
+00:09:41,388 --> 00:09:45,887
+repository create a small hotel availability
+tool using fixture data and
+
+147
+00:09:45,912 --> 00:09:50,412
+connect it through the official MCP software
+development kit Keep search
+
+148
+00:09:50,438 --> 00:09:55,050
+separate from reservation and require explicit
+confirmation for any booking action
+
+149
+00:09:55,938 --> 00:09:58,975
+The prompt also asks for tests that prove the
+answer uses
+
+150
+00:09:59,000 --> 00:10:03,462
+the returned data The complete implementation
+prompt is shown here for
+
+151
+00:10:03,475 --> 00:10:05,200
+viewers who want the technical layer
+
+152
+00:10:07,400 --> 00:10:11,488
+The second prompt asks for the same behavior in
+Python The
+
+153
+00:10:11,512 --> 00:10:14,788
+language changes but the user's journey stays
+the same a normal
+
+154
+00:10:14,800 --> 00:10:19,050
+question a checked result and a clear answer The
+sample hotel
+
+155
+00:10:19,062 --> 00:10:22,325
+data should be deterministic so the example can
+be tested without
+
+156
+00:10:22,350 --> 00:10:26,575
+contacting a real hotel Include a sold-out case
+and a failed
+
+157
+00:10:26,588 --> 00:10:30,712
+lookup and make sure neither becomes a false
+success message This
+
+158
+00:10:30,725 --> 00:10:34,125
+keeps the implementation tied to the story we
+have explained rather
+
+159
+00:10:34,138 --> 00:10:36,238
+than adding complexity for its own sake
+
+160
+00:10:38,431 --> 00:10:41,762
+The third prompt is for Go It keeps the same
+small
+
+161
+00:10:41,785 --> 00:10:45,571
+scope and the same boundaries fixture hotel data
+a read-only availability
+
+162
+00:10:45,595 --> 00:10:50,452
+check clear errors and no reservation without
+explicit confirmation You can
+
+163
+00:10:50,476 --> 00:10:54,107
+choose the language that fits your own project
+The lesson is
+
+164
+00:10:54,131 --> 00:10:58,512
+independent of that choice A useful AI workflow
+connects a person's
+
+165
+00:10:58,535 --> 00:11:02,595
+intention to a real permitted operation then
+turns the returned information
+
+166
+00:11:02,619 --> 00:11:07,654
+into an understandable response The conversation
+stays simple because the application
+
+167
+00:11:07,678 --> 00:11:09,416
+handles the complexity behind it

@@ -1,0 +1,42 @@
+{
+  "compositionId": "McpHowItWorks",
+  "fps": 30,
+  "segments": [
+    {
+      "id": "01-problem",
+      "startFrame": 15,
+      "windowFrames": 840,
+      "text": "Before Model Context Protocol, connecting AI models to real-world tools meant writing custom glue code for every single pair. Five AI apps talking to ten databases or APIs required fifty fragile integrations. Model Context Protocol, or MCP, replaces that tangled web with one open, universal standard, much like USB-C for AI."
+    },
+    {
+      "id": "02-architecture",
+      "startFrame": 870,
+      "windowFrames": 900,
+      "text": "MCP splits the system into three clean roles. First is the MCP Host, the AI app you use every day, like Claude, Cursor, or an IDE. Inside the Host lives an MCP Client, which maintains a dedicated one-to-one connection to an MCP Server. Each MCP Server is a lightweight adapter wrapping a real tool, like GitHub, PostgreSQL, or Shopify."
+    },
+    {
+      "id": "03-handshake",
+      "startFrame": 1790,
+      "windowFrames": 900,
+      "text": "How do they actually talk? Every message uses JSON-RPC 2.0 over a transport layer: standard input-output for fast local tools, or Streamable HTTP for remote cloud servers. When a session starts, the Client sends an initialize request. Both sides exchange protocol versions and negotiate capabilities before any data moves."
+    },
+    {
+      "id": "04-discovery",
+      "startFrame": 2710,
+      "windowFrames": 900,
+      "text": "Next comes discovery. The Client queries tools/list, resources/list, and prompts/list from each connected server. Servers respond with structured JSON schemas describing their functions, read-only data sources, and reusable templates. The Host injects these schemas into the language model's context so the AI knows exactly what it can do."
+    },
+    {
+      "id": "05-execution",
+      "startFrame": 3630,
+      "windowFrames": 930,
+      "text": "Now watch a live request in action. You ask the Host to check open pull requests and log them to your database. The model selects a tool call. The Client sends tools/call over JSON-RPC. A permission gate verifies user approval, then the GitHub server fetches live PRs and the PostgreSQL server writes the record."
+    },
+    {
+      "id": "06-outcome",
+      "startFrame": 4580,
+      "windowFrames": 800,
+      "text": "Finally, structured results flow back through the Client into the model's context, and the Host delivers a grounded, accurate answer. Because MCP decouples AI apps from tool integrations, you build an MCP Server once, and every MCP-compatible Host can use it immediately."
+    }
+  ]
+}

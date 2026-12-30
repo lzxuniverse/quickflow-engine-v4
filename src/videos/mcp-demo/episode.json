@@ -1,0 +1,1395 @@
+{
+  "title": "How MCP Turns a Chat into a Real Booking",
+  "protocolVersion": "2026-07-28",
+  "fps": 30,
+  "chapters": [
+    {
+      "id": "hook",
+      "title": "1 · Hook",
+      "targetSeconds": 40,
+      "scenes": [
+        {
+          "id": "hook-question",
+          "title": "Can a chat become a real booking?",
+          "caption": "A fluent answer is not a reservation.",
+          "narration": "You ask ChatGPT to find a hotel room. A confident answer appears in seconds. But did it actually check the hotel, or just describe a room that sounds plausible? And if you say book it, who changes the hotel records? Let us follow one request all the way to a real confirmation.",
+          "actors": [
+            "guest",
+            "chatgpt",
+            "hotel"
+          ],
+          "flow": [
+            {
+              "fromActor": "guest",
+              "toActor": "chatgpt",
+              "label": "Find a room",
+              "detail": "2 adults",
+              "fraction": 0.18
+            }
+          ],
+          "projections": [
+            {
+              "entity": "chatgpt",
+              "kind": "chat",
+              "status": "Illustrative connected app",
+              "prompt": "Find a room for two in Da Nang."
+            }
+          ]
+        },
+        {
+          "id": "hook-proof",
+          "title": "Follow the confirmation, not the promise.",
+          "caption": "The hotel must create the reservation.",
+          "narration": "Our example ends with a confirmation number from the hotel system, not a sentence invented by the model. The bridge is MCP, the Model Context Protocol. We will see the everyday experience first, then open the connection to understand the parts that make it work. The hotel and every record here are illustrative sample data.",
+          "actors": [
+            "chatgpt",
+            "server",
+            "hotel"
+          ],
+          "flow": [
+            {
+              "fromActor": "hotel",
+              "toActor": "server",
+              "label": "Confirmed",
+              "detail": "HB-2048",
+              "fraction": 0.2
+            },
+            {
+              "fromActor": "server",
+              "toActor": "chatgpt",
+              "label": "Booking result",
+              "detail": "HB-2048",
+              "fraction": 0.5
+            }
+          ],
+          "projections": [
+            {
+              "entity": "chatgpt",
+              "kind": "chat",
+              "status": "Illustrative connected app",
+              "answer": "Booking confirmed: HB-2048.",
+              "facts": [
+                [
+                  "Confirmation",
+                  "HB-2048"
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "journey",
+      "title": "Our Journey",
+      "targetSeconds": 20,
+      "scenes": [
+        {
+          "id": "roadmap",
+          "title": "From your request to a confirmed stay",
+          "caption": "Experience → mechanism → failures → build.",
+          "narration": "Here is our journey. Meet the people and systems. Follow a search and a booking. Look inside the host, client and server. See what happens when approval is denied or a request fails. Finally, use three complete coding prompts to build a small version yourself. Every chapter follows the same hotel story.",
+          "actors": [],
+          "flow": [],
+          "projections": [],
+          "view": "roadmap"
+        }
+      ]
+    },
+    {
+      "id": "setup",
+      "title": "2 · The Real-World Setup",
+      "targetSeconds": 75,
+      "scenes": [
+        {
+          "id": "setup-guest",
+          "title": "Start with a familiar request.",
+          "caption": "Two adults. Three nights. One request.",
+          "narration": "Imagine a stay in Da Nang for two adults, checking in on July tenth and leaving on July thirteenth, twenty twenty-seven. That is three nights. The budget is three hundred dollars total. You type normally in ChatGPT. You do not write a database query, choose an API endpoint, or manually translate your sentence into machine instructions.",
+          "actors": [
+            "guest",
+            "chatgpt"
+          ],
+          "flow": [
+            {
+              "fromActor": "guest",
+              "toActor": "chatgpt",
+              "label": "Your request",
+              "detail": "Dates · guests · budget",
+              "fraction": 0.24
+            }
+          ],
+          "projections": [
+            {
+              "entity": "chatgpt",
+              "kind": "chat",
+              "status": "Illustrative connected app",
+              "prompt": "Find a room for two. Budget: $300."
+            }
+          ]
+        },
+        {
+          "id": "setup-host",
+          "title": "The AI app coordinates the conversation.",
+          "caption": "The model proposes. The host coordinates.",
+          "narration": "ChatGPT represents the AI application in this example. The language model interprets the request, while the surrounding application manages tools, permissions and conversation context. Those are different jobs. A model can propose a useful action, but an application still has to send an allowed request and decide how returned information becomes part of the answer.",
+          "actors": [
+            "chatgpt",
+            "client",
+            "server"
+          ],
+          "flow": [
+            {
+              "fromActor": "chatgpt",
+              "toActor": "client",
+              "label": "Choose a tool",
+              "detail": "Within the AI host",
+              "fraction": 0.35
+            }
+          ],
+          "projections": [
+            {
+              "entity": "client",
+              "kind": "application",
+              "status": "Sample system data",
+              "application": {
+                "id": "client",
+                "title": "Connected tools",
+                "accent": "#60A5FA",
+                "layout": "dashboard",
+                "fields": [
+                  [
+                    "Host",
+                    "AI application"
+                  ],
+                  [
+                    "Connection",
+                    "Hotel MCP server"
+                  ]
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "setup-systems",
+          "title": "The hotel remains the source of truth.",
+          "caption": "MCP server ≠ hotel database.",
+          "narration": "The hotel system owns room availability, prices and reservations. Its API exposes selected operations. A hotel MCP server translates those operations into a standard tool interface the AI application understands. The server is a program, not the hotel database itself. It may call an existing API rather than storing any rooms of its own.",
+          "actors": [
+            "server",
+            "api",
+            "hotel"
+          ],
+          "flow": [
+            {
+              "fromActor": "server",
+              "toActor": "api",
+              "label": "Hotel operation",
+              "detail": "Supported API call",
+              "fraction": 0.2
+            },
+            {
+              "fromActor": "api",
+              "toActor": "hotel",
+              "label": "Read hotel records",
+              "detail": "Authoritative data",
+              "fraction": 0.5
+            }
+          ],
+          "projections": [
+            {
+              "entity": "hotel",
+              "kind": "application",
+              "status": "Sample system data",
+              "application": {
+                "id": "hotel",
+                "title": "Hotel Admin",
+                "accent": "#34D399",
+                "layout": "dashboard",
+                "fields": [
+                  [
+                    "Property",
+                    "Ocean View"
+                  ],
+                  [
+                    "Available rooms",
+                    "3"
+                  ],
+                  [
+                    "Nightly rate",
+                    "$80"
+                  ],
+                  [
+                    "Selected stay",
+                    "Jul 10–13, 2027"
+                  ]
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "setup-map",
+          "title": "One connection. Clear responsibilities.",
+          "caption": "Guest → AI App → MCP Server → Hotel API → Hotel System.",
+          "narration": "This is the complete map. The guest talks to the AI app. The app communicates through an MCP client with the hotel MCP server. That server uses the hotel API, which reaches hotel records. The same standard can connect other compatible apps and services, but actual access still depends on implemented tools, credentials and permissions. A standard does not connect everything automatically.",
+          "actors": [
+            "guest",
+            "chatgpt",
+            "server",
+            "api",
+            "hotel"
+          ],
+          "flow": [
+            {
+              "fromActor": "chatgpt",
+              "toActor": "server",
+              "label": "MCP",
+              "detail": "Standard tool interface",
+              "fraction": 0.3
+            }
+          ],
+          "projections": [],
+          "portal": "out"
+        }
+      ]
+    },
+    {
+      "id": "flow",
+      "title": "3 · Follow the Flow",
+      "targetSeconds": 120,
+      "scenes": [
+        {
+          "id": "flow-search",
+          "title": "Turn the request into a supported search.",
+          "caption": "The model selects a tool, not an arbitrary action.",
+          "narration": "The application has discovered a tool called search rooms. Its description says it checks availability for dates and guests. ChatGPT selects that tool and proposes arguments for the chosen stay. The application checks the shape of those arguments before sending them. The request is now specific: two adults, three nights, and the selected property, rather than an open-ended instruction to do anything.",
+          "actors": [
+            "chatgpt",
+            "client",
+            "server"
+          ],
+          "flow": [
+            {
+              "fromActor": "client",
+              "toActor": "server",
+              "label": "search_rooms",
+              "detail": "Dates · guests · property",
+              "fraction": 0.35
+            }
+          ],
+          "projections": [
+            {
+              "entity": "server",
+              "kind": "application",
+              "status": "Sample system data",
+              "application": {
+                "id": "server",
+                "title": "Hotel tools",
+                "accent": "#FB923C",
+                "layout": "editor",
+                "messages": [
+                  {
+                    "author": "Tool call",
+                    "text": "search_rooms\ncheck_in: 2027-07-10\ncheck_out: 2027-07-13\nguests: 2"
+                  }
+                ]
+              }
+            }
+          ],
+          "portal": "in"
+        },
+        {
+          "id": "flow-inventory",
+          "title": "The request reaches the hotel records.",
+          "caption": "Searching does not reserve a room.",
+          "narration": "The MCP server calls the hotel API. The hotel checks inventory for all three nights and returns matching options. This is a read operation. It does not hold a room or create a reservation. The diagram highlights each system as the request reaches it, so you can separate the transport of the request from the business operation at its destination.",
+          "actors": [
+            "server",
+            "api",
+            "hotel",
+            "inventory"
+          ],
+          "flow": [
+            {
+              "fromActor": "server",
+              "toActor": "api",
+              "label": "Availability search",
+              "detail": "Read only",
+              "fraction": 0.12
+            },
+            {
+              "fromActor": "api",
+              "toActor": "hotel",
+              "label": "Check stay",
+              "detail": "All three nights",
+              "fraction": 0.32
+            },
+            {
+              "fromActor": "hotel",
+              "toActor": "inventory",
+              "label": "Read inventory",
+              "detail": "3 available",
+              "fraction": 0.55
+            }
+          ],
+          "projections": [
+            {
+              "entity": "inventory",
+              "kind": "application",
+              "status": "Sample system data",
+              "application": {
+                "id": "inventory",
+                "title": "Hotel inventory",
+                "accent": "#34D399",
+                "layout": "table",
+                "headline": "Availability snapshot",
+                "columns": [
+                  "Room type",
+                  "Available",
+                  "Per night"
+                ],
+                "rows": [
+                  [
+                    "Ocean View",
+                    "3",
+                    "$80"
+                  ]
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "flow-result",
+          "title": "Facts travel back through the same chain.",
+          "caption": "3 rooms · $80/night · $240 total.",
+          "narration": "The response returns through the hotel API and MCP server to the application. Three Ocean View rooms are available for the requested stay, at eighty dollars per night. Three nights cost two hundred forty dollars in this simplified example, with no additional charges. ChatGPT can explain those returned facts. MCP did not choose the price, and the model did not create the inventory.",
+          "actors": [
+            "chatgpt",
+            "server",
+            "hotel"
+          ],
+          "flow": [
+            {
+              "fromActor": "hotel",
+              "toActor": "server",
+              "label": "Availability result",
+              "detail": "3 rooms · $240 total",
+              "fraction": 0.15
+            },
+            {
+              "fromActor": "server",
+              "toActor": "chatgpt",
+              "label": "Tool result",
+              "detail": "Grounded room information",
+              "fraction": 0.5
+            }
+          ],
+          "projections": [
+            {
+              "entity": "chatgpt",
+              "kind": "chat",
+              "status": "Illustrative connected app",
+              "answer": "3 rooms available. $240 total.",
+              "summary": "$240 total"
+            },
+            {
+              "entity": "hotel",
+              "kind": "hotel",
+              "status": "Availability only",
+              "room": {
+                "available": 3,
+                "nightlyRate": "$80/night"
+              },
+              "facts": [
+                [
+                  "Price",
+                  "$240 total"
+                ],
+                [
+                  "Stay",
+                  "Jul 10–13, 2027"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "flow-approval",
+          "title": "You approve the exact booking.",
+          "caption": "Approval belongs to this offer.",
+          "narration": "Finding a room is not permission to buy it. The application presents the room, dates and total for your review. You approve this exact offer. That decision is distinct from signing in to the hotel service. Having credentials allows certain requests; it does not mean every requested booking has been approved. Our host requires an explicit confirmation before the write operation.",
+          "actors": [
+            "guest",
+            "chatgpt",
+            "gate"
+          ],
+          "flow": [
+            {
+              "fromActor": "guest",
+              "toActor": "chatgpt",
+              "label": "Approve",
+              "detail": "Ocean View · $240",
+              "fraction": 0.35
+            },
+            {
+              "fromActor": "chatgpt",
+              "toActor": "gate",
+              "label": "Approval recorded",
+              "detail": "Exact offer",
+              "fraction": 0.58
+            }
+          ],
+          "projections": [
+            {
+              "entity": "chatgpt",
+              "kind": "chat",
+              "status": "Illustrative connected app",
+              "prompt": "Reserve Ocean View for $240.",
+              "action": "Confirm booking",
+              "facts": [
+                [
+                  "Stay",
+                  "Jul 10–13, 2027"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "flow-reserve",
+          "title": "The hotel checks again and writes once.",
+          "caption": "Recheck inventory before committing.",
+          "narration": "Only now does the application request create reservation. The server checks the input and the hotel rechecks availability. A transaction prevents two guests from taking the same last room. A booking request key prevents an accidental duplicate when a call is retried. These are application and hotel responsibilities. MCP carries the tool request and result; it does not provide a booking database transaction for you.",
+          "actors": [
+            "server",
+            "api",
+            "hotel"
+          ],
+          "flow": [
+            {
+              "fromActor": "server",
+              "toActor": "api",
+              "label": "create_reservation",
+              "detail": "Approved request",
+              "fraction": 0.22
+            },
+            {
+              "fromActor": "api",
+              "toActor": "hotel",
+              "label": "Commit reservation",
+              "detail": "Recheck · write once",
+              "fraction": 0.5
+            }
+          ],
+          "projections": [
+            {
+              "entity": "hotel",
+              "kind": "application",
+              "status": "Sample system data",
+              "application": {
+                "id": "hotel",
+                "title": "Hotel reservations",
+                "accent": "#34D399",
+                "layout": "dashboard",
+                "fields": [
+                  [
+                    "Approval",
+                    "Verified"
+                  ],
+                  [
+                    "Reservation",
+                    "HB-2048"
+                  ],
+                  [
+                    "Remaining rooms",
+                    "2"
+                  ],
+                  [
+                    "Total",
+                    "$240"
+                  ]
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "flow-confirmed",
+          "title": "A confirmation is evidence of the result.",
+          "caption": "HB-2048 comes from the hotel.",
+          "narration": "The hotel returns confirmation H B twenty forty-eight. That result travels back to ChatGPT, which shows the booking details. Inventory now has two matching rooms left for the same stay. Notice the difference between I can book this and the hotel has confirmed this. The visible confirmation should come from the completed operation, not from a hopeful message while the request is still running.",
+          "actors": [
+            "chatgpt",
+            "server",
+            "hotel"
+          ],
+          "flow": [
+            {
+              "fromActor": "hotel",
+              "toActor": "server",
+              "label": "Reservation created",
+              "detail": "HB-2048",
+              "fraction": 0.16
+            },
+            {
+              "fromActor": "server",
+              "toActor": "chatgpt",
+              "label": "Confirmed result",
+              "detail": "2 rooms remain",
+              "fraction": 0.48
+            }
+          ],
+          "projections": [
+            {
+              "entity": "chatgpt",
+              "kind": "chat",
+              "status": "Illustrative connected app",
+              "answer": "Your room is booked.",
+              "facts": [
+                [
+                  "Confirmation",
+                  "HB-2048"
+                ],
+                [
+                  "Stay",
+                  "Jul 10–13, 2027"
+                ]
+              ]
+            }
+          ],
+          "portal": "out"
+        }
+      ]
+    },
+    {
+      "id": "mechanism",
+      "title": "4 · Under the Hood",
+      "targetSeconds": 150,
+      "scenes": [
+        {
+          "id": "hood-host",
+          "title": "Open the AI host.",
+          "caption": "The client is part of the host application.",
+          "narration": "Now open the AI application. The host coordinates the model, conversation and permissions. Its MCP client communicates with a particular server. A host can create multiple clients for different servers, keeping responsibilities and security boundaries separate. The client does not replace the language model, and the server does not receive unrestricted access to every conversation or every other connected service.",
+          "actors": [
+            "chatgpt",
+            "client",
+            "server"
+          ],
+          "flow": [
+            {
+              "fromActor": "chatgpt",
+              "toActor": "client",
+              "label": "Host coordination",
+              "detail": "Model · context · permissions",
+              "fraction": 0.3
+            },
+            {
+              "fromActor": "client",
+              "toActor": "server",
+              "label": "MCP exchange",
+              "detail": "One server relationship",
+              "fraction": 0.55
+            }
+          ],
+          "projections": [
+            {
+              "entity": "client",
+              "kind": "application",
+              "status": "Sample system data",
+              "application": {
+                "id": "client",
+                "title": "Host connections",
+                "accent": "#60A5FA",
+                "layout": "dashboard",
+                "fields": [
+                  [
+                    "Client",
+                    "Hotel connection"
+                  ],
+                  [
+                    "Server",
+                    "Hotel tools"
+                  ],
+                  [
+                    "Context",
+                    "Only required fields"
+                  ],
+                  [
+                    "Policy",
+                    "Host controlled"
+                  ]
+                ]
+              }
+            }
+          ],
+          "portal": "in"
+        },
+        {
+          "id": "hood-discovery",
+          "title": "Discover what this server supports.",
+          "caption": "Current protocol: 2026-07-28.",
+          "narration": "This video uses the July twenty-eighth, twenty twenty-six protocol revision for its technical examples. In this revision, requests are self-contained. The server exposes server discover so a client can inspect supported versions and capabilities. The earlier initialize handshake is not the current mechanism. Existing products and older deployments may still use earlier revisions, so client and server compatibility must be checked explicitly.",
+          "actors": [
+            "client",
+            "server"
+          ],
+          "flow": [
+            {
+              "fromActor": "client",
+              "toActor": "server",
+              "label": "server/discover",
+              "detail": "Versions · capabilities",
+              "fraction": 0.3
+            },
+            {
+              "fromActor": "server",
+              "toActor": "client",
+              "label": "Discovery result",
+              "detail": "Supported features",
+              "fraction": 0.6
+            }
+          ],
+          "projections": [
+            {
+              "entity": "server",
+              "kind": "application",
+              "status": "Sample system data",
+              "application": {
+                "id": "server",
+                "title": "Protocol discovery",
+                "accent": "#FB923C",
+                "layout": "dashboard",
+                "fields": [
+                  [
+                    "Protocol",
+                    "2026-07-28"
+                  ],
+                  [
+                    "Model",
+                    "Stateless requests"
+                  ],
+                  [
+                    "Capabilities",
+                    "Tools · resources · prompts"
+                  ],
+                  [
+                    "Discovery",
+                    "server/discover"
+                  ]
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "hood-tools",
+          "title": "The tool list is a menu with a contract.",
+          "caption": "Names, descriptions and input schemas.",
+          "narration": "The client requests tools list. Each tool has a name, description and input schema. Search rooms accepts dates and guest count; create reservation also needs the selected offer and required approval. These contracts help the model choose a supported action and help the application reject malformed arguments. A tool description is useful guidance, but it is not a substitute for validation or authorization.",
+          "actors": [
+            "client",
+            "server",
+            "api"
+          ],
+          "flow": [
+            {
+              "fromActor": "client",
+              "toActor": "server",
+              "label": "tools/list",
+              "detail": "Discover supported operations",
+              "fraction": 0.2
+            },
+            {
+              "fromActor": "server",
+              "toActor": "client",
+              "label": "Tool definitions",
+              "detail": "Descriptions · schemas",
+              "fraction": 0.52
+            }
+          ],
+          "projections": [
+            {
+              "entity": "server",
+              "kind": "application",
+              "status": "Sample system data",
+              "application": {
+                "id": "server",
+                "title": "Hotel tool catalog",
+                "accent": "#FB923C",
+                "layout": "table",
+                "columns": [
+                  "Tool",
+                  "Operation"
+                ],
+                "rows": [
+                  [
+                    "search_rooms",
+                    "Read availability"
+                  ],
+                  [
+                    "create_reservation",
+                    "Create approved booking"
+                  ]
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "hood-call",
+          "title": "A tool call is a request with an identity.",
+          "caption": "Request ID connects the reply to its call.",
+          "narration": "Tools call names the selected tool and supplies its arguments. JSON R P C gives the request an identifier so the reply can be matched to it. The current revision also carries protocol version and relevant client capabilities in request metadata. You do not need to memorize the envelope to understand the workflow: the important point is that a defined request produces a corresponding, inspectable result.",
+          "actors": [
+            "client",
+            "server",
+            "api"
+          ],
+          "flow": [
+            {
+              "fromActor": "client",
+              "toActor": "server",
+              "label": "tools/call",
+              "detail": "Request 42",
+              "fraction": 0.25
+            },
+            {
+              "fromActor": "server",
+              "toActor": "client",
+              "label": "Complete result",
+              "detail": "Reply to request 42",
+              "fraction": 0.57
+            }
+          ],
+          "projections": [
+            {
+              "entity": "server",
+              "kind": "application",
+              "status": "Sample system data",
+              "application": {
+                "id": "server",
+                "title": "MCP request inspector",
+                "accent": "#FB923C",
+                "layout": "editor",
+                "messages": [
+                  {
+                    "author": "JSON-RPC · request 42",
+                    "text": "method: tools/call\ntool: search_rooms\nprotocol: 2026-07-28"
+                  },
+                  {
+                    "author": "Result",
+                    "text": "resultType: complete"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "hood-primitives",
+          "title": "Tools act. Resources inform. Prompts guide.",
+          "caption": "Three distinct server features.",
+          "narration": "MCP servers can expose more than tools. Resources provide context, such as a cancellation policy the application can read. Prompts are reusable interaction templates, such as a hotel planning guide. Tools perform operations, such as checking availability or creating a booking. A resource read is not a booking, and selecting a prompt does not grant permission to perform every action described in that prompt.",
+          "actors": [
+            "server",
+            "tools",
+            "resources",
+            "prompts"
+          ],
+          "flow": [
+            {
+              "fromActor": "server",
+              "toActor": "resources",
+              "label": "Read context",
+              "detail": "Cancellation policy",
+              "fraction": 0.25
+            },
+            {
+              "fromActor": "server",
+              "toActor": "tools",
+              "label": "Invoke operation",
+              "detail": "Search or reserve",
+              "fraction": 0.55
+            }
+          ],
+          "projections": [
+            {
+              "entity": "resources",
+              "kind": "application",
+              "status": "Sample system data",
+              "application": {
+                "id": "resources",
+                "title": "Hotel policy",
+                "accent": "#34D399",
+                "layout": "editor",
+                "messages": [
+                  {
+                    "author": "hotel://policies/cancellation",
+                    "text": "Free cancellation before the stated cutoff.\nReview the exact offer before booking."
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "hood-transports",
+          "title": "Local and remote use the same concepts.",
+          "caption": "Stdio locally. Streamable HTTP remotely.",
+          "narration": "A server may run as a local process using standard input and output, or as a remote service using Streamable H T T P. The transport moves the messages. The tool contract describes the operation. In our hotel example the server is remote. Choosing a different transport does not change the difference between a search and a reservation, or remove the need for permissions.",
+          "actors": [
+            "client",
+            "server",
+            "api"
+          ],
+          "flow": [
+            {
+              "fromActor": "client",
+              "toActor": "server",
+              "label": "Streamable HTTP",
+              "detail": "Remote hotel server",
+              "fraction": 0.3
+            }
+          ],
+          "projections": [
+            {
+              "entity": "client",
+              "kind": "application",
+              "status": "Sample system data",
+              "application": {
+                "id": "client",
+                "title": "Connection settings",
+                "accent": "#60A5FA",
+                "layout": "form",
+                "fields": [
+                  [
+                    "Local option",
+                    "stdio"
+                  ],
+                  [
+                    "Hotel example",
+                    "Streamable HTTP"
+                  ],
+                  [
+                    "Protocol",
+                    "JSON-RPC messages"
+                  ]
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "hood-permissions",
+          "title": "Access and approval are separate checks.",
+          "caption": "Account access does not approve every write.",
+          "narration": "For a protected remote service, authorization establishes what the application may access on the user’s behalf. The host also controls which tools are enabled and which actions need confirmation. The hotel enforces its own business rules. These checks work together. MCP provides a standard interface, but it does not automatically make a connected server trustworthy or guarantee that an action is appropriate.",
+          "actors": [
+            "chatgpt",
+            "gate",
+            "server"
+          ],
+          "flow": [
+            {
+              "fromActor": "chatgpt",
+              "toActor": "gate",
+              "label": "Review action",
+              "detail": "User approval",
+              "fraction": 0.25
+            },
+            {
+              "fromActor": "gate",
+              "toActor": "server",
+              "label": "Allowed operation",
+              "detail": "Scoped access",
+              "fraction": 0.58
+            }
+          ],
+          "projections": [
+            {
+              "entity": "gate",
+              "kind": "application",
+              "status": "Sample system data",
+              "application": {
+                "id": "gate",
+                "title": "Action permissions",
+                "accent": "#A3E635",
+                "layout": "dashboard",
+                "fields": [
+                  [
+                    "Account access",
+                    "Authorized scope"
+                  ],
+                  [
+                    "Write action",
+                    "Ask for confirmation"
+                  ],
+                  [
+                    "Business rules",
+                    "Checked by hotel"
+                  ],
+                  [
+                    "Audit",
+                    "Request and result"
+                  ]
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "hood-map",
+          "title": "Return to the same workflow.",
+          "caption": "The protocol connects components; it is not the whole application.",
+          "narration": "Close the technical view and return to our map. The application interprets and coordinates. MCP carries standard exchanges between client and server. The server integrates with the hotel, and the hotel owns its records. Clear boundaries make the story easier to understand and the system easier to debug. When something goes wrong, we can identify which responsibility failed instead of calling the entire chain the AI.",
+          "actors": [
+            "guest",
+            "chatgpt",
+            "server",
+            "api",
+            "hotel"
+          ],
+          "flow": [
+            {
+              "fromActor": "chatgpt",
+              "toActor": "server",
+              "label": "Standard exchange",
+              "detail": "Defined capabilities",
+              "fraction": 0.33
+            }
+          ],
+          "projections": [],
+          "portal": "out"
+        }
+      ]
+    },
+    {
+      "id": "failure",
+      "title": "5 · When Things Go Wrong",
+      "targetSeconds": 90,
+      "scenes": [
+        {
+          "id": "failure-denied",
+          "title": "You can say no.",
+          "caption": "No approval → no reservation call.",
+          "narration": "First, you reject the booking. The application stops before the reservation operation. The search result can remain visible, but there is no new hotel confirmation and no inventory change. The animation must stop at the approval gate, because a denied request is not a request that somehow continues invisibly behind the scenes.",
+          "actors": [
+            "guest",
+            "gate",
+            "server"
+          ],
+          "flow": [
+            {
+              "fromActor": "guest",
+              "toActor": "gate",
+              "label": "Denied",
+              "detail": "Stop before write",
+              "fraction": 0.3
+            }
+          ],
+          "projections": [
+            {
+              "entity": "gate",
+              "kind": "application",
+              "status": "Sample system data",
+              "application": {
+                "id": "gate",
+                "title": "Booking approval",
+                "accent": "#A3E635",
+                "layout": "dashboard",
+                "fields": [
+                  [
+                    "Decision",
+                    "Denied"
+                  ],
+                  [
+                    "Reservation call",
+                    "Not sent"
+                  ],
+                  [
+                    "Hotel records",
+                    "Unchanged"
+                  ]
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "failure-soldout",
+          "title": "Availability can change before you approve.",
+          "caption": "A search result is not a guaranteed hold.",
+          "narration": "Second, another guest takes the remaining offer while you are reviewing it. The hotel rechecks availability during creation and returns unavailable. ChatGPT should explain that result and offer another search. It must not reuse an old availability snapshot as proof of a successful reservation. A confirmation number appears only when the hotel has actually created the booking.",
+          "actors": [
+            "server",
+            "api",
+            "hotel"
+          ],
+          "flow": [
+            {
+              "fromActor": "api",
+              "toActor": "hotel",
+              "label": "Recheck offer",
+              "detail": "Before commit",
+              "fraction": 0.2
+            },
+            {
+              "fromActor": "hotel",
+              "toActor": "server",
+              "label": "Unavailable",
+              "detail": "No confirmation",
+              "fraction": 0.55
+            }
+          ],
+          "projections": [
+            {
+              "entity": "hotel",
+              "kind": "application",
+              "status": "Sample system data",
+              "application": {
+                "id": "hotel",
+                "title": "Reservation result",
+                "accent": "#34D399",
+                "layout": "dashboard",
+                "fields": [
+                  [
+                    "Selected offer",
+                    "No longer available"
+                  ],
+                  [
+                    "Booking created",
+                    "No"
+                  ],
+                  [
+                    "Confirmation",
+                    "None"
+                  ],
+                  [
+                    "Next action",
+                    "Search again"
+                  ]
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "failure-timeout",
+          "title": "A timeout is an unknown outcome.",
+          "caption": "No reply is not proof of success or failure.",
+          "narration": "Third, the request times out. Perhaps it never reached the hotel, or perhaps the hotel wrote the reservation and the reply was lost. The application should not guess. It should check the operation status or retry through a carefully designed deduplication mechanism. A new protocol request identifier is not, by itself, a business guarantee against creating the same booking twice.",
+          "actors": [
+            "client",
+            "server",
+            "hotel"
+          ],
+          "flow": [
+            {
+              "fromActor": "client",
+              "toActor": "server",
+              "label": "Request timed out",
+              "detail": "Outcome unknown",
+              "fraction": 0.3
+            }
+          ],
+          "projections": [
+            {
+              "entity": "server",
+              "kind": "application",
+              "status": "Sample system data",
+              "application": {
+                "id": "server",
+                "title": "Operation status",
+                "accent": "#FB923C",
+                "layout": "dashboard",
+                "fields": [
+                  [
+                    "Network reply",
+                    "Missing"
+                  ],
+                  [
+                    "Business outcome",
+                    "Unknown"
+                  ],
+                  [
+                    "Safe next step",
+                    "Check booking status"
+                  ],
+                  [
+                    "Retry policy",
+                    "Deduplicate writes"
+                  ]
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "failure-retry",
+          "title": "Retry the operation safely.",
+          "caption": "One approved intent. At most one booking.",
+          "narration": "A booking request key lets the hotel integration recognize a repeated attempt for the same approved intent. If the first attempt succeeded, the system returns the existing confirmation instead of creating another room reservation. This behavior must be implemented and tested in the application or backend. It is not a magic property of a glowing line on a diagram.",
+          "actors": [
+            "server",
+            "api",
+            "hotel"
+          ],
+          "flow": [
+            {
+              "fromActor": "server",
+              "toActor": "api",
+              "label": "Retry same intent",
+              "detail": "booking-request-17",
+              "fraction": 0.23
+            },
+            {
+              "fromActor": "hotel",
+              "toActor": "server",
+              "label": "Existing result",
+              "detail": "HB-2048 · not duplicated",
+              "fraction": 0.57
+            }
+          ],
+          "projections": [
+            {
+              "entity": "hotel",
+              "kind": "application",
+              "status": "Sample system data",
+              "application": {
+                "id": "hotel",
+                "title": "Booking audit",
+                "accent": "#34D399",
+                "layout": "table",
+                "columns": [
+                  "Request key",
+                  "Reservations"
+                ],
+                "rows": [
+                  [
+                    "booking-request-17",
+                    "1"
+                  ],
+                  [
+                    "Confirmation",
+                    "HB-2048"
+                  ]
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "failure-recap",
+          "title": "Show the actual result, including uncertainty.",
+          "caption": "Denied · unavailable · unknown · confirmed.",
+          "narration": "These outcomes deserve different messages. Denied means do not send the write. Unavailable means the hotel rejected the offer. Unknown means investigate before claiming success or retrying blindly. Confirmed means the backend returned a completed reservation. A useful AI application makes these distinctions visible to the person using it, rather than hiding them behind the same cheerful response.",
+          "actors": [
+            "chatgpt",
+            "server",
+            "hotel"
+          ],
+          "flow": [
+            {
+              "fromActor": "server",
+              "toActor": "chatgpt",
+              "label": "Actual outcome",
+              "detail": "Honest user feedback",
+              "fraction": 0.35
+            }
+          ],
+          "projections": [
+            {
+              "entity": "chatgpt",
+              "kind": "chat",
+              "status": "Illustrative connected app",
+              "answer": "The outcome is unknown. I will check status."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "takeaways",
+      "title": "6 · Takeaways",
+      "targetSeconds": 45,
+      "scenes": [
+        {
+          "id": "recap-answer",
+          "title": "Yes—when a real system completes the action.",
+          "caption": "Chat → supported operation → verified result.",
+          "narration": "Can ChatGPT help book a real hotel? Yes, when it is connected to an implemented service with the required permissions and the hotel actually completes the action. The model interprets your intent. The application coordinates a supported request. The hotel supplies the facts and performs the booking. The answer should reflect the result that came back.",
+          "actors": [
+            "guest",
+            "chatgpt",
+            "server",
+            "api",
+            "hotel"
+          ],
+          "flow": [
+            {
+              "fromActor": "hotel",
+              "toActor": "api",
+              "label": "Confirmed",
+              "detail": "HB-2048",
+              "fraction": 0.15
+            },
+            {
+              "fromActor": "api",
+              "toActor": "server",
+              "label": "Result",
+              "detail": "Completed reservation",
+              "fraction": 0.35
+            },
+            {
+              "fromActor": "server",
+              "toActor": "chatgpt",
+              "label": "Answer",
+              "detail": "Verified confirmation",
+              "fraction": 0.55
+            }
+          ],
+          "projections": []
+        },
+        {
+          "id": "recap-boundaries",
+          "title": "MCP is the standard, not the hotel or the AI.",
+          "caption": "Standardization does not replace business logic.",
+          "narration": "Remember the boundaries. MCP does not train the model, invent tool implementations, manage hotel inventory, or guarantee user consent. It standardizes how compatible clients and servers exchange capabilities and results. The host, integration and backend still need good engineering. That is why both the real-world interface and the architecture matter when we explain how the system works.",
+          "actors": [
+            "chatgpt",
+            "server",
+            "hotel"
+          ],
+          "flow": [
+            {
+              "fromActor": "chatgpt",
+              "toActor": "server",
+              "label": "MCP",
+              "detail": "Shared interface",
+              "fraction": 0.3
+            }
+          ],
+          "projections": [],
+          "portal": "out"
+        },
+        {
+          "id": "recap-principle",
+          "title": "Ask naturally. Verify the result.",
+          "caption": "One request. Clear responsibility at every step.",
+          "narration": "Here is the principle to keep: ask naturally, act through a defined contract, and verify the result. Once you can follow that chain, a hotel booking, a calendar update or a database lookup becomes much less mysterious. Now let us turn this same example into something you can build with an AI coding assistant.",
+          "actors": [
+            "chatgpt",
+            "server",
+            "hotel"
+          ],
+          "flow": [
+            {
+              "fromActor": "server",
+              "toActor": "chatgpt",
+              "label": "Verified result",
+              "detail": "Ground the answer",
+              "fraction": 0.35
+            }
+          ],
+          "projections": [
+            {
+              "entity": "chatgpt",
+              "kind": "chat",
+              "status": "Illustrative connected app",
+              "answer": "Confirmed by the hotel: HB-2048.",
+              "facts": [
+                [
+                  "Confirmation",
+                  "HB-2048"
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "build",
+      "title": "7 · Build It With AI",
+      "targetSeconds": 180,
+      "scenes": [
+        {
+          "id": "build-typescript-contract",
+          "title": "Build the same contract in TypeScript.",
+          "caption": "Use the full prompt; keep the architecture boundaries.",
+          "narration": "Use the TypeScript prompt to build the same hotel contract. Ask your agent to inspect the official SDK, pin dependencies and declare the protocol version it really supports. Separate the MCP adapter, hotel service and local repository. Start with a search that cannot change any booking records.",
+          "actors": [],
+          "flow": [],
+          "projections": [],
+          "view": "build-ai",
+          "language": "TypeScript",
+          "promptPage": "contract"
+        },
+        {
+          "id": "build-typescript-verify",
+          "title": "Verify the TypeScript implementation.",
+          "caption": "Tests must prove behavior, not just compilation.",
+          "narration": "Then add reservation creation with exact-offer approval, an inventory transaction and a persistent booking request key. Require tests for denied approval, sold-out rooms and duplicate retries. Have the agent demonstrate calls with an inspector and explain the returned confirmation. The full prompt accompanies the video.",
+          "actors": [],
+          "flow": [],
+          "projections": [],
+          "view": "build-ai",
+          "language": "TypeScript",
+          "promptPage": "verify"
+        },
+        {
+          "id": "build-python-contract",
+          "title": "Build the same contract in Python.",
+          "caption": "Use the full prompt; keep the architecture boundaries.",
+          "narration": "The Python prompt exposes the same tools, cancellation-policy resource and planning prompt. Ask for validated data models and a local SQLite repository. Keep transport handlers thin so the mock hotel API can later be replaced. Language choice changes the implementation, not the responsibilities in our diagram.",
+          "actors": [],
+          "flow": [],
+          "projections": [],
+          "view": "build-ai",
+          "language": "Python",
+          "promptPage": "contract"
+        },
+        {
+          "id": "build-python-verify",
+          "title": "Verify the Python implementation.",
+          "caption": "Tests must prove behavior, not just compilation.",
+          "narration": "Ask for tests proving that a search performs no writes, an unapproved request changes nothing, and a repeated approved request returns the same reservation. Show both successful and failed calls. The generated project must explain how hotel data becomes a result the client can inspect.",
+          "actors": [],
+          "flow": [],
+          "projections": [],
+          "view": "build-ai",
+          "language": "Python",
+          "promptPage": "verify"
+        },
+        {
+          "id": "build-go-contract",
+          "title": "Build the same contract in Go.",
+          "caption": "Use the full prompt; keep the architecture boundaries.",
+          "narration": "The Go prompt uses service and repository interfaces, request contexts, timeouts and the official SDK. Require a declared protocol revision. Never mix an old initialization handshake with current request metadata. The goal is the same supported tool contract, not a different architecture for every language.",
+          "actors": [],
+          "flow": [],
+          "projections": [],
+          "view": "build-ai",
+          "language": "Go",
+          "promptPage": "contract"
+        },
+        {
+          "id": "build-go-verify",
+          "title": "Verify the Go implementation.",
+          "caption": "Tests must prove behavior, not just compilation.",
+          "narration": "Run the same acceptance cases in your chosen implementation: read-only search, approved booking, no overselling, safe duplicate retry and honest handling of an unknown outcome. Pause to read each prompt, or copy the complete text from the accompanying file. Verify behavior before connecting a real service.",
+          "actors": [],
+          "flow": [],
+          "projections": [],
+          "view": "build-ai",
+          "language": "Go",
+          "promptPage": "verify"
+        }
+      ]
+    }
+  ]
+}

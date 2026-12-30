@@ -1,0 +1,823 @@
+{
+  "segments": [
+    {
+      "id": "01-map",
+      "startFrame": 0,
+      "windowFrames": 180,
+      "text": "Can ChatGPT book a real hotel? Follow one request, from your message to a confirmed reservation.",
+      "asset": "audio/mcp-demo/01-map.mp3",
+      "audioDurationSeconds": 5.688,
+      "words": [
+        {
+          "text": "Can",
+          "startSeconds": 0.08675,
+          "endSeconds": 0.243
+        },
+        {
+          "text": "ChatGPT",
+          "startSeconds": 0.252208,
+          "endSeconds": 0.895583
+        },
+        {
+          "text": "book",
+          "startSeconds": 0.904791,
+          "endSeconds": 1.070249
+        },
+        {
+          "text": "a",
+          "startSeconds": 1.079416,
+          "endSeconds": 1.106999
+        },
+        {
+          "text": "real",
+          "startSeconds": 1.125375,
+          "endSeconds": 1.336791
+        },
+        {
+          "text": "hotel",
+          "startSeconds": 1.355166,
+          "endSeconds": 1.750374
+        },
+        {
+          "text": "Follow",
+          "startSeconds": 2.3805,
+          "endSeconds": 2.674625
+        },
+        {
+          "text": "one",
+          "startSeconds": 2.683833,
+          "endSeconds": 2.821708
+        },
+        {
+          "text": "request",
+          "startSeconds": 2.840083,
+          "endSeconds": 3.216916
+        },
+        {
+          "text": "from",
+          "startSeconds": 3.409916,
+          "endSeconds": 3.538582
+        },
+        {
+          "text": "your",
+          "startSeconds": 3.547791,
+          "endSeconds": 3.639707
+        },
+        {
+          "text": "message",
+          "startSeconds": 3.648916,
+          "endSeconds": 3.943041
+        },
+        {
+          "text": "to",
+          "startSeconds": 3.961416,
+          "endSeconds": 4.053332
+        },
+        {
+          "text": "a",
+          "startSeconds": 4.0625,
+          "endSeconds": 4.108458
+        },
+        {
+          "text": "confirmed",
+          "startSeconds": 4.126833,
+          "endSeconds": 4.466916
+        },
+        {
+          "text": "reservation",
+          "startSeconds": 4.485291,
+          "endSeconds": 5.018374
+        }
+      ],
+      "fingerprint": "06dcc42c6fd4914fbd1520a105297dd7d1282c1a8ea2cf36f2a5194d2c079f55",
+      "sha256": "7d612cc5e49f53de1c30d8a9d35105dbff197bc0b936b8183113bfa9a1529733"
+    },
+    {
+      "id": "02-ask",
+      "startFrame": 180,
+      "windowFrames": 270,
+      "text": "You ask for a room for two. ChatGPT has your dates and budget, but it still needs the hotel's actual availability.",
+      "asset": "audio/mcp-demo/02-ask.mp3",
+      "audioDurationSeconds": 8.496,
+      "words": [
+        {
+          "text": "You",
+          "startSeconds": 0.1,
+          "endSeconds": 0.3375
+        },
+        {
+          "text": "ask",
+          "startSeconds": 0.35,
+          "endSeconds": 0.6125
+        },
+        {
+          "text": "for",
+          "startSeconds": 0.6375,
+          "endSeconds": 0.8
+        },
+        {
+          "text": "a",
+          "startSeconds": 0.8125,
+          "endSeconds": 0.875
+        },
+        {
+          "text": "room",
+          "startSeconds": 0.9,
+          "endSeconds": 1.15
+        },
+        {
+          "text": "for",
+          "startSeconds": 1.1625,
+          "endSeconds": 1.35
+        },
+        {
+          "text": "two",
+          "startSeconds": 1.3625,
+          "endSeconds": 1.75
+        },
+        {
+          "text": "ChatGPT",
+          "startSeconds": 2.625,
+          "endSeconds": 3.525
+        },
+        {
+          "text": "has",
+          "startSeconds": 3.55,
+          "endSeconds": 3.7375
+        },
+        {
+          "text": "your",
+          "startSeconds": 3.7625,
+          "endSeconds": 3.8875
+        },
+        {
+          "text": "dates",
+          "startSeconds": 3.9,
+          "endSeconds": 4.175
+        },
+        {
+          "text": "and",
+          "startSeconds": 4.1875,
+          "endSeconds": 4.2875
+        },
+        {
+          "text": "budget",
+          "startSeconds": 4.3125,
+          "endSeconds": 4.65
+        },
+        {
+          "text": "but",
+          "startSeconds": 4.9125,
+          "endSeconds": 5.05
+        },
+        {
+          "text": "it",
+          "startSeconds": 5.075,
+          "endSeconds": 5.15
+        },
+        {
+          "text": "still",
+          "startSeconds": 5.1625,
+          "endSeconds": 5.425
+        },
+        {
+          "text": "needs",
+          "startSeconds": 5.4375,
+          "endSeconds": 5.6625
+        },
+        {
+          "text": "the",
+          "startSeconds": 5.6875,
+          "endSeconds": 5.7875
+        },
+        {
+          "text": "hotel's",
+          "startSeconds": 5.8125,
+          "endSeconds": 6.325
+        },
+        {
+          "text": "actual",
+          "startSeconds": 6.35,
+          "endSeconds": 6.75
+        },
+        {
+          "text": "availability",
+          "startSeconds": 6.775,
+          "endSeconds": 7.5875
+        }
+      ],
+      "fingerprint": "bb1b55b0447e63fa4dbe90b6c25dd110272cb96e70b1e83cc96281b84e94fe84",
+      "sha256": "9f4348bf5041c89e3bebb49a8ab637c58033527e5d7a8d177a211a5d71b47bc4"
+    },
+    {
+      "id": "03-check",
+      "startFrame": 450,
+      "windowFrames": 270,
+      "text": "With a hotel connector configured, MCP carries the supported search request to the hotel system. Checking rooms does not make a booking.",
+      "asset": "audio/mcp-demo/03-check.mp3",
+      "audioDurationSeconds": 8.568,
+      "words": [
+        {
+          "text": "With",
+          "startSeconds": 0.096708,
+          "endSeconds": 0.260249
+        },
+        {
+          "text": "a",
+          "startSeconds": 0.283625,
+          "endSeconds": 0.330333
+        },
+        {
+          "text": "hotel",
+          "startSeconds": 0.35375,
+          "endSeconds": 0.727583
+        },
+        {
+          "text": "connector",
+          "startSeconds": 0.73925,
+          "endSeconds": 1.136458
+        },
+        {
+          "text": "configured",
+          "startSeconds": 1.159833,
+          "endSeconds": 1.697208
+        },
+        {
+          "text": "MCP",
+          "startSeconds": 1.954208,
+          "endSeconds": 2.491583
+        },
+        {
+          "text": "carries",
+          "startSeconds": 2.514958,
+          "endSeconds": 2.853749
+        },
+        {
+          "text": "the",
+          "startSeconds": 2.877083,
+          "endSeconds": 2.982208
+        },
+        {
+          "text": "supported",
+          "startSeconds": 2.993916,
+          "endSeconds": 3.414457
+        },
+        {
+          "text": "search",
+          "startSeconds": 3.437833,
+          "endSeconds": 3.694833
+        },
+        {
+          "text": "request",
+          "startSeconds": 3.706541,
+          "endSeconds": 4.103749
+        },
+        {
+          "text": "to",
+          "startSeconds": 4.127083,
+          "endSeconds": 4.197166
+        },
+        {
+          "text": "the",
+          "startSeconds": 4.220541,
+          "endSeconds": 4.313999
+        },
+        {
+          "text": "hotel",
+          "startSeconds": 4.337375,
+          "endSeconds": 4.687833
+        },
+        {
+          "text": "system",
+          "startSeconds": 4.711208,
+          "endSeconds": 5.143458
+        },
+        {
+          "text": "Checking",
+          "startSeconds": 5.969625,
+          "endSeconds": 6.366833
+        },
+        {
+          "text": "rooms",
+          "startSeconds": 6.390166,
+          "endSeconds": 6.647166
+        },
+        {
+          "text": "does",
+          "startSeconds": 6.670541,
+          "endSeconds": 6.845791
+        },
+        {
+          "text": "not",
+          "startSeconds": 6.857458,
+          "endSeconds": 7.056041
+        },
+        {
+          "text": "make",
+          "startSeconds": 7.06775,
+          "endSeconds": 7.254666
+        },
+        {
+          "text": "a",
+          "startSeconds": 7.266375,
+          "endSeconds": 7.324791
+        },
+        {
+          "text": "booking",
+          "startSeconds": 7.336458,
+          "endSeconds": 7.733666
+        }
+      ],
+      "fingerprint": "326779a6a45f2428e755abceb911cf9bedd997e6c8bfab74ff3bd36c72b14498",
+      "sha256": "5976cc07c01eccc768890de16a2080f09d9d9c371278db84972819a4e8a5cc79"
+    },
+    {
+      "id": "04-options",
+      "startFrame": 720,
+      "windowFrames": 270,
+      "text": "The hotel returns an available room and its total price. ChatGPT presents those real results, instead of inventing an answer.",
+      "asset": "audio/mcp-demo/04-options.mp3",
+      "audioDurationSeconds": 8.568,
+      "words": [
+        {
+          "text": "The",
+          "startSeconds": 0.096708,
+          "endSeconds": 0.213541
+        },
+        {
+          "text": "hotel",
+          "startSeconds": 0.236916,
+          "endSeconds": 0.634124
+        },
+        {
+          "text": "returns",
+          "startSeconds": 0.645791,
+          "endSeconds": 1.042999
+        },
+        {
+          "text": "an",
+          "startSeconds": 1.066375,
+          "endSeconds": 1.148166
+        },
+        {
+          "text": "available",
+          "startSeconds": 1.1715,
+          "endSeconds": 1.650458
+        },
+        {
+          "text": "room",
+          "startSeconds": 1.673833,
+          "endSeconds": 1.919166
+        },
+        {
+          "text": "and",
+          "startSeconds": 1.942541,
+          "endSeconds": 2.035999
+        },
+        {
+          "text": "its",
+          "startSeconds": 2.059333,
+          "endSeconds": 2.211208
+        },
+        {
+          "text": "total",
+          "startSeconds": 2.234583,
+          "endSeconds": 2.514958
+        },
+        {
+          "text": "price",
+          "startSeconds": 2.538333,
+          "endSeconds": 2.993958
+        },
+        {
+          "text": "ChatGPT",
+          "startSeconds": 3.820083,
+          "endSeconds": 4.696249
+        },
+        {
+          "text": "presents",
+          "startSeconds": 4.719625,
+          "endSeconds": 5.151875
+        },
+        {
+          "text": "those",
+          "startSeconds": 5.17525,
+          "endSeconds": 5.373833
+        },
+        {
+          "text": "real",
+          "startSeconds": 5.397208,
+          "endSeconds": 5.630833
+        },
+        {
+          "text": "results",
+          "startSeconds": 5.642541,
+          "endSeconds": 6.121499
+        },
+        {
+          "text": "instead",
+          "startSeconds": 6.320083,
+          "endSeconds": 6.658874
+        },
+        {
+          "text": "of",
+          "startSeconds": 6.670541,
+          "endSeconds": 6.752332
+        },
+        {
+          "text": "inventing",
+          "startSeconds": 6.764,
+          "endSeconds": 7.207916
+        },
+        {
+          "text": "an",
+          "startSeconds": 7.231291,
+          "endSeconds": 7.301374
+        },
+        {
+          "text": "answer",
+          "startSeconds": 7.32475,
+          "endSeconds": 7.733625
+        }
+      ],
+      "fingerprint": "11207a1a197e5f4c6c26c8c732bd1401cdea062a08d220f1aa63296b585dd7c8",
+      "sha256": "bc67d8748ef1000e790fde9312c962e0caa1fd5b1a14cb87b75aeb230323e514"
+    },
+    {
+      "id": "05-approve",
+      "startFrame": 990,
+      "windowFrames": 270,
+      "text": "You choose the room and approve the exact dates and price. Only then does ChatGPT request a reservation through the connection.",
+      "asset": "audio/mcp-demo/05-approve.mp3",
+      "audioDurationSeconds": 8.64,
+      "words": [
+        {
+          "text": "You",
+          "startSeconds": 0.1,
+          "endSeconds": 0.2875
+        },
+        {
+          "text": "choose",
+          "startSeconds": 0.3125,
+          "endSeconds": 0.5875
+        },
+        {
+          "text": "the",
+          "startSeconds": 0.6125,
+          "endSeconds": 0.725
+        },
+        {
+          "text": "room",
+          "startSeconds": 0.75,
+          "endSeconds": 1.0
+        },
+        {
+          "text": "and",
+          "startSeconds": 1.025,
+          "endSeconds": 1.1125
+        },
+        {
+          "text": "approve",
+          "startSeconds": 1.1375,
+          "endSeconds": 1.4875
+        },
+        {
+          "text": "the",
+          "startSeconds": 1.5125,
+          "endSeconds": 1.575
+        },
+        {
+          "text": "exact",
+          "startSeconds": 1.6,
+          "endSeconds": 2.075
+        },
+        {
+          "text": "dates",
+          "startSeconds": 2.0875,
+          "endSeconds": 2.35
+        },
+        {
+          "text": "and",
+          "startSeconds": 2.3625,
+          "endSeconds": 2.4625
+        },
+        {
+          "text": "price",
+          "startSeconds": 2.475,
+          "endSeconds": 2.975
+        },
+        {
+          "text": "Only",
+          "startSeconds": 3.8625,
+          "endSeconds": 4.1625
+        },
+        {
+          "text": "then",
+          "startSeconds": 4.1875,
+          "endSeconds": 4.4125
+        },
+        {
+          "text": "does",
+          "startSeconds": 4.4375,
+          "endSeconds": 4.625
+        },
+        {
+          "text": "ChatGPT",
+          "startSeconds": 4.6375,
+          "endSeconds": 5.575
+        },
+        {
+          "text": "request",
+          "startSeconds": 5.5875,
+          "endSeconds": 6.0125
+        },
+        {
+          "text": "a",
+          "startSeconds": 6.0375,
+          "endSeconds": 6.075
+        },
+        {
+          "text": "reservation",
+          "startSeconds": 6.1,
+          "endSeconds": 6.8
+        },
+        {
+          "text": "through",
+          "startSeconds": 6.825,
+          "endSeconds": 7.0125
+        },
+        {
+          "text": "the",
+          "startSeconds": 7.025,
+          "endSeconds": 7.125
+        },
+        {
+          "text": "connection",
+          "startSeconds": 7.15,
+          "endSeconds": 7.7375
+        }
+      ],
+      "fingerprint": "2dccbe2c270a5c1bc206070a20ee94c42a3164e3852115c7e70b9ea410eb4cb6",
+      "sha256": "368df9f5709075e44a756ed43f3d57e18af9943960a920a4e52c79852e4ec5c5"
+    },
+    {
+      "id": "06-booked",
+      "startFrame": 1260,
+      "windowFrames": 270,
+      "text": "The hotel checks availability again and creates the reservation. Its confirmation number comes back to ChatGPT, so you can see what actually succeeded.",
+      "asset": "audio/mcp-demo/06-booked.mp3",
+      "audioDurationSeconds": 8.544,
+      "words": [
+        {
+          "text": "The",
+          "startSeconds": 0.092,
+          "endSeconds": 0.207541
+        },
+        {
+          "text": "hotel",
+          "startSeconds": 0.228583,
+          "endSeconds": 0.564708
+        },
+        {
+          "text": "checks",
+          "startSeconds": 0.575208,
+          "endSeconds": 0.806291
+        },
+        {
+          "text": "availability",
+          "startSeconds": 0.827291,
+          "endSeconds": 1.426041
+        },
+        {
+          "text": "again",
+          "startSeconds": 1.447041,
+          "endSeconds": 1.762166
+        },
+        {
+          "text": "and",
+          "startSeconds": 1.772708,
+          "endSeconds": 1.867249
+        },
+        {
+          "text": "creates",
+          "startSeconds": 1.88825,
+          "endSeconds": 2.224375
+        },
+        {
+          "text": "the",
+          "startSeconds": 2.234875,
+          "endSeconds": 2.329416
+        },
+        {
+          "text": "reservation",
+          "startSeconds": 2.339916,
+          "endSeconds": 2.938666
+        },
+        {
+          "text": "Its",
+          "startSeconds": 3.676458,
+          "endSeconds": 3.865541
+        },
+        {
+          "text": "confirmation",
+          "startSeconds": 3.876041,
+          "endSeconds": 4.411749
+        },
+        {
+          "text": "number",
+          "startSeconds": 4.432791,
+          "endSeconds": 4.695416
+        },
+        {
+          "text": "comes",
+          "startSeconds": 4.716375,
+          "endSeconds": 4.926458
+        },
+        {
+          "text": "back",
+          "startSeconds": 4.947458,
+          "endSeconds": 5.147041
+        },
+        {
+          "text": "to",
+          "startSeconds": 5.157583,
+          "endSeconds": 5.231124
+        },
+        {
+          "text": "ChatGPT",
+          "startSeconds": 5.252083,
+          "endSeconds": 6.039916
+        },
+        {
+          "text": "so",
+          "startSeconds": 6.3025,
+          "endSeconds": 6.376041
+        },
+        {
+          "text": "you",
+          "startSeconds": 6.386541,
+          "endSeconds": 6.491582
+        },
+        {
+          "text": "can",
+          "startSeconds": 6.502083,
+          "endSeconds": 6.628124
+        },
+        {
+          "text": "see",
+          "startSeconds": 6.638666,
+          "endSeconds": 6.775207
+        },
+        {
+          "text": "what",
+          "startSeconds": 6.785708,
+          "endSeconds": 6.922249
+        },
+        {
+          "text": "actually",
+          "startSeconds": 6.943291,
+          "endSeconds": 7.300416
+        },
+        {
+          "text": "succeeded",
+          "startSeconds": 7.321416,
+          "endSeconds": 7.794124
+        }
+      ],
+      "fingerprint": "9c9755e99af3bd6e79ac269374c6ea3427b594777215c2adfb50d40a6930693f",
+      "sha256": "07a5ddc97c061bece1d3a7141ee546992dd6f75a15a2c11b6c2c151e8009ea54"
+    },
+    {
+      "id": "07-recap",
+      "startFrame": 1530,
+      "windowFrames": 270,
+      "text": "You ask. The hotel supplies the facts. You approve. The system confirms. MCP is the connection standard, not the hotel, and not the AI.",
+      "asset": "audio/mcp-demo/07-recap.mp3",
+      "audioDurationSeconds": 8.64,
+      "words": [
+        {
+          "text": "You",
+          "startSeconds": 0.082666,
+          "endSeconds": 0.229707
+        },
+        {
+          "text": "ask",
+          "startSeconds": 0.246083,
+          "endSeconds": 0.556541
+        },
+        {
+          "text": "The",
+          "startSeconds": 1.119291,
+          "endSeconds": 1.192832
+        },
+        {
+          "text": "hotel",
+          "startSeconds": 1.209166,
+          "endSeconds": 1.511457
+        },
+        {
+          "text": "supplies",
+          "startSeconds": 1.527791,
+          "endSeconds": 1.838249
+        },
+        {
+          "text": "the",
+          "startSeconds": 1.854583,
+          "endSeconds": 1.928124
+        },
+        {
+          "text": "facts",
+          "startSeconds": 1.936291,
+          "endSeconds": 2.279416
+        },
+        {
+          "text": "You",
+          "startSeconds": 2.843125,
+          "endSeconds": 2.998333
+        },
+        {
+          "text": "approve",
+          "startSeconds": 3.006541,
+          "endSeconds": 3.415041
+        },
+        {
+          "text": "The",
+          "startSeconds": 3.986916,
+          "endSeconds": 4.076791
+        },
+        {
+          "text": "system",
+          "startSeconds": 4.093125,
+          "endSeconds": 4.379083
+        },
+        {
+          "text": "confirms",
+          "startSeconds": 4.395416,
+          "endSeconds": 4.869291
+        },
+        {
+          "text": "MCP",
+          "startSeconds": 5.441166,
+          "endSeconds": 5.857832
+        },
+        {
+          "text": "is",
+          "startSeconds": 5.874166,
+          "endSeconds": 5.947707
+        },
+        {
+          "text": "the",
+          "startSeconds": 5.964041,
+          "endSeconds": 6.029416
+        },
+        {
+          "text": "connection",
+          "startSeconds": 6.04575,
+          "endSeconds": 6.348041
+        },
+        {
+          "text": "standard",
+          "startSeconds": 6.364375,
+          "endSeconds": 6.642166
+        },
+        {
+          "text": "not",
+          "startSeconds": 6.740208,
+          "endSeconds": 6.870916
+        },
+        {
+          "text": "the",
+          "startSeconds": 6.88725,
+          "endSeconds": 6.952625
+        },
+        {
+          "text": "hotel",
+          "startSeconds": 6.968958,
+          "endSeconds": 7.287583
+        },
+        {
+          "text": "and",
+          "startSeconds": 7.434625,
+          "endSeconds": 7.483625
+        },
+        {
+          "text": "not",
+          "startSeconds": 7.5,
+          "endSeconds": 7.614375
+        },
+        {
+          "text": "the",
+          "startSeconds": 7.630708,
+          "endSeconds": 7.704249
+        },
+        {
+          "text": "AI",
+          "startSeconds": 7.712416,
+          "endSeconds": 8.047374
+        }
+      ],
+      "fingerprint": "32d271338c259fe1e74cefc9c0648282a961448a266086f2cf1fef85d1112bc6",
+      "sha256": "f8efe7a9e6ed23620e40565e53d73658b808c98b71e2bb2585b02df3393d1178"
+    }
+  ]
+}

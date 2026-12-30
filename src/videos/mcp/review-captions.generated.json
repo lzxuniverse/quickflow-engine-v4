@@ -1,0 +1,323 @@
+{
+  "sourceEnglishSha256": "ae512fceec16c1e1146489924df71641eae03a4cb8f2eda41cba0fc9f6d90b6e",
+  "languages": [
+    "en",
+    "vi",
+    "es",
+    "fr",
+    "de",
+    "pt-BR"
+  ],
+  "cues": [
+    {
+      "fromMs": 600,
+      "toMs": 4887,
+      "en": "Before Model Context Protocol connecting AI models to real-world tools meant",
+      "vi": "Trước khi có Model Context Protocol, việc nối AI với công cụ thực tế cần",
+      "es": "Antes del Model Context Protocol, conectar modelos de IA a herramientas reales implicaba",
+      "fr": "Avant le Model Context Protocol, relier l'IA aux outils réels obligeait à",
+      "de": "Vor dem Model Context Protocol musste für jedes KI-Tool-Paar",
+      "pt-BR": "Antes do Model Context Protocol, conectar modelos de IA a ferramentas reais exigia"
+    },
+    {
+      "fromMs": 4900,
+      "toMs": 8938,
+      "en": "writing custom glue code for every single pair Five AI apps",
+      "vi": "viết code kết nối riêng cho từng cặp. Năm ứng dụng AI",
+      "es": "escribir código de enlace personalizado para cada par. Cinco apps de IA",
+      "fr": "écrire du code sur mesure pour chaque paire. Cinq apps d'IA",
+      "de": "eigener Verbindungscode geschrieben werden. Fünf KI-Apps",
+      "pt-BR": "escrever código personalizado para cada par. Cinco apps de IA"
+    },
+    {
+      "fromMs": 8950,
+      "toMs": 14250,
+      "en": "talking to ten databases or APIs required fifty fragile integrations Model",
+      "vi": "nói chuyện với mười cơ sở dữ liệu hay API đòi hỏi năm mươi tích hợp mong manh. Model",
+      "es": "hablando con diez bases de datos o APIs requerían cincuenta integraciones frágiles. El Model",
+      "fr": "communiquant avec dix bases ou API exigeaient cinquante intégrations fragiles. Le Model",
+      "de": "mit zehn Datenbanken oder APIs erforderten fünfzig fragile Integrationen. Das Model",
+      "pt-BR": "falando com dez bancos de dados ou APIs exigiam cinquenta integrações frágeis. O Model"
+    },
+    {
+      "fromMs": 14275,
+      "toMs": 18425,
+      "en": "Context Protocol or MCP replaces that tangled web with one open",
+      "vi": "Context Protocol hay MCP thay thế mạng lưới rối rắm đó bằng một chuẩn mở",
+      "es": "Context Protocol o MCP reemplaza esa red enredada con un estándar abierto",
+      "fr": "Context Protocol ou MCP remplace ce réseau complexe par un standard ouvert",
+      "de": "Context Protocol oder MCP ersetzt dieses Geflecht durch einen offenen",
+      "pt-BR": "Context Protocol ou MCP substitui essa teia por um padrão aberto"
+    },
+    {
+      "fromMs": 18600,
+      "toMs": 21562,
+      "en": "universal standard much like USB-C for AI",
+      "vi": "thống nhất, giống như cổng USB-C dành cho AI.",
+      "es": "y universal, muy parecido al USB-C para la IA.",
+      "fr": "et universel, un peu comme l'USB-C pour l'IA.",
+      "de": "universellen Standard, ähnlich wie USB-C für KI.",
+      "pt-BR": "e universal, muito parecido com o USB-C para IA."
+    },
+    {
+      "fromMs": 29100,
+      "toMs": 33538,
+      "en": "MCP splits the system into three clean roles First is the",
+      "vi": "MCP chia hệ thống thành ba vai trò gọn gàng. Đầu tiên là",
+      "es": "MCP divide el sistema en tres roles claros. Primero está el",
+      "fr": "MCP divise le système en trois rôles clairs. D'abord le",
+      "de": "MCP teilt das System in drei klare Rollen. Zuerst der",
+      "pt-BR": "O MCP divide o sistema em três papéis claros. Primeiro está o"
+    },
+    {
+      "fromMs": 33550,
+      "toMs": 36838,
+      "en": "MCP Host the AI app you use every day like Claude",
+      "vi": "MCP Host, ứng dụng AI bạn dùng hằng ngày như Claude,",
+      "es": "MCP Host, la aplicación de IA que usas a diario como Claude,",
+      "fr": "MCP Host, l'application d'IA du quotidien comme Claude,",
+      "de": "MCP Host, die KI-App wie Claude,",
+      "pt-BR": "MCP Host, o app de IA que você usa todo dia como Claude,"
+    },
+    {
+      "fromMs": 36938,
+      "toMs": 41400,
+      "en": "Cursor or an IDE Inside the Host lives an MCP Client",
+      "vi": "Cursor hoặc IDE. Bên trong Host có một MCP Client,",
+      "es": "Cursor o un IDE. Dentro del Host vive un MCP Client,",
+      "fr": "Cursor ou un IDE. Dans le Host vit un MCP Client,",
+      "de": "Cursor oder eine IDE. Im Host läuft ein MCP Client,",
+      "pt-BR": "Cursor ou uma IDE. Dentro do Host vive um MCP Client,"
+    },
+    {
+      "fromMs": 41675,
+      "toMs": 46538,
+      "en": "which maintains a dedicated one-to-one connection to an MCP Server Each",
+      "vi": "duy trì kết nối một-một chuyên biệt tới một MCP Server. Mỗi",
+      "es": "que mantiene una conexión uno a uno dedicada con un MCP Server. Cada",
+      "fr": "qui maintient une connexion dédiée un-à-un avec un MCP Server. Chaque",
+      "de": "der eine dedizierte Eins-zu-eins-Verbindung zu einem MCP Server hält. Jeder",
+      "pt-BR": "que mantém uma conexão um-para-um dedicada a um MCP Server. Cada"
+    },
+    {
+      "fromMs": 46562,
+      "toMs": 49963,
+      "en": "MCP Server is a lightweight adapter wrapping a real tool like",
+      "vi": "MCP Server là lớp chuyển đổi gọn nhẹ bọc lấy công cụ thực tế như",
+      "es": "MCP Server es un adaptador ligero que envuelve una herramienta real como",
+      "fr": "MCP Server est un adaptateur léger encapsulant un outil réel comme",
+      "de": "MCP Server ist ein schlanker Adapter für ein echtes Tool wie",
+      "pt-BR": "MCP Server é um adaptador leve envolvendo uma ferramenta real como"
+    },
+    {
+      "fromMs": 49988,
+      "toMs": 52450,
+      "en": "GitHub PostgreSQL or Shopify",
+      "vi": "GitHub, PostgreSQL hay Shopify.",
+      "es": "GitHub, PostgreSQL o Shopify.",
+      "fr": "GitHub, PostgreSQL ou Shopify.",
+      "de": "GitHub, PostgreSQL oder Shopify.",
+      "pt-BR": "GitHub, PostgreSQL ou Shopify."
+    },
+    {
+      "fromMs": 59767,
+      "toMs": 65042,
+      "en": "How do they actually talk Every message uses JSON-RPC 2.0 over",
+      "vi": "Chúng giao tiếp thế nào? Mọi thông điệp đều dùng JSON-RPC 2.0 qua",
+      "es": "¿Cómo se comunican realmente? Cada mensaje usa JSON-RPC 2.0 sobre",
+      "fr": "Comment communiquent-ils ? Chaque message utilise JSON-RPC 2.0 sur",
+      "de": "Wie kommunizieren sie? Jede Nachricht nutzt JSON-RPC 2.0 über",
+      "pt-BR": "Como eles conversam? Toda mensagem usa JSON-RPC 2.0 sobre"
+    },
+    {
+      "fromMs": 65055,
+      "toMs": 69367,
+      "en": "a transport layer standard input-output for fast local tools or Streamable",
+      "vi": "tầng truyền tải: standard input-output cho công cụ cục bộ nhanh hoặc Streamable",
+      "es": "una capa de transporte: entrada/salida estándar para herramientas locales o Streamable",
+      "fr": "une couche transport : stdio pour les outils locaux rapides ou Streamable",
+      "de": "eine Transportschicht: Standard-I/O für lokale Tools oder Streamable",
+      "pt-BR": "uma camada de transporte: entrada/saída padrão para ferramentas locais ou Streamable"
+    },
+    {
+      "fromMs": 69392,
+      "toMs": 74067,
+      "en": "HTTP for remote cloud servers When a session starts the Client",
+      "vi": "HTTP cho server đám mây từ xa. Khi phiên làm việc bắt đầu, Client",
+      "es": "HTTP para servidores en la nube. Al iniciar una sesión, el Client",
+      "fr": "HTTP pour le cloud. Au démarrage d'une session, le Client",
+      "de": "HTTP für Cloud-Server. Beim Sitzungsstart sendet der Client",
+      "pt-BR": "HTTP para servidores na nuvem. Ao iniciar uma sessão, o Client"
+    },
+    {
+      "fromMs": 74092,
+      "toMs": 79317,
+      "en": "sends an initialize request Both sides exchange protocol versions and negotiate",
+      "vi": "gửi yêu cầu initialize. Hai bên trao đổi phiên bản giao thức và đàm phán",
+      "es": "envía una solicitud initialize. Ambos lados intercambian versiones del protocolo y negocian",
+      "fr": "envoie une requête initialize. Les deux côtés échangent leurs versions et négocient",
+      "de": "eine initialize-Anfrage. Beide Seiten tauschen Protokollversionen aus und handeln",
+      "pt-BR": "envia uma requisição initialize. Os dois lados trocam versões e negociam"
+    },
+    {
+      "fromMs": 79342,
+      "toMs": 81379,
+      "en": "capabilities before any data moves",
+      "vi": "năng lực trước khi bất kỳ dữ liệu nào di chuyển.",
+      "es": "capacidades antes de mover datos.",
+      "fr": "leurs capacités avant tout transfert.",
+      "de": "Fähigkeiten aus, bevor Daten fließen.",
+      "pt-BR": "capacidades antes de mover qualquer dado."
+    },
+    {
+      "fromMs": 90433,
+      "toMs": 95670,
+      "en": "Next comes discovery The Client queries tools / list resources /",
+      "vi": "Tiếp theo là bước khám phá. Client truy vấn tools/list, resources/list",
+      "es": "Luego viene el descubrimiento. El Client consulta tools/list, resources/list",
+      "fr": "Vient ensuite la découverte. Le Client interroge tools/list, resources/list",
+      "de": "Als Nächstes folgt Discovery. Der Client fragt tools/list, resources/list",
+      "pt-BR": "Depois vem a descoberta. O Client consulta tools/list, resources/list"
+    },
+    {
+      "fromMs": 95695,
+      "toMs": 100383,
+      "en": "list and prompts / list from each connected server Servers respond",
+      "vi": "và prompts/list từ từng server đã kết nối. Server phản hồi",
+      "es": "y prompts/list de cada servidor conectado. Los servidores responden",
+      "fr": "et prompts/list sur chaque serveur connecté. Les serveurs répondent",
+      "de": "und prompts/list bei jedem Server ab. Server antworten",
+      "pt-BR": "e prompts/list de cada servidor conectado. Os servidores respondem"
+    },
+    {
+      "fromMs": 100395,
+      "toMs": 105008,
+      "en": "with structured JSON schemas describing their functions read-only data sources and",
+      "vi": "bằng JSON schema có cấu trúc mô tả hàm, nguồn dữ liệu chỉ đọc và",
+      "es": "con esquemas JSON estructurados que describen funciones, datos de solo lectura y",
+      "fr": "par des schémas JSON décrivant fonctions, sources en lecture seule et",
+      "de": "mit strukturierten JSON-Schemas für Funktionen, schreibgeschützte Datenquellen und",
+      "pt-BR": "com esquemas JSON estruturados descrevendo funções, dados somente leitura e"
+    },
+    {
+      "fromMs": 105033,
+      "toMs": 109633,
+      "en": "reusable templates The Host injects these schemas into the language model's",
+      "vi": "mẫu gợi ý tái sử dụng. Host đưa các schema này vào ngữ cảnh của mô hình",
+      "es": "plantillas reutilizables. El Host inyecta estos esquemas en el contexto del modelo",
+      "fr": "modèles réutilisables. Le Host injecte ces schémas dans le contexte du modèle",
+      "de": "wiederverwendbare Vorlagen. Der Host lädt diese Schemas in den Modellkontext,",
+      "pt-BR": "modelos reutilizáveis. O Host injeta esses esquemas no contexto do modelo"
+    },
+    {
+      "fromMs": 109658,
+      "toMs": 112233,
+      "en": "context so the AI knows exactly what it can do",
+      "vi": "ngôn ngữ để AI biết chính xác mình có thể làm gì.",
+      "es": "para que la IA sepa exactamente qué puede hacer.",
+      "fr": "pour que l'IA sache exactement quoi faire.",
+      "de": "damit die KI genau weiß, was sie tun kann.",
+      "pt-BR": "para que a IA saiba exatamente o que pode fazer."
+    },
+    {
+      "fromMs": 121100,
+      "toMs": 124750,
+      "en": "Now watch a live request in action You ask the Host",
+      "vi": "Giờ hãy xem một yêu cầu thực tế. Bạn nhờ Host",
+      "es": "Ahora observa una solicitud en vivo. Pides al Host",
+      "fr": "Voyons une requête en direct. Vous demandez au Host",
+      "de": "Sehen wir eine Live-Anfrage. Sie bitten den Host,",
+      "pt-BR": "Agora veja uma requisição ao vivo. Você pede ao Host"
+    },
+    {
+      "fromMs": 124775,
+      "toMs": 127738,
+      "en": "to check open pull requests and log them to your database",
+      "vi": "kiểm tra các pull request đang mở và ghi vào cơ sở dữ liệu.",
+      "es": "revisar pull requests abiertos y registrarlos en tu base de datos.",
+      "fr": "de vérifier les pull requests ouvertes et de les enregistrer en base.",
+      "de": "offene Pull Requests zu prüfen und in der Datenbank zu protokollieren.",
+      "pt-BR": "para verificar pull requests abertos e registrá-los no banco."
+    },
+    {
+      "fromMs": 128612,
+      "toMs": 132838,
+      "en": "The model selects a tool call The Client sends tools /",
+      "vi": "Mô hình chọn một lời gọi công cụ. Client gửi tools/call",
+      "es": "El modelo selecciona una llamada de herramienta. El Client envía tools/call",
+      "fr": "Le modèle choisit un appel d'outil. Le Client envoie tools/call",
+      "de": "Das Modell wählt einen Tool-Aufruf. Der Client sendet tools/call",
+      "pt-BR": "O modelo escolhe uma chamada de ferramenta. O Client envia tools/call"
+    },
+    {
+      "fromMs": 132862,
+      "toMs": 138038,
+      "en": "call over JSON-RPC A permission gate verifies user approval then the",
+      "vi": "qua JSON-RPC. Cổng phân quyền xác nhận sự đồng ý của người dùng, rồi",
+      "es": "por JSON-RPC. Una puerta de permisos verifica tu aprobación, luego el",
+      "fr": "en JSON-RPC. Un contrôle vérifie l'approbation utilisateur, puis le",
+      "de": "über JSON-RPC. Ein Berechtigungsgate prüft Ihre Freigabe, dann holt",
+      "pt-BR": "via JSON-RPC. Um portão de permissão verifica sua aprovação, então o"
+    },
+    {
+      "fromMs": 138050,
+      "toMs": 141750,
+      "en": "GitHub server fetches live PRs and the PostgreSQL server writes the",
+      "vi": "server GitHub lấy PR trực tiếp và server PostgreSQL ghi lại",
+      "es": "servidor de GitHub obtiene los PRs y PostgreSQL guarda el",
+      "fr": "serveur GitHub récupère les PR et PostgreSQL écrit",
+      "de": "der GitHub-Server die PRs und PostgreSQL speichert den",
+      "pt-BR": "servidor GitHub busca os PRs e o PostgreSQL grava o"
+    },
+    {
+      "fromMs": 141775,
+      "toMs": 142188,
+      "en": "record",
+      "vi": "bản ghi.",
+      "es": "registro.",
+      "fr": "l'entrée.",
+      "de": "Eintrag.",
+      "pt-BR": "registro."
+    },
+    {
+      "fromMs": 152767,
+      "toMs": 156267,
+      "en": "Finally structured results flow back through the Client into the model's",
+      "vi": "Cuối cùng, kết quả có cấu trúc quay ngược qua Client vào ngữ cảnh",
+      "es": "Finalmente, los resultados estructurados vuelven por el Client al contexto del",
+      "fr": "Enfin, les résultats structurés reviennent via le Client dans le contexte",
+      "de": "Schließlich fließen strukturierte Ergebnisse über den Client zurück in den",
+      "pt-BR": "Por fim, resultados estruturados voltam pelo Client ao contexto do"
+    },
+    {
+      "fromMs": 156292,
+      "toMs": 161305,
+      "en": "context and the Host delivers a grounded accurate answer Because MCP",
+      "vi": "mô hình và Host trả về câu trả lời chính xác, có căn cứ. Nhờ MCP",
+      "es": "modelo y el Host entrega una respuesta precisa y fundamentada. Como MCP",
+      "fr": "du modèle et le Host fournit une réponse fiable. Comme MCP",
+      "de": "Modellkontext und der Host liefert eine fundierte Antwort. Da MCP",
+      "pt-BR": "modelo e o Host entrega uma resposta precisa e fundamentada. Como o MCP"
+    },
+    {
+      "fromMs": 161317,
+      "toMs": 165154,
+      "en": "decouples AI apps from tool integrations you build an MCP Server",
+      "vi": "tách rời ứng dụng AI khỏi tích hợp công cụ, bạn chỉ cần build MCP Server",
+      "es": "desacopla las apps de IA de las integraciones, creas un MCP Server",
+      "fr": "découple les apps IA des intégrations, vous créez un MCP Server",
+      "de": "KI-Apps von Integrationen entkoppelt, bauen Sie einen MCP Server",
+      "pt-BR": "desacopla apps de IA das integrações, você cria um MCP Server"
+    },
+    {
+      "fromMs": 165179,
+      "toMs": 168654,
+      "en": "once and every MCP-compatible Host can use it immediately",
+      "vi": "một lần và mọi Host tương thích MCP đều dùng được ngay.",
+      "es": "una sola vez y cualquier Host compatible con MCP puede usarlo al instante.",
+      "fr": "une fois et chaque Host compatible l'utilise immédiatement.",
+      "de": "einmal und jeder kompatible Host nutzt ihn sofort.",
+      "pt-BR": "uma vez e todo Host compatível pode usá-lo imediatamente."
+    }
+  ]
+}

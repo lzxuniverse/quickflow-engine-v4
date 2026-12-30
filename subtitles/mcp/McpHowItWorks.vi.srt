@@ -1,0 +1,146 @@
+1
+00:00:00,600 --> 00:00:04,887
+Trước khi có Model Context Protocol, việc nối AI với
+công cụ thực tế cần
+
+2
+00:00:04,900 --> 00:00:08,938
+viết code kết nối riêng cho từng cặp. Năm ứng dụng
+AI
+
+3
+00:00:08,950 --> 00:00:14,250
+nói chuyện với mười cơ sở dữ liệu hay API đòi hỏi
+năm mươi tích hợp mong manh. Model
+
+4
+00:00:14,275 --> 00:00:18,425
+Context Protocol hay MCP thay thế mạng lưới rối rắm
+đó bằng một chuẩn mở
+
+5
+00:00:18,600 --> 00:00:21,562
+thống nhất, giống như cổng USB-C dành cho AI.
+
+6
+00:00:29,100 --> 00:00:33,538
+MCP chia hệ thống thành ba vai trò gọn gàng. Đầu
+tiên là
+
+7
+00:00:33,550 --> 00:00:36,838
+MCP Host, ứng dụng AI bạn dùng hằng ngày như Claude,
+
+8
+00:00:36,938 --> 00:00:41,400
+Cursor hoặc IDE. Bên trong Host có một MCP Client,
+
+9
+00:00:41,675 --> 00:00:46,538
+duy trì kết nối một-một chuyên biệt tới một MCP
+Server. Mỗi
+
+10
+00:00:46,562 --> 00:00:49,963
+MCP Server là lớp chuyển đổi gọn nhẹ bọc lấy công cụ
+thực tế như
+
+11
+00:00:49,988 --> 00:00:52,450
+GitHub, PostgreSQL hay Shopify.
+
+12
+00:00:59,767 --> 00:01:05,042
+Chúng giao tiếp thế nào? Mọi thông điệp đều dùng
+JSON-RPC 2.0 qua
+
+13
+00:01:05,055 --> 00:01:09,367
+tầng truyền tải: standard input-output cho công cụ
+cục bộ nhanh hoặc Streamable
+
+14
+00:01:09,392 --> 00:01:14,067
+HTTP cho server đám mây từ xa. Khi phiên làm việc
+bắt đầu, Client
+
+15
+00:01:14,092 --> 00:01:19,317
+gửi yêu cầu initialize. Hai bên trao đổi phiên bản
+giao thức và đàm phán
+
+16
+00:01:19,342 --> 00:01:21,379
+năng lực trước khi bất kỳ dữ liệu nào di chuyển.
+
+17
+00:01:30,433 --> 00:01:35,670
+Tiếp theo là bước khám phá. Client truy vấn
+tools/list, resources/list
+
+18
+00:01:35,695 --> 00:01:40,383
+và prompts/list từ từng server đã kết nối. Server
+phản hồi
+
+19
+00:01:40,395 --> 00:01:45,008
+bằng JSON schema có cấu trúc mô tả hàm, nguồn dữ
+liệu chỉ đọc và
+
+20
+00:01:45,033 --> 00:01:49,633
+mẫu gợi ý tái sử dụng. Host đưa các schema này vào
+ngữ cảnh của mô hình
+
+21
+00:01:49,658 --> 00:01:52,233
+ngôn ngữ để AI biết chính xác mình có thể làm gì.
+
+22
+00:02:01,100 --> 00:02:04,750
+Giờ hãy xem một yêu cầu thực tế. Bạn nhờ Host
+
+23
+00:02:04,775 --> 00:02:07,738
+kiểm tra các pull request đang mở và ghi vào cơ sở
+dữ liệu.
+
+24
+00:02:08,612 --> 00:02:12,838
+Mô hình chọn một lời gọi công cụ. Client gửi
+tools/call
+
+25
+00:02:12,862 --> 00:02:18,038
+qua JSON-RPC. Cổng phân quyền xác nhận sự đồng ý của
+người dùng, rồi
+
+26
+00:02:18,050 --> 00:02:21,750
+server GitHub lấy PR trực tiếp và server PostgreSQL
+ghi lại
+
+27
+00:02:21,775 --> 00:02:22,188
+bản ghi.
+
+28
+00:02:32,767 --> 00:02:36,267
+Cuối cùng, kết quả có cấu trúc quay ngược qua Client
+vào ngữ cảnh
+
+29
+00:02:36,292 --> 00:02:41,305
+mô hình và Host trả về câu trả lời chính xác, có căn
+cứ. Nhờ MCP
+
+30
+00:02:41,317 --> 00:02:45,154
+tách rời ứng dụng AI khỏi tích hợp công cụ, bạn chỉ
+cần build MCP Server
+
+31
+00:02:45,179 --> 00:02:48,654
+một lần và mọi Host tương thích MCP đều dùng được
+ngay.

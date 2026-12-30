@@ -1,0 +1,10 @@
+{
+  "reference": "Owner-authorized quickflow-engine-new/src/style2",
+  "files": {
+    "ActorArtwork.tsx": "7b7939e160168bb6a4077680a7c9f701645b3a5991084e22b37f355ad216249d",
+    "actorAssemblies.tsx": "a22052e7b3245168a534cb4d67bc1f1a24cb763c8fe1507a0b8c6383e33e2d6d",
+    "actors.ts": "6fa9aae72298661025aa92ad1d0996331036c814619752149968701d89ac36c5",
+    "actor-colors.tsx": "85691f211076710b4789e2fd7271e052207f67ad82b9a92997a6fd3f21d6915c"
+  },
+  "isometricAdapter": "isometric.tsx only changes the local appearance import; solids and materials are unchanged."
+}

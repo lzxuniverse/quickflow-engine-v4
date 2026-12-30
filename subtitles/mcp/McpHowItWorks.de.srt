@@ -1,0 +1,145 @@
+1
+00:00:00,600 --> 00:00:04,887
+Vor dem Model Context Protocol musste für jedes KI-
+Tool-Paar
+
+2
+00:00:04,900 --> 00:00:08,938
+eigener Verbindungscode geschrieben werden. Fünf KI-
+Apps
+
+3
+00:00:08,950 --> 00:00:14,250
+mit zehn Datenbanken oder APIs erforderten fünfzig
+fragile Integrationen. Das Model
+
+4
+00:00:14,275 --> 00:00:18,425
+Context Protocol oder MCP ersetzt dieses Geflecht
+durch einen offenen
+
+5
+00:00:18,600 --> 00:00:21,562
+universellen Standard, ähnlich wie USB-C für KI.
+
+6
+00:00:29,100 --> 00:00:33,538
+MCP teilt das System in drei klare Rollen. Zuerst
+der
+
+7
+00:00:33,550 --> 00:00:36,838
+MCP Host, die KI-App wie Claude,
+
+8
+00:00:36,938 --> 00:00:41,400
+Cursor oder eine IDE. Im Host läuft ein MCP Client,
+
+9
+00:00:41,675 --> 00:00:46,538
+der eine dedizierte Eins-zu-eins-Verbindung zu einem
+MCP Server hält. Jeder
+
+10
+00:00:46,562 --> 00:00:49,963
+MCP Server ist ein schlanker Adapter für ein echtes
+Tool wie
+
+11
+00:00:49,988 --> 00:00:52,450
+GitHub, PostgreSQL oder Shopify.
+
+12
+00:00:59,767 --> 00:01:05,042
+Wie kommunizieren sie? Jede Nachricht nutzt JSON-RPC
+2.0 über
+
+13
+00:01:05,055 --> 00:01:09,367
+eine Transportschicht: Standard-I/O für lokale Tools
+oder Streamable
+
+14
+00:01:09,392 --> 00:01:14,067
+HTTP für Cloud-Server. Beim Sitzungsstart sendet der
+Client
+
+15
+00:01:14,092 --> 00:01:19,317
+eine initialize-Anfrage. Beide Seiten tauschen
+Protokollversionen aus und handeln
+
+16
+00:01:19,342 --> 00:01:21,379
+Fähigkeiten aus, bevor Daten fließen.
+
+17
+00:01:30,433 --> 00:01:35,670
+Als Nächstes folgt Discovery. Der Client fragt
+tools/list, resources/list
+
+18
+00:01:35,695 --> 00:01:40,383
+und prompts/list bei jedem Server ab. Server
+antworten
+
+19
+00:01:40,395 --> 00:01:45,008
+mit strukturierten JSON-Schemas für Funktionen,
+schreibgeschützte Datenquellen und
+
+20
+00:01:45,033 --> 00:01:49,633
+wiederverwendbare Vorlagen. Der Host lädt diese
+Schemas in den Modellkontext,
+
+21
+00:01:49,658 --> 00:01:52,233
+damit die KI genau weiß, was sie tun kann.
+
+22
+00:02:01,100 --> 00:02:04,750
+Sehen wir eine Live-Anfrage. Sie bitten den Host,
+
+23
+00:02:04,775 --> 00:02:07,738
+offene Pull Requests zu prüfen und in der Datenbank
+zu protokollieren.
+
+24
+00:02:08,612 --> 00:02:12,838
+Das Modell wählt einen Tool-Aufruf. Der Client
+sendet tools/call
+
+25
+00:02:12,862 --> 00:02:18,038
+über JSON-RPC. Ein Berechtigungsgate prüft Ihre
+Freigabe, dann holt
+
+26
+00:02:18,050 --> 00:02:21,750
+der GitHub-Server die PRs und PostgreSQL speichert
+den
+
+27
+00:02:21,775 --> 00:02:22,188
+Eintrag.
+
+28
+00:02:32,767 --> 00:02:36,267
+Schließlich fließen strukturierte Ergebnisse über
+den Client zurück in den
+
+29
+00:02:36,292 --> 00:02:41,305
+Modellkontext und der Host liefert eine fundierte
+Antwort. Da MCP
+
+30
+00:02:41,317 --> 00:02:45,154
+KI-Apps von Integrationen entkoppelt, bauen Sie
+einen MCP Server
+
+31
+00:02:45,179 --> 00:02:48,654
+einmal und jeder kompatible Host nutzt ihn sofort.

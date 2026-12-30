@@ -1,0 +1,149 @@
+1
+00:00:00,600 --> 00:00:04,887
+Before Model Context Protocol connecting AI
+models to real-world tools meant
+
+2
+00:00:04,900 --> 00:00:08,938
+writing custom glue code for every single pair
+Five AI apps
+
+3
+00:00:08,950 --> 00:00:14,250
+talking to ten databases or APIs required fifty
+fragile integrations Model
+
+4
+00:00:14,275 --> 00:00:18,425
+Context Protocol or MCP replaces that tangled
+web with one open
+
+5
+00:00:18,600 --> 00:00:21,562
+universal standard much like USB-C for AI
+
+6
+00:00:29,100 --> 00:00:33,538
+MCP splits the system into three clean roles
+First is the
+
+7
+00:00:33,550 --> 00:00:36,838
+MCP Host the AI app you use every day like
+Claude
+
+8
+00:00:36,938 --> 00:00:41,400
+Cursor or an IDE Inside the Host lives an MCP
+Client
+
+9
+00:00:41,675 --> 00:00:46,538
+which maintains a dedicated one-to-one
+connection to an MCP Server Each
+
+10
+00:00:46,562 --> 00:00:49,963
+MCP Server is a lightweight adapter wrapping a
+real tool like
+
+11
+00:00:49,988 --> 00:00:52,450
+GitHub PostgreSQL or Shopify
+
+12
+00:00:59,767 --> 00:01:05,042
+How do they actually talk Every message uses
+JSON-RPC 2.0 over
+
+13
+00:01:05,055 --> 00:01:09,367
+a transport layer standard input-output for fast
+local tools or Streamable
+
+14
+00:01:09,392 --> 00:01:14,067
+HTTP for remote cloud servers When a session
+starts the Client
+
+15
+00:01:14,092 --> 00:01:19,317
+sends an initialize request Both sides exchange
+protocol versions and negotiate
+
+16
+00:01:19,342 --> 00:01:21,379
+capabilities before any data moves
+
+17
+00:01:30,433 --> 00:01:35,670
+Next comes discovery The Client queries tools /
+list resources /
+
+18
+00:01:35,695 --> 00:01:40,383
+list and prompts / list from each connected
+server Servers respond
+
+19
+00:01:40,395 --> 00:01:45,008
+with structured JSON schemas describing their
+functions read-only data sources and
+
+20
+00:01:45,033 --> 00:01:49,633
+reusable templates The Host injects these
+schemas into the language model's
+
+21
+00:01:49,658 --> 00:01:52,233
+context so the AI knows exactly what it can do
+
+22
+00:02:01,100 --> 00:02:04,750
+Now watch a live request in action You ask the
+Host
+
+23
+00:02:04,775 --> 00:02:07,738
+to check open pull requests and log them to your
+database
+
+24
+00:02:08,612 --> 00:02:12,838
+The model selects a tool call The Client sends
+tools /
+
+25
+00:02:12,862 --> 00:02:18,038
+call over JSON-RPC A permission gate verifies
+user approval then the
+
+26
+00:02:18,050 --> 00:02:21,750
+GitHub server fetches live PRs and the
+PostgreSQL server writes the
+
+27
+00:02:21,775 --> 00:02:22,188
+record
+
+28
+00:02:32,767 --> 00:02:36,267
+Finally structured results flow back through the
+Client into the model's
+
+29
+00:02:36,292 --> 00:02:41,305
+context and the Host delivers a grounded
+accurate answer Because MCP
+
+30
+00:02:41,317 --> 00:02:45,154
+decouples AI apps from tool integrations you
+build an MCP Server
+
+31
+00:02:45,179 --> 00:02:48,654
+once and every MCP-compatible Host can use it
+immediately

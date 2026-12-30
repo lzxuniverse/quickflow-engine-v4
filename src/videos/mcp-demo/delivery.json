@@ -1,0 +1,69 @@
+{
+  "compositionIds": [
+    "mcp",
+    "mcp-Vertical"
+  ],
+  "fps": 30,
+  "bodyFrames": 26005,
+  "closingFrames": 724,
+  "totalFrames": 26729,
+  "durationSeconds": 890.9666666666667,
+  "chapterSections": 8,
+  "numberedChapters": 7,
+  "scenes": 35,
+  "narrationClips": 35,
+  "previewPlaybackRate": 0.75,
+  "protocolRevision": "2026-07-28",
+  "visualApproval": "Owner review pending",
+  "fullVideoRender": "Not executed",
+  "chapters": [
+    {
+      "id": "hook",
+      "title": "1 · Hook",
+      "start": 0,
+      "end": 1275
+    },
+    {
+      "id": "journey",
+      "title": "Our Journey",
+      "start": 1275,
+      "end": 1992
+    },
+    {
+      "id": "setup",
+      "title": "2 · The Real-World Setup",
+      "start": 1992,
+      "end": 5025
+    },
+    {
+      "id": "flow",
+      "title": "3 · Follow the Flow",
+      "start": 5025,
+      "end": 9762
+    },
+    {
+      "id": "mechanism",
+      "title": "4 · Under the Hood",
+      "start": 9762,
+      "end": 16358
+    },
+    {
+      "id": "failure",
+      "title": "5 · When Things Go Wrong",
+      "start": 16358,
+      "end": 20092
+    },
+    {
+      "id": "takeaways",
+      "title": "6 · Takeaways",
+      "start": 20092,
+      "end": 22236
+    },
+    {
+      "id": "build",
+      "title": "7 · Build It With AI",
+      "start": 22236,
+      "end": 26005
+    }
+  ]
+}

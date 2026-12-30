@@ -1,0 +1,30 @@
+{
+  "name": "quickflow-engine-v4",
+  "version": "1.0.0",
+  "description": "QuickFlow 3D Quantum Dark Mode Motion Graphics Engine (Remotion + Three.js)",
+  "private": true,
+  "scripts": {
+    "dev": "remotion studio",
+    "studio": "remotion studio",
+    "render": "remotion render src/index.ts QuickFlowPreview out/quickflow-preview.mp4",
+    "still": "remotion still src/index.ts QuickFlowPreview",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@react-three/drei": "^9.117.3",
+    "@react-three/fiber": "^8.17.10",
+    "@remotion/cli": "^4.0.234",
+    "@remotion/three": "^4.0.234",
+    "lucide-react": "^0.468.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "remotion": "^4.0.234",
+    "three": "^0.170.0"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "@types/three": "^0.170.0",
+    "typescript": "^5.7.2"
+  }
+}

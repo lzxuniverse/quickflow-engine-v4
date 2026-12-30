@@ -1,0 +1,839 @@
+{
+  "cues": [
+    {
+      "fromMs": 500,
+      "toMs": 5025,
+      "en": "Imagine you are planning a weekend away You open ChatGPT and"
+    },
+    {
+      "fromMs": 5050,
+      "toMs": 7725,
+      "en": "type one ordinary sentence find a room for two in Da"
+    },
+    {
+      "fromMs": 7750,
+      "toMs": 11012,
+      "en": "Nang this weekend You do not want to learn how a"
+    },
+    {
+      "fromMs": 11038,
+      "toMs": 14638,
+      "en": "hotel computer works You want to know whether a room is"
+    },
+    {
+      "fromMs": 14662,
+      "toMs": 18562,
+      "en": "available what it costs and what you can do next Let"
+    },
+    {
+      "fromMs": 18575,
+      "toMs": 21675,
+      "en": "us follow that familiar request one small step at a time"
+    },
+    {
+      "fromMs": 21838,
+      "toMs": 23600,
+      "en": "from your chat to the hotel and back"
+    },
+    {
+      "fromMs": 25800,
+      "toMs": 30012,
+      "en": "There is one important catch A helpful sounding answer is not"
+    },
+    {
+      "fromMs": 30025,
+      "toMs": 33700,
+      "en": "the same as a checked answer Rooms can sell out and"
+    },
+    {
+      "fromMs": 33712,
+      "toMs": 38612,
+      "en": "prices can change Without a suitable connection the assistant cannot simply"
+    },
+    {
+      "fromMs": 38638,
+      "toMs": 42300,
+      "en": "know what is available in this hotel's system right now In"
+    },
+    {
+      "fromMs": 42325,
+      "toMs": 45450,
+      "en": "our example it needs to ask a real tool for information"
+    },
+    {
+      "fromMs": 45475,
+      "toMs": 49500,
+      "en": "before it answers The question is simple how does your everyday"
+    },
+    {
+      "fromMs": 49512,
+      "toMs": 51800,
+      "en": "message reach the place that has the information"
+    },
+    {
+      "fromMs": 54000,
+      "toMs": 56812,
+      "en": "There are only two places you need to recognize for now"
+    },
+    {
+      "fromMs": 57700,
+      "toMs": 60100,
+      "en": "On one side is the chat where you describe what you"
+    },
+    {
+      "fromMs": 60125,
+      "toMs": 64500,
+      "en": "want On the other is the hotel's system where room information"
+    },
+    {
+      "fromMs": 64525,
+      "toMs": 69350,
+      "en": "is kept You do not type directly into that system You"
+    },
+    {
+      "fromMs": 69375,
+      "toMs": 73850,
+      "en": "stay in the conversation A connected application can ask the hotel"
+    },
+    {
+      "fromMs": 73875,
+      "toMs": 78300,
+      "en": "a specific question on your behalf This is an illustrated example"
+    },
+    {
+      "fromMs": 78562,
+      "toMs": 81362,
+      "en": "rather than a claim that every hotel is already connected to"
+    },
+    {
+      "fromMs": 81388,
+      "toMs": 82400,
+      "en": "ChatGPT"
+    },
+    {
+      "fromMs": 84600,
+      "toMs": 88575,
+      "en": "The connection in this example uses MCP short for Model Context"
+    },
+    {
+      "fromMs": 88600,
+      "toMs": 92038,
+      "en": "Protocol Think of it as an agreed way for an AI"
+    },
+    {
+      "fromMs": 92050,
+      "toMs": 95988,
+      "en": "application to work with an outside tool It does not contain"
+    },
+    {
+      "fromMs": 96012,
+      "toMs": 98500,
+      "en": "the hotel rooms and it does not create the answer by"
+    },
+    {
+      "fromMs": 98525,
+      "toMs": 103412,
+      "en": "itself The assistant interprets your request the connected tool asks the"
+    },
+    {
+      "fromMs": 103438,
+      "toMs": 107963,
+      "en": "hotel's system and the hotel provides the data You can understand"
+    },
+    {
+      "fromMs": 107975,
+      "toMs": 111238,
+      "en": "the journey without learning the technical names inside that connection"
+    },
+    {
+      "fromMs": 113433,
+      "toMs": 116933,
+      "en": "Before we continue separate two actions that can look similar in"
+    },
+    {
+      "fromMs": 116958,
+      "toMs": 122321,
+      "en": "a conversation Looking for a room asks for information Booking a"
+    },
+    {
+      "fromMs": 122333,
+      "toMs": 126633,
+      "en": "room changes something in the outside world In this example the"
+    },
+    {
+      "fromMs": 126658,
+      "toMs": 130858,
+      "en": "first request is only a search No reservation is made and"
+    },
+    {
+      "fromMs": 130883,
+      "toMs": 135395,
+      "en": "no payment is taken That boundary matters because a useful assistant"
+    },
+    {
+      "fromMs": 135421,
+      "toMs": 139571,
+      "en": "should not turn a casual question into an unwanted commitment We"
+    },
+    {
+      "fromMs": 139583,
+      "toMs": 142745,
+      "en": "will return to confirmation after we have seen the search result"
+    },
+    {
+      "fromMs": 144933,
+      "toMs": 148658,
+      "en": "Let us follow the request now The user writes the same"
+    },
+    {
+      "fromMs": 148683,
+      "toMs": 151071,
+      "en": "kind of message they might send to a person find a"
+    },
+    {
+      "fromMs": 151095,
+      "toMs": 154645,
+      "en": "room for two in Da Nang this weekend The assistant needs"
+    },
+    {
+      "fromMs": 154658,
+      "toMs": 158383,
+      "en": "enough detail for a useful search including the destination the number"
+    },
+    {
+      "fromMs": 158408,
+      "toMs": 162133,
+      "en": "of guests and the dates A real application may need to"
+    },
+    {
+      "fromMs": 162145,
+      "toMs": 165921,
+      "en": "ask which dates you mean by this weekend For this walkthrough"
+    },
+    {
+      "fromMs": 166145,
+      "toMs": 169271,
+      "en": "assume those dates have already been confirmed in the conversation"
+    },
+    {
+      "fromMs": 171500,
+      "toMs": 174712,
+      "en": "The assistant turns the message into a specific action the connected"
+    },
+    {
+      "fromMs": 174738,
+      "toMs": 179162,
+      "en": "tool understands check availability for this destination these guests and these"
+    },
+    {
+      "fromMs": 179175,
+      "toMs": 184325,
+      "en": "dates Your sentence does not magically become a room It becomes"
+    },
+    {
+      "fromMs": 184350,
+      "toMs": 188325,
+      "en": "a request to look up information This is the useful bridge"
+    },
+    {
+      "fromMs": 188338,
+      "toMs": 193100,
+      "en": "between conversation and a practical task On screen we only need"
+    },
+    {
+      "fromMs": 193112,
+      "toMs": 196838,
+      "en": "to see the action and the details that matter The formatting"
+    },
+    {
+      "fromMs": 196862,
+      "toMs": 199388,
+      "en": "used behind the scenes can stay behind the scenes"
+    },
+    {
+      "fromMs": 201600,
+      "toMs": 205038,
+      "en": "The connected tool asks the hotel system to check those details"
+    },
+    {
+      "fromMs": 205925,
+      "toMs": 208712,
+      "en": "The hotel system is the source of the room information in"
+    },
+    {
+      "fromMs": 208738,
+      "toMs": 212725,
+      "en": "this example The assistant is not browsing its own memory for"
+    },
+    {
+      "fromMs": 212738,
+      "toMs": 215350,
+      "en": "an old price and it is not deciding how many rooms"
+    },
+    {
+      "fromMs": 215375,
+      "toMs": 218787,
+      "en": "the hotel has It is waiting for the result of the"
+    },
+    {
+      "fromMs": 218800,
+      "toMs": 222500,
+      "en": "request The important thing to notice is where the answer will"
+    },
+    {
+      "fromMs": 222525,
+      "toMs": 226025,
+      "en": "come from the outside system that manages the information you need"
+    },
+    {
+      "fromMs": 228233,
+      "toMs": 232170,
+      "en": "Suppose the hotel returns three available rooms with prices starting at"
+    },
+    {
+      "fromMs": 232195,
+      "toMs": 236021,
+      "en": "eighty dollars per night Those numbers are sample data for our"
+    },
+    {
+      "fromMs": 236045,
+      "toMs": 240046,
+      "en": "story not a live offer What matters is the change we"
+    },
+    {
+      "fromMs": 240071,
+      "toMs": 242908,
+      "en": "now have a result from a tool rather than an unsupported"
+    },
+    {
+      "fromMs": 242933,
+      "toMs": 247695,
+      "en": "suggestion A complete real search may also include room types cancellation"
+    },
+    {
+      "fromMs": 247721,
+      "toMs": 251346,
+      "en": "terms taxes and the time of the check Here we show"
+    },
+    {
+      "fromMs": 251371,
+      "toMs": 254846,
+      "en": "only the two facts needed to understand the journey availability and"
+    },
+    {
+      "fromMs": 254858,
+      "toMs": 255333,
+      "en": "price"
+    },
+    {
+      "fromMs": 257567,
+      "toMs": 262417,
+      "en": "The result travels back to the application hosting the conversation Notice"
+    },
+    {
+      "fromMs": 262442,
+      "toMs": 266655,
+      "en": "what comes back information about rooms and prices It is not"
+    },
+    {
+      "fromMs": 266679,
+      "toMs": 270617,
+      "en": "yet the friendly answer the user reads The assistant can use"
+    },
+    {
+      "fromMs": 270642,
+      "toMs": 275355,
+      "en": "that returned information to respond in ordinary language Keeping these two"
+    },
+    {
+      "fromMs": 275379,
+      "toMs": 279755,
+      "en": "steps separate helps explain the whole idea The hotel supplies the"
+    },
+    {
+      "fromMs": 279767,
+      "toMs": 283929,
+      "en": "facts for this search The assistant helps you understand those facts"
+    },
+    {
+      "fromMs": 283955,
+      "toMs": 286592,
+      "en": "in the context of the question you originally asked"
+    },
+    {
+      "fromMs": 288800,
+      "toMs": 292425,
+      "en": "Now ChatGPT can give a useful answer the hotel returned three"
+    },
+    {
+      "fromMs": 292450,
+      "toMs": 296588,
+      "en": "available rooms starting at eighty dollars per night Would you like"
+    },
+    {
+      "fromMs": 296612,
+      "toMs": 300738,
+      "en": "to see the options The wording is conversational but the key"
+    },
+    {
+      "fromMs": 300762,
+      "toMs": 304512,
+      "en": "facts come from the returned result You have stayed in one"
+    },
+    {
+      "fromMs": 304538,
+      "toMs": 308900,
+      "en": "familiar chat while information moved to and from another system That"
+    },
+    {
+      "fromMs": 308925,
+      "toMs": 313075,
+      "en": "is the outcome we wanted to explain A natural language question"
+    },
+    {
+      "fromMs": 313100,
+      "toMs": 316350,
+      "en": "led to a concrete lookup and the lookup supported the reply"
+    },
+    {
+      "fromMs": 318567,
+      "toMs": 322317,
+      "en": "We have already seen the useful part Now we can name"
+    },
+    {
+      "fromMs": 322342,
+      "toMs": 326805,
+      "en": "the connection more precisely MCP provides a standard way for the"
+    },
+    {
+      "fromMs": 326829,
+      "toMs": 330905,
+      "en": "application and a compatible tool to describe available operations and exchange"
+    },
+    {
+      "fromMs": 330917,
+      "toMs": 335279,
+      "en": "requests and results The hotel still needs an integration and the"
+    },
+    {
+      "fromMs": 335305,
+      "toMs": 339805,
+      "en": "application still needs permission to use it MCP does not make"
+    },
+    {
+      "fromMs": 339829,
+      "toMs": 344079,
+      "en": "every service available automatically Its role is to make this kind"
+    },
+    {
+      "fromMs": 344092,
+      "toMs": 347167,
+      "en": "of connection more consistent so the assistant can work with a"
+    },
+    {
+      "fromMs": 347192,
+      "toMs": 349492,
+      "en": "tool the application has actually connected"
+    },
+    {
+      "fromMs": 351700,
+      "toMs": 356462,
+      "en": "Here is the distinction worth remembering The assistant helps interpret the"
+    },
+    {
+      "fromMs": 356488,
+      "toMs": 361112,
+      "en": "question and explain the result The connected hotel tool supplies the"
+    },
+    {
+      "fromMs": 361138,
+      "toMs": 366738,
+      "en": "information returned by the hotel system Those are different jobs If"
+    },
+    {
+      "fromMs": 366750,
+      "toMs": 369962,
+      "en": "the tool returns no price the assistant should not invent one"
+    },
+    {
+      "fromMs": 369988,
+      "toMs": 373938,
+      "en": "to make the answer look complete If the result includes limits"
+    },
+    {
+      "fromMs": 373950,
+      "toMs": 378200,
+      "en": "or warnings the answer should preserve them A useful connection makes"
+    },
+    {
+      "fromMs": 378225,
+      "toMs": 382225,
+      "en": "information available a careful response makes clear what that information does"
+    },
+    {
+      "fromMs": 382238,
+      "toMs": 383100,
+      "en": "and does not say"
+    },
+    {
+      "fromMs": 385300,
+      "toMs": 389975,
+      "en": "A connected assistant is not automatically connected to everything It can"
+    },
+    {
+      "fromMs": 390000,
+      "toMs": 392600,
+      "en": "use only the tools that have been made available with the"
+    },
+    {
+      "fromMs": 392612,
+      "toMs": 396588,
+      "en": "access those tools are allowed to have The hotel result can"
+    },
+    {
+      "fromMs": 396612,
+      "toMs": 400875,
+      "en": "also be incomplete or become out of date MCP does not"
+    },
+    {
+      "fromMs": 400888,
+      "toMs": 405262,
+      "en": "remove these limits That is why a good conversation sometimes includes"
+    },
+    {
+      "fromMs": 405288,
+      "toMs": 408575,
+      "en": "a follow-up question a warning or an honest explanation that a"
+    },
+    {
+      "fromMs": 408588,
+      "toMs": 412675,
+      "en": "check could not be completed Being connected helps it is not"
+    },
+    {
+      "fromMs": 412700,
+      "toMs": 414425,
+      "en": "a guarantee of a perfect answer"
+    },
+    {
+      "fromMs": 416633,
+      "toMs": 419633,
+      "en": "Now imagine you take a few minutes to decide and another"
+    },
+    {
+      "fromMs": 419658,
+      "toMs": 423671,
+      "en": "guest books the last suitable room The result you saw earlier"
+    },
+    {
+      "fromMs": 423695,
+      "toMs": 428033,
+      "en": "is no longer enough to complete a reservation The application needs"
+    },
+    {
+      "fromMs": 428058,
+      "toMs": 430845,
+      "en": "a fresh check before making the booking and the hotel may"
+    },
+    {
+      "fromMs": 430871,
+      "toMs": 434745,
+      "en": "return no availability This is not a reason to hide the"
+    },
+    {
+      "fromMs": 434771,
+      "toMs": 438445,
+      "en": "problem It is a normal part of working with a changing"
+    },
+    {
+      "fromMs": 438471,
+      "toMs": 442658,
+      "en": "outside system A search result describes what was returned for that"
+    },
+    {
+      "fromMs": 442683,
+      "toMs": 445883,
+      "en": "check not a promise that a room will remain available forever"
+    },
+    {
+      "fromMs": 448100,
+      "toMs": 450887,
+      "en": "The assistant should tell you what happened that room is no"
+    },
+    {
+      "fromMs": 450900,
+      "toMs": 455750,
+      "en": "longer available Would you like me to check another option It"
+    },
+    {
+      "fromMs": 455762,
+      "toMs": 458912,
+      "en": "should not say the booking succeeded just because an earlier search"
+    },
+    {
+      "fromMs": 458938,
+      "toMs": 463075,
+      "en": "found a room The same principle applies if the connection fails"
+    },
+    {
+      "fromMs": 463100,
+      "toMs": 467612,
+      "en": "or the hotel does not respond An unsuccessful tool request must"
+    },
+    {
+      "fromMs": 467625,
+      "toMs": 471650,
+      "en": "not be presented as a successful action For the user a"
+    },
+    {
+      "fromMs": 471675,
+      "toMs": 475188,
+      "en": "short honest explanation is more useful than technical error codes or"
+    },
+    {
+      "fromMs": 475200,
+      "toMs": 477287,
+      "en": "a confident but incorrect confirmation"
+    },
+    {
+      "fromMs": 479500,
+      "toMs": 482238,
+      "en": "If another suitable room is found a booking is a new"
+    },
+    {
+      "fromMs": 482250,
+      "toMs": 487000,
+      "en": "action In this example the application shows the selected room two"
+    },
+    {
+      "fromMs": 487012,
+      "toMs": 489462,
+      "en": "nights at eighty dollars per night and a total of one"
+    },
+    {
+      "fromMs": 489488,
+      "toMs": 493988,
+      "en": "hundred sixty dollars before taxes It asks the user to confirm"
+    },
+    {
+      "fromMs": 494000,
+      "toMs": 498488,
+      "en": "before proceeding This confirmation is a safety choice in our application"
+    },
+    {
+      "fromMs": 498712,
+      "toMs": 502038,
+      "en": "not a claim that MCP automatically adds the same approval screen"
+    },
+    {
+      "fromMs": 502062,
+      "toMs": 506412,
+      "en": "everywhere The point is simple checking information and committing to a"
+    },
+    {
+      "fromMs": 506425,
+      "toMs": 508638,
+      "en": "reservation should be clearly different steps"
+    },
+    {
+      "fromMs": 510867,
+      "toMs": 515192,
+      "en": "Return to what the user actually experienced They opened a chat"
+    },
+    {
+      "fromMs": 515442,
+      "toMs": 519067,
+      "en": "asked a question received information checked through a connected tool and"
+    },
+    {
+      "fromMs": 519092,
+      "toMs": 522517,
+      "en": "kept control over the next action They did not need to"
+    },
+    {
+      "fromMs": 522529,
+      "toMs": 527142,
+      "en": "see the messages passed between technical components That is the simple"
+    },
+    {
+      "fromMs": 527167,
+      "toMs": 532167,
+      "en": "story behind the complex machinery When explaining an AI workflow start"
+    },
+    {
+      "fromMs": 532192,
+      "toMs": 535679,
+      "en": "with the task someone recognizes show where the relevant information comes"
+    },
+    {
+      "fromMs": 535705,
+      "toMs": 538467,
+      "en": "from and finish with the answer or action the person can"
+    },
+    {
+      "fromMs": 538492,
+      "toMs": 539167,
+      "en": "understand"
+    },
+    {
+      "fromMs": 541400,
+      "toMs": 545025,
+      "en": "The memorable idea is this asking checking and answering are not"
+    },
+    {
+      "fromMs": 545050,
+      "toMs": 550475,
+      "en": "the same step Your message expresses what you want The application"
+    },
+    {
+      "fromMs": 550500,
+      "toMs": 554650,
+      "en": "uses a suitable connected tool to check the outside system The"
+    },
+    {
+      "fromMs": 554662,
+      "toMs": 560175,
+      "en": "assistant then explains the returned result MCP helps standardize that connection"
+    },
+    {
+      "fromMs": 560438,
+      "toMs": 562400,
+      "en": "it is not the source of every fact and it is"
+    },
+    {
+      "fromMs": 562412,
+      "toMs": 565888,
+      "en": "not the intelligence doing every part of the job You can"
+    },
+    {
+      "fromMs": 565900,
+      "toMs": 569000,
+      "en": "carry this picture into other tasks from checking an order to"
+    },
+    {
+      "fromMs": 569012,
+      "toMs": 572275,
+      "en": "finding a document without learning a new diagram each time"
+    },
+    {
+      "fromMs": 574500,
+      "toMs": 577312,
+      "en": "If you want to build this example the first prompt is"
+    },
+    {
+      "fromMs": 577338,
+      "toMs": 581375,
+      "en": "for a TypeScript project Ask your coding agent to inspect the"
+    },
+    {
+      "fromMs": 581388,
+      "toMs": 585887,
+      "en": "repository create a small hotel availability tool using fixture data and"
+    },
+    {
+      "fromMs": 585912,
+      "toMs": 590412,
+      "en": "connect it through the official MCP software development kit Keep search"
+    },
+    {
+      "fromMs": 590438,
+      "toMs": 595050,
+      "en": "separate from reservation and require explicit confirmation for any booking action"
+    },
+    {
+      "fromMs": 595938,
+      "toMs": 598975,
+      "en": "The prompt also asks for tests that prove the answer uses"
+    },
+    {
+      "fromMs": 599000,
+      "toMs": 603462,
+      "en": "the returned data The complete implementation prompt is shown here for"
+    },
+    {
+      "fromMs": 603475,
+      "toMs": 605200,
+      "en": "viewers who want the technical layer"
+    },
+    {
+      "fromMs": 607400,
+      "toMs": 611488,
+      "en": "The second prompt asks for the same behavior in Python The"
+    },
+    {
+      "fromMs": 611512,
+      "toMs": 614788,
+      "en": "language changes but the user's journey stays the same a normal"
+    },
+    {
+      "fromMs": 614800,
+      "toMs": 619050,
+      "en": "question a checked result and a clear answer The sample hotel"
+    },
+    {
+      "fromMs": 619062,
+      "toMs": 622325,
+      "en": "data should be deterministic so the example can be tested without"
+    },
+    {
+      "fromMs": 622350,
+      "toMs": 626575,
+      "en": "contacting a real hotel Include a sold-out case and a failed"
+    },
+    {
+      "fromMs": 626588,
+      "toMs": 630712,
+      "en": "lookup and make sure neither becomes a false success message This"
+    },
+    {
+      "fromMs": 630725,
+      "toMs": 634125,
+      "en": "keeps the implementation tied to the story we have explained rather"
+    },
+    {
+      "fromMs": 634138,
+      "toMs": 636238,
+      "en": "than adding complexity for its own sake"
+    },
+    {
+      "fromMs": 638431,
+      "toMs": 641762,
+      "en": "The third prompt is for Go It keeps the same small"
+    },
+    {
+      "fromMs": 641785,
+      "toMs": 645571,
+      "en": "scope and the same boundaries fixture hotel data a read-only availability"
+    },
+    {
+      "fromMs": 645595,
+      "toMs": 650452,
+      "en": "check clear errors and no reservation without explicit confirmation You can"
+    },
+    {
+      "fromMs": 650476,
+      "toMs": 654107,
+      "en": "choose the language that fits your own project The lesson is"
+    },
+    {
+      "fromMs": 654131,
+      "toMs": 658512,
+      "en": "independent of that choice A useful AI workflow connects a person's"
+    },
+    {
+      "fromMs": 658535,
+      "toMs": 662595,
+      "en": "intention to a real permitted operation then turns the returned information"
+    },
+    {
+      "fromMs": 662619,
+      "toMs": 667654,
+      "en": "into an understandable response The conversation stays simple because the application"
+    },
+    {
+      "fromMs": 667678,
+      "toMs": 669416,
+      "en": "handles the complexity behind it"
+    }
+  ]
+}
