@@ -24,12 +24,13 @@ export function chapterActorActivation(config:SequenceWorkflowConfig,beat:Sequen
   if(actors.has(id))return actors.get(id);
   const actor=config.actors.find(a=>a.id===id);if(!actor)throw new Error(`Unknown chapter actor ${id}`);
   const aliases=actor.narrationAliases??[actor.label];
-  const events=narratedActivationFrames(aliases,config.narration,config.fps,beat.start,beat.end);
-  for(const message of beat.messages){
-    if(message.from===id)events.push(beat.start+Math.max(1,message.at));
-    if(message.to===id)events.push(beat.start+message.at+SIGNAL_TRAVEL_FRAMES);
+  const chapter=config.chapters?.find(c=>c.id===beat.chapterId),scope=chapter?config.beats.filter(b=>b.chapterId===chapter.id):[beat];
+  const events=narratedActivationFrames(aliases,config.narration,config.fps,chapter?.start??beat.start,chapter?.end??beat.end);
+  for(const scene of scope)for(const message of scene.messages){
+    if(message.from===id)events.push(scene.start+Math.max(1,message.at));
+    if(message.to===id)events.push(scene.start+message.at+SIGNAL_TRAVEL_FRAMES);
   }
-  for(const event of beat.activationCues??[])if(event.entity===id)events.push(beat.start+Math.max(1,event.at));
+  for(const scene of scope)for(const event of scene.activationCues??[])if(event.entity===id)events.push(scene.start+Math.max(1,event.at));
   const first=events.length?Math.min(...events):undefined;actors.set(id,first);return first;
 }
 export function legacyChapterActivation(scene:WorkflowSceneDef,narration:readonly NarrationSegment[],fps:number,id:string){

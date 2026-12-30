@@ -14,7 +14,7 @@ const {layoutWorkflowGraph}=require('../src/engine/workflowGraphLayout.ts');
 const {nodeRects}=require('../src/engine/layoutGeometry.ts');
 const {getPortPoint}=require('../src/engine/nodeGeometry.ts');
 const {chapterActorActivation,subjectMotionAt,legacyChapterActivation}=require('../src/engine/chapterActivation.ts');
-const {MCP_SEQUENCE_DEMO:config}=require('../src/videos/mcp-demo/mcpSequence.ts');
+const {MCP_SEQUENCE_DEMO:config}=require('../src/videos/mcp-demo/mcpSequence60s.ts');
 const render=props=>renderToStaticMarkup(React.createElement(IsometricSubject,{id:'receive-test',actor:'mcp-client',color:'#22D3EE',width:200,height:200,...props}));
 assert.equal(render({frame:0,active:false}),render({frame:180,active:false}),'Inactive artwork must remain still');
 assert.notEqual(render({frame:0,active:true}),render({frame:90,active:true}),'Active artwork must animate');

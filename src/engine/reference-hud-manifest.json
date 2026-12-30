@@ -1,0 +1,19 @@
+{
+  "source": "Owner-authorized quickflow-engine-new Style 2 / qf4 chrome",
+  "files": {
+    "src/style2/ChannelName.tsx": "0d4eda0b4b078ed3d487a6aacea198be9d7405a3e730b13ba2612933d731abaf",
+    "src/style2/tokens.ts": "4e0aad9350ce837c9d976a5ad631ab5cdb097493cd396aff96e01541e0b1eb93",
+    "src/style2/presentation.tsx": "b9d1083cadcaa7117ece27311dd4bee5391d0b19912152f3ecc3e4fe43c6d9e9",
+    "src/style2/navigation.ts": "8f5d736d58498f5856d1ef6907dc958362d465d2505eacf6fe0ec929b1caa6da",
+    "src/style2/staging.tsx": "df03d80170a802876964aa03aa8f6f09aba5d3054870ca0c7d9f04b888dbf245",
+    "src/style2/motion.ts": "23a9f105fb408297c4b43d2ec2a06208f0ccbbeb00a33d51aaf24edfaaf5add8",
+    "src/style2/typography.tsx": "4499878f101465db93e120eab95381f97c9753d750a3516d438f52652244d1dd",
+    "src/style2/canonical/CanonicalHeadline.tsx": "1af906ca2a7d04c408a0592475d47bcc08d46c382249fa5d859006cc3e29b4c8",
+    "src/style2/canonical/CanonicalTypography.tsx": "e49785280843ae657c8858a2f8e2238889ea21d001a8d424b73ccbe510a4fc1a",
+    "src/style2/canonical/layout.ts": "07c378e9a315d99204c3c738ec2b13cd0a3792f9698f5b65093478dc111819f2",
+    "src/style2/canonical/typography.mjs": "33d98ad24fc5260645dd1bacf795089e78a6218f9c90280314b661fac1b30998",
+    "src/style2/canonical/glyphs.mjs": "5a61da1d2e142aea9d161219c9354ca4c1de7e65b7fb830911b43fa8a92a1f4c",
+    "src/style2/canonical/spacing.mjs": "1c42b5ea6ec7a4f48deb636a5160f47f5918819c4af4b5863a684068dd523cec",
+    "public/images/LZX - Quickflow metallic techno lettering.png": "162c95d566ef231f2c7cc8d5d0ef15102c39d1241239d47f5941b5346614e3b4"
+  }
+}

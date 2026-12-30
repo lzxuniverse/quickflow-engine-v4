@@ -14,7 +14,7 @@ export interface ProjectionContent {
   prompt?:string;answer?:string;status:string;action?:string;facts?:[string,string][];
   room?:{available:number;nightlyRate:string};platformMeta?:CalloutDef['platformMeta'];
 }
-export type EntityProjectionCue=ProjectionContent&{entity:string;start?:number;end?:number;summary?:string};
+export type EntityProjectionCue=ProjectionContent&{entity:string;start?:number;end?:number;summary?:string;placement?:{landscape:{x:number;y:number;width:number;height:number};portrait:{x:number;y:number;width:number;height:number}}};
 export interface ActorProjection {
   when:'authored'|'activation';durationFrames?:number;content:ProjectionContent;
 }

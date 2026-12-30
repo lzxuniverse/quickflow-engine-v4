@@ -8,7 +8,7 @@ if(typeof window!=='undefined'&&getRemotionEnvironment().isStudio) {
   const id=decodeURIComponent(window.location.pathname.replace(/^\//,''));
   if(['mcp','mcp-Vertical'].includes(id)) {
     try {
-      const playbackChanged=repairStoredPreview(id,window.localStorage,window.sessionStorage,MCP_SEQUENCE_DEMO.previewPlaybackRate??1);
+      const playbackChanged=repairStoredPreview(id,window.localStorage,window.sessionStorage,MCP_SEQUENCE_DEMO.previewPlaybackRate??1,String(MCP_SEQUENCE_DEMO.durationInFrames));
       const rulerChanged=preferTimeRuler(window.localStorage,window.sessionStorage);
       if(playbackChanged||rulerChanged) {
         queueMicrotask(()=>window.location.reload());

@@ -37,8 +37,8 @@ export function preferTimeRuler(storage:PreviewStorage,session:PreviewStorage):b
  * A reload is required when values change because Studio has already loaded its
  * own React state. This avoids private-context imports and state duplication.
  */
-export function repairStoredPreview(id:string,storage:PreviewStorage,session:PreviewStorage,playbackRate=1):boolean {
-  const marker=`quickflow.full-preview-v2.${id}.${playbackRate}`;
+export function repairStoredPreview(id:string,storage:PreviewStorage,session:PreviewStorage,playbackRate=1,revision=""):boolean {
+  const marker=`quickflow.full-preview-v2.${id}.${playbackRate}${revision?`.${revision}`:""}`;
   if(session.getItem(marker)==='done') return false;
   let marks:PreviewMarks={};
   try {const value=JSON.parse(storage.getItem('remotion.editor.marksv2')??'{}');if(value&&typeof value==='object'&&!Array.isArray(value)) marks=value;} catch {return false;}

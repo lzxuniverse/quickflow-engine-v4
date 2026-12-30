@@ -6,7 +6,7 @@ const {entityProjectionCues}=require('../src/engine/entityProjection.ts');
 const {EntityPlatformWindow}=require('../src/engine/EntityPlatformWindow.tsx');
 const {layoutWorkflowGraph}=require('../src/engine/workflowGraphLayout.ts');
 const {chapterActorActivation}=require('../src/engine/chapterActivation.ts');
-const {MCP_SEQUENCE_DEMO:source}=require('../src/videos/mcp-demo/mcpSequence.ts');
+const {MCP_SEQUENCE_DEMO:source}=require('../src/videos/mcp-demo/mcpSequence60s.ts');
 const render=cue=>renderToStaticMarkup(React.createElement(EntityPlatformWindow,{cue,elapsed:90,portrait:false,width:690,height:350}));
 for(const platform of ['chatgpt','booking','claude','gemini','github','shopify','postgres','cursor','antigravity','stripe','gmail','sheets','airtable','policy-hud','analytics-hud']){
   const html=render({entity:'arbitrary-owner',kind:'platform',platform,status:'Connected',prompt:'Check the current record.',answer:'Record received.'});

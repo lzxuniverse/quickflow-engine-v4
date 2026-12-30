@@ -1,10 +1,7 @@
+import {ReferenceVideoHud} from './ReferenceVideoHud';
 import React from 'react';
 import { useCurrentFrame, useVideoConfig } from 'remotion';
-import { ReadableHeadline } from '../style2/ReadableHeadline';
-import {TechnicalArtwork,ProofCrop} from './ProofArtwork';
-import {proofBadgeMaterial} from './proofStyle';
-import { ChannelName } from '../style2/ChannelName';
-import { EngineTypography } from '../style2/typography';
+import {TechnicalArtwork} from './ProofArtwork';
 import { getAccentHex, QUICKFLOW_THEME } from '../theme/quickflowTheme';
 import type { SceneCaption } from './types';
 
@@ -18,17 +15,24 @@ export const Style2HudOverlay: React.FC<Style2HudOverlayProps> = ({
   durationInFrames,
 }) => {
   const frame = useCurrentFrame();
-  const { width, height } = useVideoConfig();
+  const { width, height, fps } = useVideoConfig();
   const isPortrait = height > width;
 
   const activeCaption = captions.find(
-    (c) => frame >= c.frameRange[0] && frame <= c.frameRange[1]
+    (c) => frame >= c.frameRange[0] && frame < c.frameRange[1]
   );
 
   const chapterTitle = activeCaption?.chapterTitle ?? activeCaption?.kicker ?? '';
-  const sceneTitle = activeCaption?.sceneTitle ?? '';
+  const sceneTitle = activeCaption?.sceneTitle ?? activeCaption?.kicker.replace(/^\d+\s*[•·./-]\s*/, '') ?? '';
+  const hudChapters=captions.reduce<{id:string;title:string;start:number;end:number}[]>((all,caption)=>{
+    const title=caption.chapterTitle??caption.kicker,last=all.at(-1);
+    if(last?.title===title)last.end=caption.frameRange[1];
+    else all.push({id:`chapter-${all.length}`,title,start:caption.frameRange[0],end:caption.frameRange[1]});
+    return all;
+  },[]);
   const accent = activeCaption ? getAccentHex(activeCaption.accent) : QUICKFLOW_THEME.colors.cyan;
 
+  if(frame>=durationInFrames)return null;
   return (
     <div
       style={{
@@ -64,45 +68,6 @@ export const Style2HudOverlay: React.FC<Style2HudOverlayProps> = ({
         }}
       />
 
-      {/* Top Bar SVG: Exact Style 2 ChannelName (top-left), Chapter Title (top-right), Scene Title */}
-      <svg
-        viewBox={`0 0 ${isPortrait ? 1080 : 1920} ${isPortrait ? 260 : 185}`}
-        width={isPortrait ? 1080 : 1920}
-        height={isPortrait ? 260 : 185}
-        style={{ position: 'absolute', top: 0, left: 0 }}
-      >
-        <EngineTypography />
-        <g data-region="brand">
-          <svg x={isPortrait?44:64} y={22} width={isPortrait?310:370} height={42}><ProofCrop crop={[33,18,365,37]} label="LZX–QUICKFLOW"/></svg>
-        </g>
-
-        {chapterTitle && (
-          <text
-            x={isPortrait ? 1036 : 1856}
-            y={50}
-            textAnchor="end"
-            fill="#38BDF8"
-            fontSize={isPortrait ? 22 : 24}
-            fontWeight={700}
-            fontFamily="Inter, system-ui, sans-serif"
-          >
-            {chapterTitle}
-          </text>
-        )}
-
-        {sceneTitle && (
-          <ReadableHeadline
-            text={sceneTitle}
-            x={isPortrait ? 44 : 64}
-            y={76}
-            fontSize={isPortrait ? 38 : 48}
-            maxWidth={isPortrait ? 992 : 1780}
-            maxHeight={isPortrait ? 92 : 76}
-            maxLines={isPortrait ? 2 : 1}
-          />
-        )}
-      </svg>
-
       {/* Bottom Centered Explanation / Note Card (Style 2 matching screenshot) */}
       {activeCaption && (
         <div
@@ -110,7 +75,7 @@ export const Style2HudOverlay: React.FC<Style2HudOverlayProps> = ({
           style={{
             position: 'absolute',
             left: '50%',
-            bottom: isPortrait ? 120 : 54,
+            bottom: isPortrait ? 120 : 105,
             transform: 'translateX(-50%)',
             width: isPortrait ? 'calc(100% - 140px)' : 'min(1500px, calc(100% - 160px))',
             padding: isPortrait ? '18px 24px' : '16px 28px',
@@ -166,46 +131,8 @@ export const Style2HudOverlay: React.FC<Style2HudOverlayProps> = ({
         </div>
       )}
 
-      {/* Bottom Segmented Chapter Progress Bar */}
-      <div
-        style={{
-          position: 'absolute',
-          left: isPortrait ? 44 : 180,
-          right: isPortrait ? 44 : 180,
-          bottom: isPortrait ? 78 : 22,
-          display: 'flex',
-          gap: 10,
-          alignItems: 'center',
-        }}
-      >
-        {captions.map((cap, idx) => {
-          const [s, e] = cap.frameRange;
-          const total = Math.max(1, e - s);
-          const pct = frame < s ? 0 : frame > e ? 100 : ((frame - s) / total) * 100;
-          const segAccent = getAccentHex(cap.accent);
-          return (
-            <div
-              key={idx}
-              style={{
-                flex: Math.max(1, (e - s) / Math.max(1, durationInFrames)),
-                height: 4,
-                borderRadius: 99,
-                background: 'rgba(148, 163, 184, 0.22)',
-                overflow: 'hidden',
-              }}
-            >
-              <div
-                style={{
-                  width: `${pct}%`,
-                  height: '100%',
-                  background: segAccent,
-                  boxShadow: pct > 0 && pct < 100 ? `0 0 8px ${segAccent}` : undefined,
-                }}
-              />
-            </div>
-          );
-        })}
-      </div>
+      <ReferenceVideoHud frame={frame} fps={fps} width={width} height={height} duration={durationInFrames} sceneStart={activeCaption?.frameRange[0]??0} sceneTitle={sceneTitle} chapterTitle={chapterTitle} chapters={hudChapters}/>
+
     </div>
   );
 };

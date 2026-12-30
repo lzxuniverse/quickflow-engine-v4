@@ -2,7 +2,7 @@
 const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict'),ts=require('typescript');
 const {execFileSync}=require('node:child_process');
 for(const ext of ['.ts','.tsx'])require.extensions[ext]=(module,file)=>module._compile(ts.transpileModule(fs.readFileSync(file,'utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022,jsx:ts.JsxEmit.ReactJSX,esModuleInterop:true}}).outputText,file);
-const {MCP_SEQUENCE_DEMO:config}=require('../src/videos/mcp-demo/mcpSequence.ts');
+const {MCP_SEQUENCE_DEMO:config}=require('../src/videos/mcp-demo/mcpSequence60s.ts');
 const {sequenceGeometry,projectionCues}=require('../src/engine/sequenceWorkflow.ts');
 const {hologramState}=require('../src/engine/HolographicProjection.tsx');
 const {intersects,nodeRects,segmentHitsRect}=require('../src/engine/layoutGeometry.ts');

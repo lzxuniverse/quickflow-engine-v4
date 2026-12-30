@@ -1,3 +1,4 @@
+import {architectureDurationFrames} from './engine/sequenceWorkflow';
 import React from 'react';
 import { Composition } from 'remotion';
 import { getTotalDurationFrames } from './engine/types';
@@ -13,8 +14,8 @@ import {MCP_SEQUENCE_DEMO} from './videos/mcp-demo/mcpSequence';
 export const RemotionRoot: React.FC = () => {
   return (
     <>
-      <Composition id="mcp" component={ArchitectureWorkflowScene} durationInFrames={MCP_SEQUENCE_DEMO.durationInFrames} fps={MCP_SEQUENCE_DEMO.fps} width={1920} height={1080} defaultProps={{config:MCP_SEQUENCE_DEMO}}/>
-      <Composition id="mcp-Vertical" component={ArchitectureWorkflowScene} durationInFrames={MCP_SEQUENCE_DEMO.durationInFrames} fps={MCP_SEQUENCE_DEMO.fps} width={1080} height={1920} defaultProps={{config:MCP_SEQUENCE_DEMO}}/>
+      <Composition id="mcp" component={ArchitectureWorkflowScene} durationInFrames={architectureDurationFrames(MCP_SEQUENCE_DEMO)} fps={MCP_SEQUENCE_DEMO.fps} width={1920} height={1080} defaultProps={{config:MCP_SEQUENCE_DEMO}}/>
+      <Composition id="mcp-Vertical" component={ArchitectureWorkflowScene} durationInFrames={architectureDurationFrames(MCP_SEQUENCE_DEMO)} fps={MCP_SEQUENCE_DEMO.fps} width={1080} height={1920} defaultProps={{config:MCP_SEQUENCE_DEMO}}/>
       <Composition
         id={MCP_HOW_IT_WORKS.id}
         component={WorkflowVideoScene}

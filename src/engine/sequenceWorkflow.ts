@@ -1,5 +1,5 @@
 import type {SubjectIdentityMark} from './subjectIdentity';
-import type {NarrationSegment,PlatformMockupKind} from './types';
+import type {NarrationSegment,PlatformMockupKind,RoadmapChapterItem,BuildPromptVariant} from './types';
 import type {ActorProjection,EntityProjectionCue} from './entityProjection';
 import type {RadialBeat,SculptedSubject} from './radialStory';
 import {layoutWorkflowGraph} from './workflowGraphLayout';
@@ -10,8 +10,12 @@ export interface SequenceActor {identityMarks?:SubjectIdentityMark[];platform?:P
 export interface WorkflowMessage {from:string;to:string;label:string;detail:string;at:number;kind:'request'|'result';labelPosition?:OrientationPoints;technical?:string}
 export interface ArchitectureConnection {from:string;to:string;label?:string}
 export type ProjectionCue=EntityProjectionCue;
-export interface SequenceBeat {activationCues?:{entity:string;at:number}[];id:string;start:number;end:number;title:string;caption:string;messages:WorkflowMessage[];platform?:ProjectionCue;platforms?:ProjectionCue[];visibleActors?:string[];actorPositions?:Record<string,OrientationPoints>}
-export interface SequenceWorkflowConfig {durationInFrames:number;fps:number;previewPlaybackRate?:number;actors:SequenceActor[];overviewActors?:string[];connections?:ArchitectureConnection[];beats:SequenceBeat[];narration:NarrationSegment[];sampleLabel:string}
+export interface SequenceBeat {chapterId?:string;view?:'workflow'|'roadmap'|'build-ai';roadmapItems?:RoadmapChapterItem[];buildPrompt?:BuildPromptVariant;portal?:'in'|'out';activationCues?:{entity:string;at:number}[];id:string;start:number;end:number;title:string;caption:string;messages:WorkflowMessage[];connections?:ArchitectureConnection[];platform?:ProjectionCue;platforms?:ProjectionCue[];visibleActors?:string[];actorPositions?:Record<string,OrientationPoints>}
+export interface ArchitectureChapterInfo {id:string;title:string;start:number;end:number}
+export interface SequenceWorkflowConfig {chapters?:ArchitectureChapterInfo[];closing?:boolean;production?:boolean;durationInFrames:number;fps:number;previewPlaybackRate?:number;actors:SequenceActor[];overviewActors?:string[];connections?:ArchitectureConnection[];beats:SequenceBeat[];narration:NarrationSegment[];sampleLabel:string}
+
+export const architectureClosingFrames=(config:SequenceWorkflowConfig)=>config.closing?300+154+270:0;
+export const architectureDurationFrames=(config:SequenceWorkflowConfig)=>config.durationInFrames+architectureClosingFrames(config);
 
 export type ArchitectureWorkflowConfig=SequenceWorkflowConfig;
 export type ArchitectureChapter=SequenceBeat;
