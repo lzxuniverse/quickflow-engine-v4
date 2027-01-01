@@ -1,0 +1,79 @@
+{
+  "references": {
+    "1.png": "e0cb424a6a3777aee0f3090fcb1709ca2e784215894ec1028f3f2fea868c241c",
+    "2.png": "e1cc899ad64a8b2131d81c012533f1d3870726ffebcb3f5b9b92461ff875266a",
+    "3.png": "69df91253fbbed39982e2ecb700409f96988ab5a3100547e3e16c473499d02e3",
+    "4.png": "12c9d1880a92a031746f22b606c8c56fec87ad1d8d3c15290dae74a8d9264659"
+  },
+  "activeAtlas": "public/assets/quickflow/concept-v2/subjects.png",
+  "atlasHash": "258825daac502700389779bafcee98761f703e734a80fb3e746cadb7b26c1c20",
+  "materials": {
+    "chatHeader": {
+      "rgb": "#141937",
+      "source": "1.png",
+      "pixel": [
+        1350,
+        170
+      ]
+    },
+    "requestHeader": {
+      "rgb": "#051E37",
+      "source": "2.png",
+      "pixel": [
+        1000,
+        229
+      ]
+    },
+    "requestGreen": {
+      "rgb": "#032B21",
+      "source": "2.png",
+      "pixel": [
+        1000,
+        295
+      ]
+    },
+    "field": {
+      "rgb": "#06213D",
+      "source": "2.png",
+      "pixel": [
+        1040,
+        365
+      ]
+    },
+    "positive": {
+      "rgb": "#78FDEE",
+      "source": "3.png",
+      "pixel": [
+        1380,
+        322
+      ]
+    },
+    "amberSurface": {
+      "rgb": "#3B240C",
+      "source": "3.png",
+      "pixel": [
+        1380,
+        356
+      ]
+    },
+    "plinth": {
+      "rgb": "#162F58",
+      "source": "3.png",
+      "pixel": [
+        850,
+        810
+      ]
+    }
+  },
+  "preserve": [
+    "English story and explicit topology",
+    "source HUD",
+    "packet-only direction",
+    "reviewed narration timing"
+  ],
+  "retired": [
+    "v5 flat SVG subject substitutions",
+    "v6 recolored subject sheet",
+    "v6 pastel application cards"
+  ]
+}

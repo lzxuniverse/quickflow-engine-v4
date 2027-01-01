@@ -30,25 +30,26 @@ const IsoPlatformView:React.FC<{width:number;height:number;accent:string;hero?:b
  const rim=mixColor(accent,'#FFFFFF',.35);
  const flash=Math.max(0,Math.min(1,receive));
  const {scale,origin}=platformPose(width,height);
- return <g data-engine-platform="layered-isometric" data-platform-emphasis={hero?'hero':'compact'} transform={`translate(${origin.x} ${origin.y}) scale(${scale})`}>
+ return <g data-engine-platform="concept-isometric" data-platform-emphasis={hero?'hero':'compact'} transform={`translate(${origin.x} ${origin.y}) scale(${scale})`}>
   <defs>
    <clipPath id={`${id}-receive-clip`}><path d={deck}/></clipPath>
-   <linearGradient id={`${id}-face`} x1="0" y1="0" x2="0" y2="1"><stop stopColor="#1C2C4D"/><stop offset="1" stopColor="#050C1C"/></linearGradient>
-   <linearGradient id={`${id}-glass`} x1="0" y1="0" x2="1" y2="1"><stop stopColor="#627CB5" stopOpacity=".5"/><stop offset=".45" stopColor="#182D50" stopOpacity=".85"/><stop offset="1" stopColor="#030A17"/></linearGradient>
+   <linearGradient id={`${id}-face`} x1="0" y1="0" x2="0" y2="1"><stop stopColor="#2459AE"/><stop offset=".55" stopColor="#154B8B"/><stop offset="1" stopColor="#056B94"/></linearGradient>
+   <linearGradient id={`${id}-glass`} x1="0" y1="0" x2="1" y2="1"><stop stopColor="#416EC0"/><stop offset=".45" stopColor="#244A8D"/><stop offset="1" stopColor="#142F58"/></linearGradient>
    <filter id={`${id}-bloom`} x="-40%" y="-70%" width="180%" height="240%"><feGaussianBlur stdDeviation="3"/></filter>
   </defs>
-  <ellipse cx="120" cy="88" rx="113" ry="16" fill="#01040C" opacity=".8"/>
+  <ellipse cx="120" cy="112" rx="113" ry="10" fill="#01091D" opacity=".7"/>
   {hero&&<g data-platform-orbit="focus" fill="none" stroke={accent} strokeOpacity=".3">
    <ellipse cx="120" cy="45" rx="119" ry="54" strokeDasharray="3 5"/>
    <ellipse cx="120" cy="45" rx="110" ry="48" strokeOpacity=".16"/>
   </g>}
-  {[22,12,0].map((dy,i)=><g key={dy} transform={`translate(0 ${dy})`}>
-   <path d="M8 35 V47 Q9 53 18 57 L105 92 Q120 98 135 92 L222 57 Q232 52 232 47 V35 L135 72 Q120 79 105 72Z" fill={`url(#${id}-face)`} stroke={outlines?'#28436E':'none'} strokeWidth="1"/>
-   <path d={deck} fill={i===2?`url(#${id}-glass)`:'#0A1429'} stroke={outlines?(i===2?'#607DA8':'#304C77'):'none'} strokeWidth="1.3"/>
-   <path d="M9 46 Q10 51 19 55 L105 89 Q120 95 135 89 L221 55 Q231 50 231 46" fill="none" stroke={flash>0?mixColor(accent,'#FFFFFF',flash*.45):accent} strokeOpacity={Math.min(1,.28+focus*.45+flash*.65)} strokeWidth={(i===0?2:1)+flash*1.4}/>
-  </g>)}
-  <path d="M25 34 L108 7 Q120 3 132 7 L215 34 L132 68 Q120 73 108 68Z" fill="none" stroke={rim} strokeOpacity={Math.min(1,.24+flash*.65)} strokeWidth={1+flash*1.2}/>
-  {glow&&<path data-platform-light="bloom" d="M12 49 L107 87 Q120 92 133 87 L228 49" fill="none" stroke={accent} strokeWidth={5+flash*3} opacity={Math.min(1,.14+focus*.3+flash*.55)} filter={`url(#${id}-bloom)`}/>}
+  <g data-concept-foundation="single-beveled-plinth">
+   <path d="M8 35 V67 Q9 73 18 77 L105 112 Q120 118 135 112 L222 77 Q232 72 232 67 V35 L135 72 Q120 79 105 72Z" fill={`url(#${id}-face)`} stroke="#2876BA" strokeWidth="1"/>
+   <path d={deck} fill={`url(#${id}-glass)`} stroke="#9EC8F4" strokeWidth="1.5"/>
+   <path d={deck} fill="none" stroke="#45EDFF" strokeWidth={2.4+flash*1.4} strokeOpacity={Math.min(1,.88+flash*.12)}/>
+   <path d="M9 66 Q10 71 19 75 L105 109 Q120 115 135 109 L221 75 Q231 70 231 66" fill="none" stroke="#1985B9" strokeOpacity=".55" strokeWidth="1.2"/>
+  </g>
+  <path d="M25 34 L108 7 Q120 3 132 7 L215 34 L132 68 Q120 73 108 68Z" fill="none" stroke={rim} strokeOpacity={Math.min(1,.35+flash*.65)} strokeWidth={1+flash*1.2}/>
+  {glow&&<path data-platform-light="bloom" d="M12 49 L107 87 Q120 92 133 87 L228 49" fill="none" stroke={accent} strokeWidth={5+flash*3} opacity={Math.min(1,.42+focus*.2+flash*.35)} filter={`url(#${id}-bloom)`}/>}
   {flash>0&&<g data-platform-receive="true">
    {glow&&<path d={deck} fill="none" stroke={accent} strokeWidth="6" strokeOpacity={flash*.6} filter={`url(#${id}-bloom)`}/>}
    <path d={deck} fill="none" stroke={rim} strokeWidth="2.5" strokeOpacity={flash*.95}/>
@@ -59,8 +60,6 @@ const IsoPlatformView:React.FC<{width:number;height:number;accent:string;hero?:b
     return <rect key={input.id} data-testid={input.id} data-receive-port={input.receive.portId} x={(point.x-origin.x)/scale-6.5/scale} y={(point.y-origin.y)/scale-4/scale} width={13/scale} height={8/scale} rx={3/scale} fill={rim} opacity={input.receive.intensity}/>;
    })}
   </g>}
-  <path d="M39 42 L74 55 M170 55 L202 42" stroke={accent} strokeOpacity=".5" strokeWidth="1.2" fill="none"/>
-  <path d="M86 65 L104 72" stroke={rim} strokeWidth="3" strokeLinecap="round"/>
   {processing>0&&<path data-platform-processing="true" d="M20 35 L108 2 Q120 -2 132 2 L220 35 L132 71 Q120 76 108 71Z" fill="none" stroke={accent} strokeWidth="2" pathLength="1" strokeDasharray=".18 .82" strokeDashoffset={-processing} opacity={processing}/>}
  </g>;
 };

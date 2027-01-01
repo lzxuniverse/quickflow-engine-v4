@@ -1,5 +1,5 @@
 import {SubjectIdentityRow} from './SubjectIdentityRow';
-import {subjectIdentityMarks} from './subjectIdentity';
+import {subjectIdentityMarks,subjectDisplayLabel} from './subjectIdentity';
 import {IsometricSubject,subjectActorForIcon,subjectPort} from './IsometricSubject';
 import {hologramState} from './HolographicProjection';
 import React from 'react';
@@ -76,14 +76,14 @@ export const WorkflowNodeCard: React.FC<WorkflowNodeCardProps> = ({ node, isActi
               lineHeight: 1.2,
             }}
           >
-            {node.label}
+            {subjectDisplayLabel(node.label,node.semanticActor??node.platform??node.icon,subjectIdentityMarks(node.semanticActor??node.platform??node.icon,node.identityMarks))}
           </div>
           {node.sublabel && (
             <div style={{ fontSize: node.labelSubfontSize ?? 22, lineHeight: 1.2, fontWeight: 500, color: '#CBD5E1', marginTop: 5 }}>
               {node.sublabel}
             </div>
           )}
-          <SubjectIdentityRow marks={subjectIdentityMarks(node.platform,node.identityMarks)} align={node.labelPlacement==='right'?'left':'center'}/>
+          <SubjectIdentityRow marks={subjectIdentityMarks(node.semanticActor??node.platform??node.icon,node.identityMarks)} align={node.labelPlacement==='right'?'left':'center'}/>
         </div>
       )}
     </div>

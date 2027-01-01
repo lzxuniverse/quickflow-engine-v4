@@ -8,7 +8,7 @@ export const BrandSubject:React.FC<{brand:'chatgpt'|'mcp'}>=({brand})=>{
     <defs>
       <filter id={`${id}-ink`} colorInterpolationFilters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  -1 0 0 1 0"/></filter>
       <mask id={`${id}-mask`} maskUnits="userSpaceOnUse" x="32" y="13" width="136" height="128"><image href={staticFile(`assets/quickflow/brands/${brand}.png`)} x="38" y="17" width="124" height="120" filter={`url(#${id}-ink)`}/></mask>
-      <linearGradient id={`${id}-color`} x2=".8" y2="1"><stop stopColor={brand==='chatgpt'?'#61FFB9':'#6DEBFF'}/><stop offset=".5" stopColor={brand==='chatgpt'?'#10CB8D':'#31A5EF'}/><stop offset="1" stopColor={brand==='chatgpt'?'#068A68':'#A16AFF'}/></linearGradient>
+      <linearGradient id={`${id}-color`} x2=".8" y2="1"><stop stopColor={brand==='chatgpt'?'#61FFB9':'#6DEBFF'}/><stop offset=".5" stopColor={brand==='chatgpt'?'#32F4AB':'#31A5EF'}/><stop offset="1" stopColor={brand==='chatgpt'?'#16DCA5':'#C494FF'}/></linearGradient>
     </defs>
     <g transform="translate(2 3)" mask={`url(#${id}-mask)`}><rect x="30" y="12" width="142" height="130" fill={brand==='chatgpt'?'#034B3D':'#352375'}/></g>
     <rect x="30" y="12" width="142" height="130" fill={`url(#${id}-color)`} mask={`url(#${id}-mask)`}/>

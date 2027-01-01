@@ -1,12 +1,24 @@
-# MCP deterministic delivery checks
+# MCP — Cinematic Workflow v4 readiness
 
-- Compositions: `mcp` (1920×1080) and `mcp-Vertical` (1080×1920), 30fps.
-- Duration: 26,729 frames / 890.97 seconds, including 724 closing frames; within the required 10–15 minutes. The complete natural narration exceeds the approximate 12-minute planning target.
-- 35 contiguous scenes, 35 measured English voice clips, seven numbered chapters plus roadmap. All measured clips fit their assigned windows. Shared closing audio assets exist.
-- 92 directed route checks and 50 scheduled window checks across both orientations, plus cue-boundary placement checks. Nodes, labels, annotations and projections pass deterministic overlap/bounds checks. Paths are orthogonal and avoid unrelated tiles/labels. Chat content fits above composers.
-- TypeScript and Remotion bundling pass. Existing regression checks pass for reference artwork, platform palettes, packet/base geometry, activation, arbitrary projection owners, old preview behavior, Fiber null-target protection and responsive routing.
-- Studio port 3000 and a new narration asset respond HTTP 200. Duration-specific playback recovery removes obsolete short preview ranges, disables looping and sets initial preview rate to 0.75×. No browser playback test was performed.
-- The old `McpHowItWorks` composition remains unchanged. The original 60-second configuration and its original narration manifest are retained as a regression fixture.
-- Sources and compatibility boundaries are in `research.md`. Full prompts, English transcript, subtitles and chapter markers are supplied locally and under `public/mcp/`.
+Checked 2026-12-31 in the active repository. Primary references: `references/concept-visual-style/1.png` through `4.png`.
 
-No full-video render, AI visual review, publication or commit was performed. Visual quality remains for the owner to review in Studio. The canonical engineering playbook path is absent in this repository; the existing root rules and owner instructions were used.
+- `mcp`: 1920×1080; `mcp-Vertical`: 1080×1920; 30fps. 26,729 frames / 14:50.97 including the preserved closing/end screen.
+- 35 contiguous scenes and 35 measured English narration clips; seven numbered chapters plus roadmap. Existing audio is reused unchanged. 303 subtitle cues and 10 chapter/closing markers are supplied with the delivery.
+- Owner screenshot corrections: no burned-in subtitles or video timer; full native object color, explicit per-cell clipping, solid-alpha artwork fitting, shallower fixed foundations with matching physical ports, larger focus subjects, route-owned compact annotations, protected host headers, and local occlusion-masked projection beams. Separate SRT files remain available.
+- Source-owned applications, six transparent concept object cells, fixed layered foundations/ports, live colored identity, live fields and independently authored native-orientation staging. No flattened scene bitmap is used as the video.
+- `npm run typecheck` and `npm run check:production` pass. The production geometry check covers 102 directed routes and 28 sampled window placements across both orientations. The cinematic suite samples 574 timeline states, including 308 window states, plus two concurrent owners. Result content waits for actual arrivals; primary question and price sizes pass the 390px-width calculation. This does not guarantee every secondary UI label is readable in a reduced landscape video.
+- Shared presentation regressions: 102 badge layouts, six footer-protected groups, centered roadmap rows for counts 1–11, projection emitter/spine, shared physical motion, platform category examples, removed corner boilerplate and readable surface contrast pass. Portal entrance transforms also preserve footer clearance.
+- HUD verification: 14 byte-identical source dependencies/assets and 100 heading-fit checks. The original `McpHowItWorks` source and original 60-second fixture are retained. Source assembly fallbacks retain their recorded hashes.
+- Projection regression covers all 15 platform renderers and arbitrary ownership; old responsive checks cover 16 diagrams, 94 routes and 56 window groups with up to four concurrent windows. Packet/port, chapter latching, quiet/active motion, finite arrival pulses, preview range/loop recovery and 100 safe canvas lifecycle cycles pass.
+- Remotion bundling and composition discovery complete successfully. Studio process is rooted in this repository; `http://localhost:3000/mcp` returns HTTP 200. Preview initializes at 0.75× with composition/revision-specific recovery of old loop marks. The v4 presentation revision invalidates the previous preview recovery marker once.
+- Research is rechecked against official MCP/OpenAI documentation; compatibility qualifications and fictional hotel data remain explicit. No external hotel account, booking or paid service is invoked.
+
+Owner-requested targeted Studio inspection was subsequently performed on 2027-01-01; see `studio-check.md` for frames, fixes, runtime evidence and the unavailable auditory review. No full-video render/playback, publication or Git commit was performed. Final creative approval remains with the owner. The owner explicitly retired the old-engine playbook prerequisite for this repository.
+
+Owner-reviewed synchronization findings SC-MCP-001/002 are fixed and targeted Studio verification passes; see studio-check.md. New phrase/arrival/readable-result regressions are included in check:production. No new complete publish-readiness approval is claimed.
+
+Owner-authorized presentation repair v5: clear relationship strokes, packet-only direction, compact functional platform subjects, vivid dashboard values and multi-platform category labels. Targeted Studio confirmation: landscape overview frame 4306 and hotel dashboard frame 8670; portrait overview frame 4306. Read-only regressions cover route contrast, value contrast, label semantics, artwork fit and absent arrowheads. Audio and narration cue timing remain unchanged. This is targeted repair verification, not full-video publish approval.
+
+Owner-authorized v6 repair: replaced rejected flat platform SVGs with dimensional bright sprite art; green/blue application chrome, bright mint message/semantic cards, contrasted dark ink and pale-gold prices. New asset alpha/crops/hash provenance verified. Targeted direct Studio checks: Hook frame 150 and result frame 21980. Typecheck, production regressions and narration synchronization remain passing; no audio or timeline changes. Owner retains visual approval.
+
+Owner-authorized approved-concept restoration v7: original concept-v2 subject artwork, one thick beveled blue/cyan base, dark glass with native centered title, emerald controls, source-like data rows and amber/green status. V5/V6 art variants are retired. No audio regeneration, duration change or causal cue retiming. These are targeted appearance repairs, not whole-video publish approval.

@@ -1,0 +1,9 @@
+{
+  "generator": "built-in image_gen",
+  "intent": "edit of authorized project sprite sheet",
+  "source": "public/assets/quickflow/concept-v2/subjects.png",
+  "prompt": "generation-prompt.txt",
+  "alpha": "RGBA, alpha range 0..254; transparent pixels validated by decoding",
+  "bounds": "largest solid-alpha connected component in each cell; crops remain isolated",
+  "runtime": "live logos, labels, bases, ports and animation remain separate"
+}

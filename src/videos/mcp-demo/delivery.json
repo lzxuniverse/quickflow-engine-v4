@@ -65,5 +65,10 @@
       "start": 22236,
       "end": 26005
     }
-  ]
+  ],
+  "visualStyle": "approved-concepts-v7",
+  "burnedInSubtitles": false,
+  "referenceManifest": "references/concept-visual-style/manifest.json",
+  "validationCommand": "npm run check:production",
+  "audioPolicy": "Existing measured narration reused; no speed-up or TTS regeneration"
 }

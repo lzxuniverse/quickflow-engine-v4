@@ -1,0 +1,145 @@
+{
+  "id": "cinematic-workflow-v2",
+  "ownerApproved": "2026-12-31",
+  "references": [
+    "1.png",
+    "2.png",
+    "3.png",
+    "4.png"
+  ],
+  "generator": "built-in image_gen",
+  "atlas": {
+    "file": "public/assets/quickflow/concept-v2/subjects.png",
+    "width": 1536,
+    "height": 1024,
+    "columns": 3,
+    "rows": 2,
+    "cell": 512,
+    "order": [
+      "ai-application",
+      "mcp-client",
+      "mcp-server",
+      "api-gateway",
+      "hotel-system",
+      "inventory"
+    ],
+    "background": "transparent RGBA",
+    "objectBounds": [
+      [
+        49,
+        72,
+        419,
+        362
+      ],
+      [
+        586,
+        104,
+        365,
+        321
+      ],
+      [
+        1045,
+        82,
+        434,
+        342
+      ],
+      [
+        75,
+        564,
+        391,
+        382
+      ],
+      [
+        520,
+        585,
+        504,
+        362
+      ],
+      [
+        1101,
+        573,
+        336,
+        377
+      ]
+    ]
+  },
+  "layers": [
+    "fixed foundation and physical ports",
+    "semantic atlas object",
+    "colored market identity",
+    "arrival light and shared artwork motion",
+    "live labels and data",
+    "entity-owned application projection"
+  ],
+  "files": {
+    "references/concept-visual-style/1.png": "e0cb424a6a3777aee0f3090fcb1709ca2e784215894ec1028f3f2fea868c241c",
+    "references/concept-visual-style/2.png": "e1cc899ad64a8b2131d81c012533f1d3870726ffebcb3f5b9b92461ff875266a",
+    "references/concept-visual-style/3.png": "69df91253fbbed39982e2ecb700409f96988ab5a3100547e3e16c473499d02e3",
+    "references/concept-visual-style/4.png": "12c9d1880a92a031746f22b606c8c56fec87ad1d8d3c15290dae74a8d9264659",
+    "public/assets/quickflow/concept-v2/subjects.png": "258825daac502700389779bafcee98761f703e734a80fb3e746cadb7b26c1c20",
+    "public/assets/quickflow/concept-v2/room-source.png": "69df91253fbbed39982e2ecb700409f96988ab5a3100547e3e16c473499d02e3",
+    "public/assets/quickflow/concept-v6/subjects.png": "2c38573eacc810c860d078f34d06d777ccbb3c1f80b4ec74d42beb0f46a3a1e8",
+    "public/assets/quickflow/concept-v6/sprite-metadata.json": "fbf0b0305662ed64db8b40aa49a1294c43101576e7debed9512f580f2bc8669f",
+    "public/assets/quickflow/concept-v6/generation-prompt.txt": "b68e6d5faccd6c568aa47b6c14857948e327e974f445ae3e72aa81f798f60875"
+  },
+  "implementationRevision": "approved-concepts-v7",
+  "correction": "Owner screenshot feedback: full-color substantial objects, isolated alpha-bound crops, route-owned annotations, no burned-in subtitles.",
+  "effectsReview": "effects-reference-review.json",
+  "platformExamples": "public/assets/quickflow/brands/examples-provenance.json",
+  "presentationAdaptation": "Exact owner-selected references 1.png through 4.png are authoritative. Restore original concept-v2 sprite material/color; use one beveled blue/cyan plinth and dark beveled glass with white text, emerald controls and amber status. Retire v5 flat SVGs and v6 recolored sprites/pastel panels.",
+  "originalAtlas": {
+    "file": "public/assets/quickflow/concept-v2/subjects.png",
+    "width": 1536,
+    "height": 1024,
+    "columns": 3,
+    "rows": 2,
+    "cell": 512,
+    "order": [
+      "ai-application",
+      "mcp-client",
+      "mcp-server",
+      "api-gateway",
+      "hotel-system",
+      "inventory"
+    ],
+    "background": "transparent RGBA",
+    "objectBounds": [
+      [
+        49,
+        72,
+        419,
+        362
+      ],
+      [
+        586,
+        104,
+        365,
+        321
+      ],
+      [
+        1045,
+        82,
+        434,
+        342
+      ],
+      [
+        75,
+        564,
+        391,
+        382
+      ],
+      [
+        520,
+        585,
+        504,
+        362
+      ],
+      [
+        1101,
+        573,
+        336,
+        377
+      ]
+    ]
+  }
+}

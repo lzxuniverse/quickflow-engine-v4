@@ -2,6 +2,7 @@ import React from 'react';
 import { useCurrentFrame, useVideoConfig } from 'remotion';
 import { QUICKFLOW_THEME } from '../theme/quickflowTheme';
 import type { BuildPromptVariant, RoadmapChapterItem } from './types';
+import {centeredCardPlacement} from './stageChromeGeometry';
 
 export const RoadmapChapterView: React.FC<{
   items: RoadmapChapterItem[];
@@ -25,7 +26,7 @@ export const RoadmapChapterView: React.FC<{
       <div
         style={{
           display: 'grid',
-          gridTemplateColumns: isPortrait ? '1fr' : 'repeat(3, minmax(0, 1fr))',
+          gridTemplateColumns: isPortrait ? '1fr' : 'repeat(6, minmax(0, 1fr))',
           gap: isPortrait ? 18 : 26,
           width: '100%',
           maxWidth: 1640,
@@ -37,6 +38,7 @@ export const RoadmapChapterView: React.FC<{
             <div
               key={item.id}
               style={{
+                ...(isPortrait?{}:centeredCardPlacement(idx,items.length)),
                 padding: isPortrait ? '18px 22px' : '24px 26px',
                 borderRadius: 18,
                 background: isFocused

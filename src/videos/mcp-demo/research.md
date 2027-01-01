@@ -1,6 +1,11 @@
 # MCP research and editorial boundaries
 
-Checked against official documentation on December 30, 2026.
+Rechecked against official documentation on December 31, 2026 for the Cinematic Workflow v2 revision.
+
+- [Current specification](https://modelcontextprotocol.io/specification/latest) resolves to revision **2026-07-28** at this check. The existing stateless/discovery narration therefore remains applicable to the technical example.
+- [Official SDK directory](https://modelcontextprotocol.io/docs/sdk): SDKs adopt protocol revisions on their own schedules. No hotel MCP SDK is installed or executed by this Remotion episode; the three companion prompts require the implementer to verify, pin and disclose actual supported SDK versions rather than invent a shared version.
+- [OpenAI custom MCP server guide](https://developers.openai.com/api/docs/guides/custom-mcp-server) documents custom read/write tools, installation and workspace constraints. Its authentication guidance also references initialization; do not present this illustrative 2026-07-28 diagram as a verified wire capture of ChatGPT.
+- Editorial angle remains owner-assigned: a familiar room search followed by explicit approval and booking. No current viral/trend ranking is claimed or used to replace this requested example.
 
 - [MCP 2026-07-28 changes](https://modelcontextprotocol.io/specification/2026-07-28/changelog): stateless requests, request metadata, `server/discover`, required `resultType`. The video does not teach the older initialization handshake as the current revision.
 - [MCP architecture](https://modelcontextprotocol.io/docs/2026-07-28/learn/architecture): host, client and server responsibilities.

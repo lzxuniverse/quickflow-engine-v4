@@ -1,0 +1,25 @@
+{
+  "date": "2026-12-31",
+  "reference": "Owner-authorized quickflow-engine-new, read-only inspection",
+  "writes": "Active repository only",
+  "files": {
+    "src/diagram.tsx": "11f9d0b70877df5a6366b1d567d9fe1acba29246fc5de5e1f1a3304f605950e8",
+    "src/style2/activity.ts": "fafd28d02692fca730e5713ed52640b2e1f0364d9d5787a1fb6308c7d9cabaa5",
+    "src/style2/IsoPlatform.tsx": "3ee54e1c777a86cd77ee7e1c049e1c345150bf4f3f85a1dc4f14f48e75676bc7",
+    "src/style2/attachments.ts": "45ea62b7b2c2e73bfcbead5f1c36f6c16df00cf8fcd0f99e092202b0037b4a03",
+    "src/style2/visualAnchors.ts": "c30fa1a51d4793b7982c8c0aab2f7ed18d6ad1d49d3ece93340693de9071155a"
+  },
+  "retained": [
+    "Current concept raster artwork and native colors",
+    "Fixed foundations, labels and physical ports",
+    "Chapter-latched activation",
+    "Quiet inactive pose"
+  ],
+  "adapted": [
+    "Reference global oscillator and activation ease into a bounded contact-anchored pose",
+    "Reference finite perimeter flash and correct-port inward receive pulse",
+    "Reference category-example identity rows",
+    "Reference whole-word measurement and route clearance"
+  ],
+  "verification": "Deterministic geometry, state and markup only; no visual QA or full-video render"
+}

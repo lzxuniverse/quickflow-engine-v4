@@ -6,11 +6,14 @@ import {layoutWorkflowGraph} from './workflowGraphLayout';
 
 export type GraphPoint={x:number;y:number};
 export type OrientationPoints={landscape:GraphPoint;portrait:GraphPoint};
+export type StoryPresentation='experience'|'architecture'|'data'|'comparison';
+export interface StoryFocus {entity:string;from:number;until?:number}
+export interface ArchitectureGroup {id:string;label:string;actors:string[];color:string}
 export interface SequenceActor {identityMarks?:SubjectIdentityMark[];platform?:PlatformMockupKind;projection?:ActorProjection;narrationAliases?:string[];semanticActor?:string;id:string;label:string;role:string;subject:SculptedSubject;color:string;visual?:'user'|'chatgpt'|'link'|'hotel'|'room-data'|'client'|'server';position?:OrientationPoints;windowAnchor?:OrientationPoints;pixels?:number}
-export interface WorkflowMessage {from:string;to:string;label:string;detail:string;at:number;kind:'request'|'result';labelPosition?:OrientationPoints;technical?:string}
+export interface WorkflowMessage {from:string;to:string;label:string;detail:string;at:number;travelFrames?:number;kind:'request'|'result';labelPosition?:OrientationPoints;technical?:string}
 export interface ArchitectureConnection {from:string;to:string;label?:string}
 export type ProjectionCue=EntityProjectionCue;
-export interface SequenceBeat {chapterId?:string;view?:'workflow'|'roadmap'|'build-ai';roadmapItems?:RoadmapChapterItem[];buildPrompt?:BuildPromptVariant;portal?:'in'|'out';activationCues?:{entity:string;at:number}[];id:string;start:number;end:number;title:string;caption:string;messages:WorkflowMessage[];connections?:ArchitectureConnection[];platform?:ProjectionCue;platforms?:ProjectionCue[];visibleActors?:string[];actorPositions?:Record<string,OrientationPoints>}
+export interface SequenceBeat {presentation?:StoryPresentation;focus?:StoryFocus[];groups?:ArchitectureGroup[];actorPixels?:number;chapterId?:string;view?:'workflow'|'roadmap'|'build-ai';roadmapItems?:RoadmapChapterItem[];buildPrompt?:BuildPromptVariant;portal?:'in'|'out';activationCues?:{entity:string;at:number}[];id:string;start:number;end:number;title:string;caption:string;messages:WorkflowMessage[];connections?:ArchitectureConnection[];platform?:ProjectionCue;platforms?:ProjectionCue[];visibleActors?:string[];actorPositions?:Record<string,OrientationPoints>}
 export interface ArchitectureChapterInfo {id:string;title:string;start:number;end:number}
 export interface SequenceWorkflowConfig {chapters?:ArchitectureChapterInfo[];closing?:boolean;production?:boolean;durationInFrames:number;fps:number;previewPlaybackRate?:number;actors:SequenceActor[];overviewActors?:string[];connections?:ArchitectureConnection[];beats:SequenceBeat[];narration:NarrationSegment[];sampleLabel:string}
 

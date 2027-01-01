@@ -5,6 +5,7 @@ import {routeRadialEdge} from './diagramRouting';
 import {getPortPoint,getNodeDims} from './nodeGeometry';
 import {routePolyline} from './orthogonalRoute';
 import {layoutRadialStory,storyCallouts,storyEdges,type RadialBeat,type RadialStoryConfig} from './radialStory';
+import {WorkflowConnection} from './WorkflowConnection';
 import {EntityPlatformWindow} from './EntityPlatformWindow';
 import {SculptedSubject} from './SculptedSubject';
 
@@ -26,7 +27,7 @@ const Diagram:React.FC<{config:RadialStoryConfig;beat:RadialBeat;frame:number;op
         const progress=interpolate(elapsed,[35+i*40,100+i*40],[0,1],clamp);
         const dot=route.sample(progress),color=i%2?'#9f7bff':'#42d7f2';
         const traveling=progress>0&&progress<1;
-        return <g key={edge.id}><path d={route.d} stroke={color} opacity={traveling?.10:.025} strokeWidth="6" fill="none"/><path d={route.d} stroke={color} opacity=".23" strokeWidth="1.5" fill="none"/>
+        return <g key={edge.id}><WorkflowConnection d={route.d}/>
           <path d={route.d} pathLength="1" stroke={color} strokeWidth="2" fill="none" strokeDasharray={`${progress} 1`} opacity={traveling?.8:.12}/>
           {progress>0&&progress<1&&<g><circle cx={dot.x} cy={dot.y} r="13" fill={color} opacity=".13"/><circle cx={dot.x} cy={dot.y} r="4" fill={color}/></g>}
         </g>;
@@ -71,7 +72,6 @@ const RadialBeatScene:React.FC<{config:RadialStoryConfig;beat:RadialBeat}>=({con
     <Diagram config={config} beat={beat} frame={frame} opacity={portal} scale={beat.focus ? 0.94+portal*0.06 : 1}/>
     <div style={{position:'absolute',bottom:portrait?180:125,left:portrait?60:180,right:portrait?60:180,textAlign:'center',fontSize:portrait?35:30,fontWeight:650,color:'#7edcdd'}}>{beat.caption}</div>
     <div style={{position:'absolute',bottom:portrait?100:70,left:50,right:50,textAlign:'center',fontSize:portrait?31:27,color:'#b9c9dc',minHeight:38}}>{caption}</div>
-    <div style={{position:'absolute',bottom:portrait?45:28,left:54,right:54,fontSize:portrait?20:17,color:'#7286a9'}}>{config.sampleLabel}<span style={{float:'right'}}>ChatGPT → MCP → Hotel</span></div>
     <div style={{position:'absolute',bottom:0,left:0,height:4,width:`${100*frame/(config.durationInFrames-1)}%`,background:'linear-gradient(90deg,#9360ec,#37dbdf)'}}/>
   </AbsoluteFill>;
 };

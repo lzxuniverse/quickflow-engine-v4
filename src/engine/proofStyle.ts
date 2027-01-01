@@ -2,8 +2,8 @@ import type {CSSProperties} from 'react';
 
 /** Owner-selected art direction. Geometry/topology never belongs in this material contract. */
 export const PROOF_STYLE = {
-  id: 'mcp-style-proof-v1',
-  background: 'radial-gradient(ellipse at 47% 67%,#10125C 0%,#030C32 46%,#010720 100%)',
+  id: 'approved-concepts-v7',
+  background: 'radial-gradient(ellipse at 12% 65%,#252363 0%,transparent 48%),radial-gradient(ellipse at 85% 24%,#133A77 0%,transparent 55%),linear-gradient(125deg,#091A3B,#08142D)',
   cyan: '#28E4FF', blue: '#168BFF', violet: '#BB58FF', green: '#13F59B',
   text: '#EAF3FF', muted: '#A8C2EB',
   font: 'Inter, "Segoe UI", Arial, sans-serif',
@@ -19,8 +19,8 @@ export function proofTileMaterial(color:string, active=false):CSSProperties {
 }
 
 export function proofBadgeMaterial(result:boolean):CSSProperties {
-  const color=result?PROOF_STYLE.green:PROOF_STYLE.violet;
+  const color=result?'#58F4B8':'#BF73FF';
   return {border:`2px solid ${color}`,borderRadius:999,
-    background:result?'linear-gradient(180deg,#078B66,#013D39)':'linear-gradient(180deg,#7834BD,#361178)',
-    boxShadow:`inset 0 2px 2px #D0EEFF88,0 0 13px ${color}66`,color:PROOF_STYLE.text,fontWeight:700};
+    background:result?'linear-gradient(180deg,#075137,#032B21)':'linear-gradient(180deg,#672EA5,#321257)',
+    boxShadow:`inset 0 2px 2px #D0EEFF88,0 0 13px ${color}66`,color:result?'#BEFFE2':'#F0F2F3',fontWeight:700};
 }

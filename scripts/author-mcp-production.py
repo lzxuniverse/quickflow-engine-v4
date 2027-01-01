@@ -170,7 +170,10 @@ for ch in chapters:
     for item in ch['scenes']:
         if item['id'] in build_voice:item['narration']=build_voice[item['id']]
 
-episode={'title':'How MCP Turns a Chat into a Real Booking','protocolVersion':'2026-07-28','fps':30,'chapters':chapters}
+from mcp_storyboard import apply_storyboard, STAY
+apply_storyboard(chapters)
+episode={'title':'How MCP Turns a Chat into a Real Booking','protocolVersion':'2026-07-28','fps':30,'fixture':STAY,'overviewActors':['guest','chatgpt','server','api','hotel'],'connections':[{'from':a,'to':b} for a,b in [('guest','chatgpt'),('chatgpt','server'),('server','api'),('api','hotel')]],'chapters':chapters}
+episode['sampleLabel']='Illustrative integration · fictional hotel and sample data'
 DEST.mkdir(parents=True,exist_ok=True)
 (DEST/'episode.json').write_text(json.dumps(episode,indent=2,ensure_ascii=False)+'\n',encoding='utf-8')
 # Generous initial slots preserve natural speech; the measured manifest is compiled audio-first.

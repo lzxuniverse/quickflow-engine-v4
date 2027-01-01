@@ -2,6 +2,41 @@
   "title": "How MCP Turns a Chat into a Real Booking",
   "protocolVersion": "2026-07-28",
   "fps": 30,
+  "fixture": {
+    "property": "Ocean View",
+    "stay": "Jul 10–13, 2027",
+    "guests": "2 adults",
+    "nightlyRate": "$80/night",
+    "total": "$240 total",
+    "available": 3,
+    "nights": 3,
+    "state": "available"
+  },
+  "overviewActors": [
+    "guest",
+    "chatgpt",
+    "server",
+    "api",
+    "hotel"
+  ],
+  "connections": [
+    {
+      "from": "guest",
+      "to": "chatgpt"
+    },
+    {
+      "from": "chatgpt",
+      "to": "server"
+    },
+    {
+      "from": "server",
+      "to": "api"
+    },
+    {
+      "from": "api",
+      "to": "hotel"
+    }
+  ],
   "chapters": [
     {
       "id": "hook",
@@ -14,27 +49,56 @@
           "caption": "A fluent answer is not a reservation.",
           "narration": "You ask ChatGPT to find a hotel room. A confident answer appears in seconds. But did it actually check the hotel, or just describe a room that sounds plausible? And if you say book it, who changes the hotel records? Let us follow one request all the way to a real confirmation.",
           "actors": [
-            "guest",
-            "chatgpt",
-            "hotel"
+            "chatgpt"
           ],
-          "flow": [
-            {
-              "fromActor": "guest",
-              "toActor": "chatgpt",
-              "label": "Find a room",
-              "detail": "2 adults",
-              "fraction": 0.18
-            }
-          ],
+          "flow": [],
           "projections": [
             {
               "entity": "chatgpt",
               "kind": "chat",
               "status": "Illustrative connected app",
-              "prompt": "Find a room for two in Da Nang."
+              "prompt": "Find a room for two, July 10–13.",
+              "facts": []
             }
-          ]
+          ],
+          "staging": {
+            "presentation": "experience",
+            "positions": {
+              "chatgpt": {
+                "landscape": {
+                  "x": 0.24,
+                  "y": 0.84
+                },
+                "portrait": {
+                  "x": 0.5,
+                  "y": 0.83
+                }
+              }
+            },
+            "projections": {
+              "chatgpt": {
+                "landscape": {
+                  "x": 760,
+                  "y": 180,
+                  "width": 1100,
+                  "height": 520
+                },
+                "portrait": {
+                  "x": 90,
+                  "y": 250,
+                  "width": 900,
+                  "height": 620
+                }
+              }
+            },
+            "actorPixels": 420,
+            "focus": [
+              {
+                "entity": "chatgpt",
+                "from": 20
+              }
+            ]
+          }
         },
         {
           "id": "hook-proof",
@@ -44,22 +108,30 @@
           "actors": [
             "chatgpt",
             "server",
+            "api",
             "hotel"
           ],
           "flow": [
             {
               "fromActor": "hotel",
+              "toActor": "api",
+              "label": "Booking result",
+              "detail": "HB-2048 · 2 rooms remain",
+              "fraction": 0.12
+            },
+            {
+              "fromActor": "api",
               "toActor": "server",
-              "label": "Confirmed",
-              "detail": "HB-2048",
-              "fraction": 0.2
+              "label": "API result",
+              "detail": "HB-2048 · 2 rooms remain",
+              "fraction": 0.28
             },
             {
               "fromActor": "server",
               "toActor": "chatgpt",
-              "label": "Booking result",
-              "detail": "HB-2048",
-              "fraction": 0.5
+              "label": "Tool result",
+              "detail": "HB-2048 · 2 rooms remain",
+              "fraction": 0.46
             }
           ],
           "projections": [
@@ -73,9 +145,103 @@
                   "Confirmation",
                   "HB-2048"
                 ]
-              ]
+              ],
+              "result": {
+                "property": "Ocean View",
+                "stay": "Jul 10–13, 2027",
+                "guests": "2 adults",
+                "nightlyRate": "$80/night",
+                "total": "$240 total",
+                "available": 2,
+                "nights": 3,
+                "state": "confirmed",
+                "confirmation": "HB-2048"
+              },
+              "prompt": "Find a room for two, July 10–13."
             }
-          ]
+          ],
+          "connections": [
+            {
+              "from": "chatgpt",
+              "to": "server"
+            },
+            {
+              "from": "server",
+              "to": "api"
+            },
+            {
+              "from": "api",
+              "to": "hotel"
+            }
+          ],
+          "staging": {
+            "presentation": "data",
+            "positions": {
+              "chatgpt": {
+                "landscape": {
+                  "x": 0.14,
+                  "y": 0.84
+                },
+                "portrait": {
+                  "x": 0.23,
+                  "y": 0.6
+                }
+              },
+              "server": {
+                "landscape": {
+                  "x": 0.38,
+                  "y": 0.84
+                },
+                "portrait": {
+                  "x": 0.77,
+                  "y": 0.6
+                }
+              },
+              "api": {
+                "landscape": {
+                  "x": 0.62,
+                  "y": 0.84
+                },
+                "portrait": {
+                  "x": 0.23,
+                  "y": 0.82
+                }
+              },
+              "hotel": {
+                "landscape": {
+                  "x": 0.8600000000000001,
+                  "y": 0.84
+                },
+                "portrait": {
+                  "x": 0.77,
+                  "y": 0.82
+                }
+              }
+            },
+            "projections": {
+              "chatgpt": {
+                "landscape": {
+                  "x": 60,
+                  "y": 160,
+                  "width": 880,
+                  "height": 390
+                },
+                "portrait": {
+                  "x": 90,
+                  "y": 250,
+                  "width": 900,
+                  "height": 550
+                }
+              }
+            },
+            "actorPixels": 300,
+            "focus": [
+              {
+                "entity": "chatgpt",
+                "from": 20
+              }
+            ]
+          }
         }
       ]
     },
@@ -107,26 +273,55 @@
           "caption": "Two adults. Three nights. One request.",
           "narration": "Imagine a stay in Da Nang for two adults, checking in on July tenth and leaving on July thirteenth, twenty twenty-seven. That is three nights. The budget is three hundred dollars total. You type normally in ChatGPT. You do not write a database query, choose an API endpoint, or manually translate your sentence into machine instructions.",
           "actors": [
-            "guest",
             "chatgpt"
           ],
-          "flow": [
-            {
-              "fromActor": "guest",
-              "toActor": "chatgpt",
-              "label": "Your request",
-              "detail": "Dates · guests · budget",
-              "fraction": 0.24
-            }
-          ],
+          "flow": [],
           "projections": [
             {
               "entity": "chatgpt",
               "kind": "chat",
               "status": "Illustrative connected app",
-              "prompt": "Find a room for two. Budget: $300."
+              "prompt": "2 adults · July 10–13 · under $300 total."
             }
-          ]
+          ],
+          "staging": {
+            "presentation": "experience",
+            "positions": {
+              "chatgpt": {
+                "landscape": {
+                  "x": 0.24,
+                  "y": 0.84
+                },
+                "portrait": {
+                  "x": 0.5,
+                  "y": 0.83
+                }
+              }
+            },
+            "projections": {
+              "chatgpt": {
+                "landscape": {
+                  "x": 760,
+                  "y": 180,
+                  "width": 1100,
+                  "height": 520
+                },
+                "portrait": {
+                  "x": 90,
+                  "y": 250,
+                  "width": 900,
+                  "height": 620
+                }
+              }
+            },
+            "actorPixels": 420,
+            "focus": [
+              {
+                "entity": "chatgpt",
+                "from": 20
+              }
+            ]
+          }
         },
         {
           "id": "setup-host",
@@ -147,29 +342,55 @@
               "fraction": 0.35
             }
           ],
-          "projections": [
-            {
-              "entity": "client",
-              "kind": "application",
-              "status": "Sample system data",
-              "application": {
-                "id": "client",
-                "title": "Connected tools",
-                "accent": "#60A5FA",
-                "layout": "dashboard",
-                "fields": [
-                  [
-                    "Host",
-                    "AI application"
-                  ],
-                  [
-                    "Connection",
-                    "Hotel MCP server"
-                  ]
-                ]
+          "projections": [],
+          "staging": {
+            "presentation": "architecture",
+            "positions": {
+              "chatgpt": {
+                "landscape": {
+                  "x": 0.14,
+                  "y": 0.62
+                },
+                "portrait": {
+                  "x": 0.23,
+                  "y": 0.6
+                }
+              },
+              "client": {
+                "landscape": {
+                  "x": 0.5,
+                  "y": 0.62
+                },
+                "portrait": {
+                  "x": 0.77,
+                  "y": 0.6
+                }
+              },
+              "server": {
+                "landscape": {
+                  "x": 0.86,
+                  "y": 0.62
+                },
+                "portrait": {
+                  "x": 0.23,
+                  "y": 0.82
+                }
               }
-            }
-          ]
+            },
+            "projections": {},
+            "actorPixels": 300,
+            "groups": [
+              {
+                "id": "ai-host",
+                "label": "Inside the AI application",
+                "actors": [
+                  "chatgpt",
+                  "client"
+                ],
+                "color": "#2DCCA4"
+              }
+            ]
+          }
         },
         {
           "id": "setup-systems",
@@ -227,7 +448,65 @@
                 ]
               }
             }
-          ]
+          ],
+          "staging": {
+            "presentation": "architecture",
+            "positions": {
+              "server": {
+                "landscape": {
+                  "x": 0.14,
+                  "y": 0.84
+                },
+                "portrait": {
+                  "x": 0.23,
+                  "y": 0.6
+                }
+              },
+              "api": {
+                "landscape": {
+                  "x": 0.5,
+                  "y": 0.84
+                },
+                "portrait": {
+                  "x": 0.77,
+                  "y": 0.6
+                }
+              },
+              "hotel": {
+                "landscape": {
+                  "x": 0.86,
+                  "y": 0.84
+                },
+                "portrait": {
+                  "x": 0.23,
+                  "y": 0.82
+                }
+              }
+            },
+            "projections": {
+              "hotel": {
+                "landscape": {
+                  "x": 980,
+                  "y": 160,
+                  "width": 880,
+                  "height": 350
+                },
+                "portrait": {
+                  "x": 90,
+                  "y": 250,
+                  "width": 900,
+                  "height": 500
+                }
+              }
+            },
+            "actorPixels": 300,
+            "focus": [
+              {
+                "entity": "hotel",
+                "from": 20
+              }
+            ]
+          }
         },
         {
           "id": "setup-map",
@@ -251,7 +530,82 @@
             }
           ],
           "projections": [],
-          "portal": "out"
+          "portal": "out",
+          "connections": [
+            {
+              "from": "guest",
+              "to": "chatgpt"
+            },
+            {
+              "from": "chatgpt",
+              "to": "server"
+            },
+            {
+              "from": "server",
+              "to": "api"
+            },
+            {
+              "from": "api",
+              "to": "hotel"
+            }
+          ],
+          "staging": {
+            "presentation": "architecture",
+            "positions": {
+              "guest": {
+                "landscape": {
+                  "x": 0.1,
+                  "y": 0.46
+                },
+                "portrait": {
+                  "x": 0.23,
+                  "y": 0.31
+                }
+              },
+              "chatgpt": {
+                "landscape": {
+                  "x": 0.25,
+                  "y": 0.78
+                },
+                "portrait": {
+                  "x": 0.77,
+                  "y": 0.31
+                }
+              },
+              "server": {
+                "landscape": {
+                  "x": 0.5,
+                  "y": 0.78
+                },
+                "portrait": {
+                  "x": 0.23,
+                  "y": 0.54
+                }
+              },
+              "api": {
+                "landscape": {
+                  "x": 0.75,
+                  "y": 0.78
+                },
+                "portrait": {
+                  "x": 0.77,
+                  "y": 0.54
+                }
+              },
+              "hotel": {
+                "landscape": {
+                  "x": 0.9,
+                  "y": 0.46
+                },
+                "portrait": {
+                  "x": 0.5,
+                  "y": 0.78
+                }
+              }
+            },
+            "projections": {},
+            "actorPixels": 270
+          }
         }
       ]
     },
@@ -288,17 +642,91 @@
                 "id": "server",
                 "title": "Hotel tools",
                 "accent": "#FB923C",
-                "layout": "editor",
-                "messages": [
-                  {
-                    "author": "Tool call",
-                    "text": "search_rooms\ncheck_in: 2027-07-10\ncheck_out: 2027-07-13\nguests: 2"
-                  }
+                "layout": "dashboard",
+                "headline": "search_rooms",
+                "fields": [
+                  [
+                    "Dates",
+                    "Jul 10–13, 2027"
+                  ],
+                  [
+                    "Guests",
+                    "2 adults"
+                  ]
                 ]
               }
             }
           ],
-          "portal": "in"
+          "portal": "in",
+          "staging": {
+            "presentation": "architecture",
+            "positions": {
+              "chatgpt": {
+                "landscape": {
+                  "x": 0.14,
+                  "y": 0.84
+                },
+                "portrait": {
+                  "x": 0.23,
+                  "y": 0.6
+                }
+              },
+              "client": {
+                "landscape": {
+                  "x": 0.5,
+                  "y": 0.84
+                },
+                "portrait": {
+                  "x": 0.77,
+                  "y": 0.6
+                }
+              },
+              "server": {
+                "landscape": {
+                  "x": 0.86,
+                  "y": 0.84
+                },
+                "portrait": {
+                  "x": 0.23,
+                  "y": 0.82
+                }
+              }
+            },
+            "projections": {
+              "server": {
+                "landscape": {
+                  "x": 980,
+                  "y": 160,
+                  "width": 880,
+                  "height": 320
+                },
+                "portrait": {
+                  "x": 90,
+                  "y": 250,
+                  "width": 900,
+                  "height": 500
+                }
+              }
+            },
+            "actorPixels": 300,
+            "groups": [
+              {
+                "id": "ai-host",
+                "label": "Inside the AI application",
+                "actors": [
+                  "chatgpt",
+                  "client"
+                ],
+                "color": "#2DCCA4"
+              }
+            ],
+            "focus": [
+              {
+                "entity": "server",
+                "from": 20
+              }
+            ]
+          }
         },
         {
           "id": "flow-inventory",
@@ -324,42 +752,108 @@
               "toActor": "hotel",
               "label": "Check stay",
               "detail": "All three nights",
-              "fraction": 0.32
+              "fraction": 0.26
             },
             {
               "fromActor": "hotel",
               "toActor": "inventory",
               "label": "Read inventory",
               "detail": "3 available",
-              "fraction": 0.55
+              "fraction": 0.4
+            },
+            {
+              "fromActor": "inventory",
+              "toActor": "hotel",
+              "label": "Inventory result",
+              "detail": "3 rooms · $80/night",
+              "fraction": 0.56
             }
           ],
           "projections": [
             {
-              "entity": "inventory",
-              "kind": "application",
-              "status": "Sample system data",
-              "application": {
-                "id": "inventory",
-                "title": "Hotel inventory",
-                "accent": "#34D399",
-                "layout": "table",
-                "headline": "Availability snapshot",
-                "columns": [
-                  "Room type",
-                  "Available",
-                  "Per night"
-                ],
-                "rows": [
-                  [
-                    "Ocean View",
-                    "3",
-                    "$80"
-                  ]
-                ]
+              "entity": "hotel",
+              "kind": "hotel",
+              "status": "Sample hotel data",
+              "result": {
+                "property": "Ocean View",
+                "stay": "Jul 10–13, 2027",
+                "guests": "2 adults",
+                "nightlyRate": "$80/night",
+                "total": "$240 total",
+                "available": 3,
+                "nights": 3,
+                "state": "available"
               }
             }
-          ]
+          ],
+          "staging": {
+            "presentation": "data",
+            "positions": {
+              "server": {
+                "landscape": {
+                  "x": 0.14,
+                  "y": 0.84
+                },
+                "portrait": {
+                  "x": 0.23,
+                  "y": 0.6
+                }
+              },
+              "api": {
+                "landscape": {
+                  "x": 0.38,
+                  "y": 0.84
+                },
+                "portrait": {
+                  "x": 0.77,
+                  "y": 0.6
+                }
+              },
+              "hotel": {
+                "landscape": {
+                  "x": 0.62,
+                  "y": 0.84
+                },
+                "portrait": {
+                  "x": 0.23,
+                  "y": 0.82
+                }
+              },
+              "inventory": {
+                "landscape": {
+                  "x": 0.8600000000000001,
+                  "y": 0.84
+                },
+                "portrait": {
+                  "x": 0.77,
+                  "y": 0.82
+                }
+              }
+            },
+            "projections": {
+              "hotel": {
+                "landscape": {
+                  "x": 750.4000000000001,
+                  "y": 160,
+                  "width": 880,
+                  "height": 390
+                },
+                "portrait": {
+                  "x": 90,
+                  "y": 250,
+                  "width": 900,
+                  "height": 550
+                }
+              }
+            },
+            "actorPixels": 300,
+            "focus": [
+              {
+                "entity": "hotel",
+                "from": 20
+              }
+            ]
+          }
         },
         {
           "id": "flow-result",
@@ -369,22 +863,30 @@
           "actors": [
             "chatgpt",
             "server",
+            "api",
             "hotel"
           ],
           "flow": [
             {
               "fromActor": "hotel",
-              "toActor": "server",
+              "toActor": "api",
               "label": "Availability result",
               "detail": "3 rooms · $240 total",
-              "fraction": 0.15
+              "fraction": 0.12
+            },
+            {
+              "fromActor": "api",
+              "toActor": "server",
+              "label": "API result",
+              "detail": "3 rooms · $240 total",
+              "fraction": 0.28
             },
             {
               "fromActor": "server",
               "toActor": "chatgpt",
               "label": "Tool result",
-              "detail": "Grounded room information",
-              "fraction": 0.5
+              "detail": "3 rooms · $240 total",
+              "fraction": 0.46
             }
           ],
           "projections": [
@@ -393,28 +895,105 @@
               "kind": "chat",
               "status": "Illustrative connected app",
               "answer": "3 rooms available. $240 total.",
-              "summary": "$240 total"
+              "summary": "$240 total",
+              "result": {
+                "property": "Ocean View",
+                "stay": "Jul 10–13, 2027",
+                "guests": "2 adults",
+                "nightlyRate": "$80/night",
+                "total": "$240 total",
+                "available": 3,
+                "nights": 3,
+                "state": "available"
+              },
+              "prompt": "Find a room for two, July 10–13.",
+              "readableAt": {
+                "phrase": "Three Ocean View rooms"
+              }
+            }
+          ],
+          "connections": [
+            {
+              "from": "chatgpt",
+              "to": "server"
             },
             {
-              "entity": "hotel",
-              "kind": "hotel",
-              "status": "Availability only",
-              "room": {
-                "available": 3,
-                "nightlyRate": "$80/night"
-              },
-              "facts": [
-                [
-                  "Price",
-                  "$240 total"
-                ],
-                [
-                  "Stay",
-                  "Jul 10–13, 2027"
-                ]
-              ]
+              "from": "server",
+              "to": "api"
+            },
+            {
+              "from": "api",
+              "to": "hotel"
             }
-          ]
+          ],
+          "staging": {
+            "presentation": "data",
+            "positions": {
+              "chatgpt": {
+                "landscape": {
+                  "x": 0.14,
+                  "y": 0.84
+                },
+                "portrait": {
+                  "x": 0.23,
+                  "y": 0.6
+                }
+              },
+              "server": {
+                "landscape": {
+                  "x": 0.38,
+                  "y": 0.84
+                },
+                "portrait": {
+                  "x": 0.77,
+                  "y": 0.6
+                }
+              },
+              "api": {
+                "landscape": {
+                  "x": 0.62,
+                  "y": 0.84
+                },
+                "portrait": {
+                  "x": 0.23,
+                  "y": 0.82
+                }
+              },
+              "hotel": {
+                "landscape": {
+                  "x": 0.8600000000000001,
+                  "y": 0.84
+                },
+                "portrait": {
+                  "x": 0.77,
+                  "y": 0.82
+                }
+              }
+            },
+            "projections": {
+              "chatgpt": {
+                "landscape": {
+                  "x": 60,
+                  "y": 160,
+                  "width": 880,
+                  "height": 390
+                },
+                "portrait": {
+                  "x": 90,
+                  "y": 250,
+                  "width": 900,
+                  "height": 550
+                }
+              }
+            },
+            "actorPixels": 300,
+            "focus": [
+              {
+                "entity": "chatgpt",
+                "from": 20
+              }
+            ]
+          }
         },
         {
           "id": "flow-approval",
@@ -422,24 +1001,20 @@
           "caption": "Approval belongs to this offer.",
           "narration": "Finding a room is not permission to buy it. The application presents the room, dates and total for your review. You approve this exact offer. That decision is distinct from signing in to the hotel service. Having credentials allows certain requests; it does not mean every requested booking has been approved. Our host requires an explicit confirmation before the write operation.",
           "actors": [
-            "guest",
             "chatgpt",
             "gate"
           ],
           "flow": [
             {
-              "fromActor": "guest",
-              "toActor": "chatgpt",
-              "label": "Approve",
-              "detail": "Ocean View · $240",
-              "fraction": 0.35
-            },
-            {
               "fromActor": "chatgpt",
               "toActor": "gate",
               "label": "Approval recorded",
-              "detail": "Exact offer",
-              "fraction": 0.58
+              "detail": "Ocean View · $240",
+              "fraction": 0.45,
+              "timing": {
+                "phrase": "approve this exact offer",
+                "phase": "arrival"
+              }
             }
           ],
           "projections": [
@@ -456,7 +1031,55 @@
                 ]
               ]
             }
-          ]
+          ],
+          "staging": {
+            "presentation": "architecture",
+            "positions": {
+              "chatgpt": {
+                "landscape": {
+                  "x": 0.14,
+                  "y": 0.84
+                },
+                "portrait": {
+                  "x": 0.23,
+                  "y": 0.6
+                }
+              },
+              "gate": {
+                "landscape": {
+                  "x": 0.86,
+                  "y": 0.84
+                },
+                "portrait": {
+                  "x": 0.77,
+                  "y": 0.6
+                }
+              }
+            },
+            "projections": {
+              "chatgpt": {
+                "landscape": {
+                  "x": 510,
+                  "y": 160,
+                  "width": 880,
+                  "height": 390
+                },
+                "portrait": {
+                  "x": 90,
+                  "y": 250,
+                  "width": 900,
+                  "height": 550
+                }
+              }
+            },
+            "actorPixels": 380,
+            "focus": [
+              {
+                "entity": "chatgpt",
+                "from": 20
+              }
+            ]
+          }
         },
         {
           "id": "flow-reserve",
@@ -512,9 +1135,68 @@
                     "$240"
                   ]
                 ]
-              }
+              },
+              "afterArrival": true
             }
-          ]
+          ],
+          "staging": {
+            "presentation": "architecture",
+            "positions": {
+              "server": {
+                "landscape": {
+                  "x": 0.14,
+                  "y": 0.84
+                },
+                "portrait": {
+                  "x": 0.23,
+                  "y": 0.6
+                }
+              },
+              "api": {
+                "landscape": {
+                  "x": 0.5,
+                  "y": 0.84
+                },
+                "portrait": {
+                  "x": 0.77,
+                  "y": 0.6
+                }
+              },
+              "hotel": {
+                "landscape": {
+                  "x": 0.86,
+                  "y": 0.84
+                },
+                "portrait": {
+                  "x": 0.23,
+                  "y": 0.82
+                }
+              }
+            },
+            "projections": {
+              "hotel": {
+                "landscape": {
+                  "x": 980,
+                  "y": 160,
+                  "width": 880,
+                  "height": 350
+                },
+                "portrait": {
+                  "x": 90,
+                  "y": 250,
+                  "width": 900,
+                  "height": 500
+                }
+              }
+            },
+            "actorPixels": 300,
+            "focus": [
+              {
+                "entity": "hotel",
+                "from": 20
+              }
+            ]
+          }
         },
         {
           "id": "flow-confirmed",
@@ -524,22 +1206,30 @@
           "actors": [
             "chatgpt",
             "server",
+            "api",
             "hotel"
           ],
           "flow": [
             {
               "fromActor": "hotel",
+              "toActor": "api",
+              "label": "Booking result",
+              "detail": "HB-2048 · 2 rooms remain",
+              "fraction": 0.12
+            },
+            {
+              "fromActor": "api",
               "toActor": "server",
-              "label": "Reservation created",
-              "detail": "HB-2048",
-              "fraction": 0.16
+              "label": "API result",
+              "detail": "HB-2048 · 2 rooms remain",
+              "fraction": 0.28
             },
             {
               "fromActor": "server",
               "toActor": "chatgpt",
-              "label": "Confirmed result",
-              "detail": "2 rooms remain",
-              "fraction": 0.48
+              "label": "Tool result",
+              "detail": "HB-2048 · 2 rooms remain",
+              "fraction": 0.46
             }
           ],
           "projections": [
@@ -557,10 +1247,104 @@
                   "Stay",
                   "Jul 10–13, 2027"
                 ]
-              ]
+              ],
+              "result": {
+                "property": "Ocean View",
+                "stay": "Jul 10–13, 2027",
+                "guests": "2 adults",
+                "nightlyRate": "$80/night",
+                "total": "$240 total",
+                "available": 2,
+                "nights": 3,
+                "state": "confirmed",
+                "confirmation": "HB-2048"
+              },
+              "prompt": "Find a room for two, July 10–13."
             }
           ],
-          "portal": "out"
+          "portal": "out",
+          "connections": [
+            {
+              "from": "chatgpt",
+              "to": "server"
+            },
+            {
+              "from": "server",
+              "to": "api"
+            },
+            {
+              "from": "api",
+              "to": "hotel"
+            }
+          ],
+          "staging": {
+            "presentation": "data",
+            "positions": {
+              "chatgpt": {
+                "landscape": {
+                  "x": 0.14,
+                  "y": 0.84
+                },
+                "portrait": {
+                  "x": 0.23,
+                  "y": 0.6
+                }
+              },
+              "server": {
+                "landscape": {
+                  "x": 0.38,
+                  "y": 0.84
+                },
+                "portrait": {
+                  "x": 0.77,
+                  "y": 0.6
+                }
+              },
+              "api": {
+                "landscape": {
+                  "x": 0.62,
+                  "y": 0.84
+                },
+                "portrait": {
+                  "x": 0.23,
+                  "y": 0.82
+                }
+              },
+              "hotel": {
+                "landscape": {
+                  "x": 0.8600000000000001,
+                  "y": 0.84
+                },
+                "portrait": {
+                  "x": 0.77,
+                  "y": 0.82
+                }
+              }
+            },
+            "projections": {
+              "chatgpt": {
+                "landscape": {
+                  "x": 60,
+                  "y": 160,
+                  "width": 880,
+                  "height": 390
+                },
+                "portrait": {
+                  "x": 90,
+                  "y": 250,
+                  "width": 900,
+                  "height": 550
+                }
+              }
+            },
+            "actorPixels": 300,
+            "focus": [
+              {
+                "entity": "chatgpt",
+                "from": 20
+              }
+            ]
+          }
         }
       ]
     },
@@ -595,38 +1379,56 @@
               "fraction": 0.55
             }
           ],
-          "projections": [
-            {
-              "entity": "client",
-              "kind": "application",
-              "status": "Sample system data",
-              "application": {
-                "id": "client",
-                "title": "Host connections",
-                "accent": "#60A5FA",
-                "layout": "dashboard",
-                "fields": [
-                  [
-                    "Client",
-                    "Hotel connection"
-                  ],
-                  [
-                    "Server",
-                    "Hotel tools"
-                  ],
-                  [
-                    "Context",
-                    "Only required fields"
-                  ],
-                  [
-                    "Policy",
-                    "Host controlled"
-                  ]
-                ]
+          "projections": [],
+          "portal": "in",
+          "staging": {
+            "presentation": "architecture",
+            "positions": {
+              "chatgpt": {
+                "landscape": {
+                  "x": 0.14,
+                  "y": 0.62
+                },
+                "portrait": {
+                  "x": 0.23,
+                  "y": 0.6
+                }
+              },
+              "client": {
+                "landscape": {
+                  "x": 0.5,
+                  "y": 0.62
+                },
+                "portrait": {
+                  "x": 0.77,
+                  "y": 0.6
+                }
+              },
+              "server": {
+                "landscape": {
+                  "x": 0.86,
+                  "y": 0.62
+                },
+                "portrait": {
+                  "x": 0.23,
+                  "y": 0.82
+                }
               }
-            }
-          ],
-          "portal": "in"
+            },
+            "projections": {},
+            "actorPixels": 300,
+            "groups": [
+              {
+                "id": "ai-host",
+                "label": "Inside the AI application",
+                "actors": [
+                  "chatgpt",
+                  "client"
+                ],
+                "color": "#2DCCA4"
+              }
+            ]
+          }
         },
         {
           "id": "hood-discovery",
@@ -683,7 +1485,55 @@
                 ]
               }
             }
-          ]
+          ],
+          "staging": {
+            "presentation": "architecture",
+            "positions": {
+              "client": {
+                "landscape": {
+                  "x": 0.14,
+                  "y": 0.84
+                },
+                "portrait": {
+                  "x": 0.23,
+                  "y": 0.6
+                }
+              },
+              "server": {
+                "landscape": {
+                  "x": 0.86,
+                  "y": 0.84
+                },
+                "portrait": {
+                  "x": 0.77,
+                  "y": 0.6
+                }
+              }
+            },
+            "projections": {
+              "server": {
+                "landscape": {
+                  "x": 520,
+                  "y": 160,
+                  "width": 880,
+                  "height": 350
+                },
+                "portrait": {
+                  "x": 90,
+                  "y": 250,
+                  "width": 900,
+                  "height": 500
+                }
+              }
+            },
+            "actorPixels": 380,
+            "focus": [
+              {
+                "entity": "server",
+                "from": 20
+              }
+            ]
+          }
         },
         {
           "id": "hood-tools",
@@ -737,7 +1587,65 @@
                 ]
               }
             }
-          ]
+          ],
+          "staging": {
+            "presentation": "architecture",
+            "positions": {
+              "client": {
+                "landscape": {
+                  "x": 0.14,
+                  "y": 0.84
+                },
+                "portrait": {
+                  "x": 0.23,
+                  "y": 0.6
+                }
+              },
+              "server": {
+                "landscape": {
+                  "x": 0.5,
+                  "y": 0.84
+                },
+                "portrait": {
+                  "x": 0.77,
+                  "y": 0.6
+                }
+              },
+              "api": {
+                "landscape": {
+                  "x": 0.86,
+                  "y": 0.84
+                },
+                "portrait": {
+                  "x": 0.23,
+                  "y": 0.82
+                }
+              }
+            },
+            "projections": {
+              "server": {
+                "landscape": {
+                  "x": 520.0,
+                  "y": 160,
+                  "width": 880,
+                  "height": 350
+                },
+                "portrait": {
+                  "x": 90,
+                  "y": 250,
+                  "width": 900,
+                  "height": 500
+                }
+              }
+            },
+            "actorPixels": 300,
+            "focus": [
+              {
+                "entity": "server",
+                "from": 20
+              }
+            ]
+          }
         },
         {
           "id": "hood-call",
@@ -787,7 +1695,65 @@
                 ]
               }
             }
-          ]
+          ],
+          "staging": {
+            "presentation": "architecture",
+            "positions": {
+              "client": {
+                "landscape": {
+                  "x": 0.14,
+                  "y": 0.84
+                },
+                "portrait": {
+                  "x": 0.23,
+                  "y": 0.6
+                }
+              },
+              "server": {
+                "landscape": {
+                  "x": 0.5,
+                  "y": 0.84
+                },
+                "portrait": {
+                  "x": 0.77,
+                  "y": 0.6
+                }
+              },
+              "api": {
+                "landscape": {
+                  "x": 0.86,
+                  "y": 0.84
+                },
+                "portrait": {
+                  "x": 0.23,
+                  "y": 0.82
+                }
+              }
+            },
+            "projections": {
+              "server": {
+                "landscape": {
+                  "x": 520.0,
+                  "y": 160,
+                  "width": 880,
+                  "height": 350
+                },
+                "portrait": {
+                  "x": 90,
+                  "y": 250,
+                  "width": 900,
+                  "height": 500
+                }
+              }
+            },
+            "actorPixels": 300,
+            "focus": [
+              {
+                "entity": "server",
+                "from": 20
+              }
+            ]
+          }
         },
         {
           "id": "hood-primitives",
@@ -834,7 +1800,75 @@
                 ]
               }
             }
-          ]
+          ],
+          "staging": {
+            "presentation": "architecture",
+            "positions": {
+              "server": {
+                "landscape": {
+                  "x": 0.14,
+                  "y": 0.84
+                },
+                "portrait": {
+                  "x": 0.23,
+                  "y": 0.6
+                }
+              },
+              "tools": {
+                "landscape": {
+                  "x": 0.38,
+                  "y": 0.84
+                },
+                "portrait": {
+                  "x": 0.77,
+                  "y": 0.6
+                }
+              },
+              "resources": {
+                "landscape": {
+                  "x": 0.62,
+                  "y": 0.84
+                },
+                "portrait": {
+                  "x": 0.23,
+                  "y": 0.82
+                }
+              },
+              "prompts": {
+                "landscape": {
+                  "x": 0.8600000000000001,
+                  "y": 0.84
+                },
+                "portrait": {
+                  "x": 0.77,
+                  "y": 0.82
+                }
+              }
+            },
+            "projections": {
+              "resources": {
+                "landscape": {
+                  "x": 750.4000000000001,
+                  "y": 160,
+                  "width": 880,
+                  "height": 350
+                },
+                "portrait": {
+                  "x": 90,
+                  "y": 250,
+                  "width": 900,
+                  "height": 500
+                }
+              }
+            },
+            "actorPixels": 300,
+            "focus": [
+              {
+                "entity": "resources",
+                "from": 20
+              }
+            ]
+          }
         },
         {
           "id": "hood-transports",
@@ -881,7 +1915,65 @@
                 ]
               }
             }
-          ]
+          ],
+          "staging": {
+            "presentation": "architecture",
+            "positions": {
+              "client": {
+                "landscape": {
+                  "x": 0.14,
+                  "y": 0.84
+                },
+                "portrait": {
+                  "x": 0.23,
+                  "y": 0.6
+                }
+              },
+              "server": {
+                "landscape": {
+                  "x": 0.5,
+                  "y": 0.84
+                },
+                "portrait": {
+                  "x": 0.77,
+                  "y": 0.6
+                }
+              },
+              "api": {
+                "landscape": {
+                  "x": 0.86,
+                  "y": 0.84
+                },
+                "portrait": {
+                  "x": 0.23,
+                  "y": 0.82
+                }
+              }
+            },
+            "projections": {
+              "client": {
+                "landscape": {
+                  "x": 60,
+                  "y": 160,
+                  "width": 880,
+                  "height": 350
+                },
+                "portrait": {
+                  "x": 90,
+                  "y": 250,
+                  "width": 900,
+                  "height": 500
+                }
+              }
+            },
+            "actorPixels": 300,
+            "focus": [
+              {
+                "entity": "client",
+                "from": 20
+              }
+            ]
+          }
         },
         {
           "id": "hood-permissions",
@@ -939,7 +2031,65 @@
                 ]
               }
             }
-          ]
+          ],
+          "staging": {
+            "presentation": "architecture",
+            "positions": {
+              "chatgpt": {
+                "landscape": {
+                  "x": 0.14,
+                  "y": 0.84
+                },
+                "portrait": {
+                  "x": 0.23,
+                  "y": 0.6
+                }
+              },
+              "gate": {
+                "landscape": {
+                  "x": 0.5,
+                  "y": 0.84
+                },
+                "portrait": {
+                  "x": 0.77,
+                  "y": 0.6
+                }
+              },
+              "server": {
+                "landscape": {
+                  "x": 0.86,
+                  "y": 0.84
+                },
+                "portrait": {
+                  "x": 0.23,
+                  "y": 0.82
+                }
+              }
+            },
+            "projections": {
+              "gate": {
+                "landscape": {
+                  "x": 520.0,
+                  "y": 160,
+                  "width": 880,
+                  "height": 350
+                },
+                "portrait": {
+                  "x": 90,
+                  "y": 250,
+                  "width": 900,
+                  "height": 500
+                }
+              }
+            },
+            "actorPixels": 300,
+            "focus": [
+              {
+                "entity": "gate",
+                "from": 20
+              }
+            ]
+          }
         },
         {
           "id": "hood-map",
@@ -963,7 +2113,82 @@
             }
           ],
           "projections": [],
-          "portal": "out"
+          "portal": "out",
+          "connections": [
+            {
+              "from": "guest",
+              "to": "chatgpt"
+            },
+            {
+              "from": "chatgpt",
+              "to": "server"
+            },
+            {
+              "from": "server",
+              "to": "api"
+            },
+            {
+              "from": "api",
+              "to": "hotel"
+            }
+          ],
+          "staging": {
+            "presentation": "architecture",
+            "positions": {
+              "guest": {
+                "landscape": {
+                  "x": 0.1,
+                  "y": 0.46
+                },
+                "portrait": {
+                  "x": 0.23,
+                  "y": 0.31
+                }
+              },
+              "chatgpt": {
+                "landscape": {
+                  "x": 0.25,
+                  "y": 0.78
+                },
+                "portrait": {
+                  "x": 0.77,
+                  "y": 0.31
+                }
+              },
+              "server": {
+                "landscape": {
+                  "x": 0.5,
+                  "y": 0.78
+                },
+                "portrait": {
+                  "x": 0.23,
+                  "y": 0.54
+                }
+              },
+              "api": {
+                "landscape": {
+                  "x": 0.75,
+                  "y": 0.78
+                },
+                "portrait": {
+                  "x": 0.77,
+                  "y": 0.54
+                }
+              },
+              "hotel": {
+                "landscape": {
+                  "x": 0.9,
+                  "y": 0.46
+                },
+                "portrait": {
+                  "x": 0.5,
+                  "y": 0.78
+                }
+              }
+            },
+            "projections": {},
+            "actorPixels": 270
+          }
         }
       ]
     },
@@ -1017,7 +2242,65 @@
                 ]
               }
             }
-          ]
+          ],
+          "staging": {
+            "presentation": "architecture",
+            "positions": {
+              "guest": {
+                "landscape": {
+                  "x": 0.14,
+                  "y": 0.84
+                },
+                "portrait": {
+                  "x": 0.23,
+                  "y": 0.6
+                }
+              },
+              "gate": {
+                "landscape": {
+                  "x": 0.5,
+                  "y": 0.84
+                },
+                "portrait": {
+                  "x": 0.77,
+                  "y": 0.6
+                }
+              },
+              "server": {
+                "landscape": {
+                  "x": 0.86,
+                  "y": 0.84
+                },
+                "portrait": {
+                  "x": 0.23,
+                  "y": 0.82
+                }
+              }
+            },
+            "projections": {
+              "gate": {
+                "landscape": {
+                  "x": 520.0,
+                  "y": 160,
+                  "width": 880,
+                  "height": 350
+                },
+                "portrait": {
+                  "x": 90,
+                  "y": 250,
+                  "width": 900,
+                  "height": 500
+                }
+              }
+            },
+            "actorPixels": 300,
+            "focus": [
+              {
+                "entity": "gate",
+                "from": 20
+              }
+            ]
+          }
         },
         {
           "id": "failure-soldout",
@@ -1031,18 +2314,32 @@
           ],
           "flow": [
             {
+              "fromActor": "server",
+              "toActor": "api",
+              "label": "Reservation request",
+              "detail": "Approved offer",
+              "fraction": 0.12
+            },
+            {
               "fromActor": "api",
               "toActor": "hotel",
               "label": "Recheck offer",
-              "detail": "Before commit",
-              "fraction": 0.2
+              "detail": "Atomic hotel operation",
+              "fraction": 0.26
             },
             {
               "fromActor": "hotel",
-              "toActor": "server",
+              "toActor": "api",
               "label": "Unavailable",
               "detail": "No confirmation",
-              "fraction": 0.55
+              "fraction": 0.48
+            },
+            {
+              "fromActor": "api",
+              "toActor": "server",
+              "label": "Tool result",
+              "detail": "No booking created",
+              "fraction": 0.64
             }
           ],
           "projections": [
@@ -1073,9 +2370,68 @@
                     "Search again"
                   ]
                 ]
-              }
+              },
+              "afterArrival": true
             }
-          ]
+          ],
+          "staging": {
+            "presentation": "architecture",
+            "positions": {
+              "server": {
+                "landscape": {
+                  "x": 0.14,
+                  "y": 0.84
+                },
+                "portrait": {
+                  "x": 0.23,
+                  "y": 0.6
+                }
+              },
+              "api": {
+                "landscape": {
+                  "x": 0.5,
+                  "y": 0.84
+                },
+                "portrait": {
+                  "x": 0.77,
+                  "y": 0.6
+                }
+              },
+              "hotel": {
+                "landscape": {
+                  "x": 0.86,
+                  "y": 0.84
+                },
+                "portrait": {
+                  "x": 0.23,
+                  "y": 0.82
+                }
+              }
+            },
+            "projections": {
+              "hotel": {
+                "landscape": {
+                  "x": 980,
+                  "y": 160,
+                  "width": 880,
+                  "height": 350
+                },
+                "portrait": {
+                  "x": 90,
+                  "y": 250,
+                  "width": 900,
+                  "height": 500
+                }
+              }
+            },
+            "actorPixels": 300,
+            "focus": [
+              {
+                "entity": "hotel",
+                "from": 20
+              }
+            ]
+          }
         },
         {
           "id": "failure-timeout",
@@ -1085,6 +2441,7 @@
           "actors": [
             "client",
             "server",
+            "api",
             "hotel"
           ],
           "flow": [
@@ -1126,7 +2483,89 @@
                 ]
               }
             }
-          ]
+          ],
+          "connections": [
+            {
+              "from": "client",
+              "to": "server"
+            },
+            {
+              "from": "server",
+              "to": "api"
+            },
+            {
+              "from": "api",
+              "to": "hotel"
+            }
+          ],
+          "staging": {
+            "presentation": "architecture",
+            "positions": {
+              "client": {
+                "landscape": {
+                  "x": 0.14,
+                  "y": 0.84
+                },
+                "portrait": {
+                  "x": 0.23,
+                  "y": 0.6
+                }
+              },
+              "server": {
+                "landscape": {
+                  "x": 0.38,
+                  "y": 0.84
+                },
+                "portrait": {
+                  "x": 0.77,
+                  "y": 0.6
+                }
+              },
+              "api": {
+                "landscape": {
+                  "x": 0.62,
+                  "y": 0.84
+                },
+                "portrait": {
+                  "x": 0.23,
+                  "y": 0.82
+                }
+              },
+              "hotel": {
+                "landscape": {
+                  "x": 0.8600000000000001,
+                  "y": 0.84
+                },
+                "portrait": {
+                  "x": 0.77,
+                  "y": 0.82
+                }
+              }
+            },
+            "projections": {
+              "server": {
+                "landscape": {
+                  "x": 289.6,
+                  "y": 160,
+                  "width": 880,
+                  "height": 350
+                },
+                "portrait": {
+                  "x": 90,
+                  "y": 250,
+                  "width": 900,
+                  "height": 500
+                }
+              }
+            },
+            "actorPixels": 300,
+            "focus": [
+              {
+                "entity": "server",
+                "from": 20
+              }
+            ]
+          }
         },
         {
           "id": "failure-retry",
@@ -1142,16 +2581,30 @@
             {
               "fromActor": "server",
               "toActor": "api",
-              "label": "Retry same intent",
-              "detail": "booking-request-17",
-              "fraction": 0.23
+              "label": "Reservation request",
+              "detail": "Approved offer",
+              "fraction": 0.12
+            },
+            {
+              "fromActor": "api",
+              "toActor": "hotel",
+              "label": "Recheck offer",
+              "detail": "Atomic hotel operation",
+              "fraction": 0.26
             },
             {
               "fromActor": "hotel",
-              "toActor": "server",
+              "toActor": "api",
               "label": "Existing result",
               "detail": "HB-2048 · not duplicated",
-              "fraction": 0.57
+              "fraction": 0.48
+            },
+            {
+              "fromActor": "api",
+              "toActor": "server",
+              "label": "Tool result",
+              "detail": "Same confirmation",
+              "fraction": 0.64
             }
           ],
           "projections": [
@@ -1178,9 +2631,68 @@
                     "HB-2048"
                   ]
                 ]
-              }
+              },
+              "afterArrival": true
             }
-          ]
+          ],
+          "staging": {
+            "presentation": "architecture",
+            "positions": {
+              "server": {
+                "landscape": {
+                  "x": 0.14,
+                  "y": 0.84
+                },
+                "portrait": {
+                  "x": 0.23,
+                  "y": 0.6
+                }
+              },
+              "api": {
+                "landscape": {
+                  "x": 0.5,
+                  "y": 0.84
+                },
+                "portrait": {
+                  "x": 0.77,
+                  "y": 0.6
+                }
+              },
+              "hotel": {
+                "landscape": {
+                  "x": 0.86,
+                  "y": 0.84
+                },
+                "portrait": {
+                  "x": 0.23,
+                  "y": 0.82
+                }
+              }
+            },
+            "projections": {
+              "hotel": {
+                "landscape": {
+                  "x": 980,
+                  "y": 160,
+                  "width": 880,
+                  "height": 350
+                },
+                "portrait": {
+                  "x": 90,
+                  "y": 250,
+                  "width": 900,
+                  "height": 500
+                }
+              }
+            },
+            "actorPixels": 300,
+            "focus": [
+              {
+                "entity": "hotel",
+                "from": 20
+              }
+            ]
+          }
         },
         {
           "id": "failure-recap",
@@ -1190,6 +2702,7 @@
           "actors": [
             "chatgpt",
             "server",
+            "api",
             "hotel"
           ],
           "flow": [
@@ -1208,7 +2721,89 @@
               "status": "Illustrative connected app",
               "answer": "The outcome is unknown. I will check status."
             }
-          ]
+          ],
+          "connections": [
+            {
+              "from": "chatgpt",
+              "to": "server"
+            },
+            {
+              "from": "server",
+              "to": "api"
+            },
+            {
+              "from": "api",
+              "to": "hotel"
+            }
+          ],
+          "staging": {
+            "presentation": "architecture",
+            "positions": {
+              "chatgpt": {
+                "landscape": {
+                  "x": 0.14,
+                  "y": 0.84
+                },
+                "portrait": {
+                  "x": 0.23,
+                  "y": 0.6
+                }
+              },
+              "server": {
+                "landscape": {
+                  "x": 0.38,
+                  "y": 0.84
+                },
+                "portrait": {
+                  "x": 0.77,
+                  "y": 0.6
+                }
+              },
+              "api": {
+                "landscape": {
+                  "x": 0.62,
+                  "y": 0.84
+                },
+                "portrait": {
+                  "x": 0.23,
+                  "y": 0.82
+                }
+              },
+              "hotel": {
+                "landscape": {
+                  "x": 0.8600000000000001,
+                  "y": 0.84
+                },
+                "portrait": {
+                  "x": 0.77,
+                  "y": 0.82
+                }
+              }
+            },
+            "projections": {
+              "chatgpt": {
+                "landscape": {
+                  "x": 60,
+                  "y": 160,
+                  "width": 880,
+                  "height": 350
+                },
+                "portrait": {
+                  "x": 90,
+                  "y": 250,
+                  "width": 900,
+                  "height": 500
+                }
+              }
+            },
+            "actorPixels": 300,
+            "focus": [
+              {
+                "entity": "chatgpt",
+                "from": 20
+              }
+            ]
+          }
         }
       ]
     },
@@ -1252,7 +2847,82 @@
               "fraction": 0.55
             }
           ],
-          "projections": []
+          "projections": [],
+          "connections": [
+            {
+              "from": "guest",
+              "to": "chatgpt"
+            },
+            {
+              "from": "chatgpt",
+              "to": "server"
+            },
+            {
+              "from": "server",
+              "to": "api"
+            },
+            {
+              "from": "api",
+              "to": "hotel"
+            }
+          ],
+          "staging": {
+            "presentation": "architecture",
+            "positions": {
+              "guest": {
+                "landscape": {
+                  "x": 0.1,
+                  "y": 0.46
+                },
+                "portrait": {
+                  "x": 0.23,
+                  "y": 0.31
+                }
+              },
+              "chatgpt": {
+                "landscape": {
+                  "x": 0.25,
+                  "y": 0.78
+                },
+                "portrait": {
+                  "x": 0.77,
+                  "y": 0.31
+                }
+              },
+              "server": {
+                "landscape": {
+                  "x": 0.5,
+                  "y": 0.78
+                },
+                "portrait": {
+                  "x": 0.23,
+                  "y": 0.54
+                }
+              },
+              "api": {
+                "landscape": {
+                  "x": 0.75,
+                  "y": 0.78
+                },
+                "portrait": {
+                  "x": 0.77,
+                  "y": 0.54
+                }
+              },
+              "hotel": {
+                "landscape": {
+                  "x": 0.9,
+                  "y": 0.46
+                },
+                "portrait": {
+                  "x": 0.5,
+                  "y": 0.78
+                }
+              }
+            },
+            "projections": {},
+            "actorPixels": 270
+          }
         },
         {
           "id": "recap-boundaries",
@@ -1262,6 +2932,7 @@
           "actors": [
             "chatgpt",
             "server",
+            "api",
             "hotel"
           ],
           "flow": [
@@ -1274,7 +2945,68 @@
             }
           ],
           "projections": [],
-          "portal": "out"
+          "portal": "out",
+          "connections": [
+            {
+              "from": "chatgpt",
+              "to": "server"
+            },
+            {
+              "from": "server",
+              "to": "api"
+            },
+            {
+              "from": "api",
+              "to": "hotel"
+            }
+          ],
+          "staging": {
+            "presentation": "architecture",
+            "positions": {
+              "chatgpt": {
+                "landscape": {
+                  "x": 0.14,
+                  "y": 0.62
+                },
+                "portrait": {
+                  "x": 0.23,
+                  "y": 0.6
+                }
+              },
+              "server": {
+                "landscape": {
+                  "x": 0.38,
+                  "y": 0.62
+                },
+                "portrait": {
+                  "x": 0.77,
+                  "y": 0.6
+                }
+              },
+              "api": {
+                "landscape": {
+                  "x": 0.62,
+                  "y": 0.62
+                },
+                "portrait": {
+                  "x": 0.23,
+                  "y": 0.82
+                }
+              },
+              "hotel": {
+                "landscape": {
+                  "x": 0.8600000000000001,
+                  "y": 0.62
+                },
+                "portrait": {
+                  "x": 0.77,
+                  "y": 0.82
+                }
+              }
+            },
+            "projections": {},
+            "actorPixels": 300
+          }
         },
         {
           "id": "recap-principle",
@@ -1284,6 +3016,7 @@
           "actors": [
             "chatgpt",
             "server",
+            "api",
             "hotel"
           ],
           "flow": [
@@ -1306,9 +3039,102 @@
                   "Confirmation",
                   "HB-2048"
                 ]
-              ]
+              ],
+              "result": {
+                "property": "Ocean View",
+                "stay": "Jul 10–13, 2027",
+                "guests": "2 adults",
+                "nightlyRate": "$80/night",
+                "total": "$240 total",
+                "available": 2,
+                "nights": 3,
+                "state": "confirmed",
+                "confirmation": "HB-2048"
+              }
             }
-          ]
+          ],
+          "connections": [
+            {
+              "from": "chatgpt",
+              "to": "server"
+            },
+            {
+              "from": "server",
+              "to": "api"
+            },
+            {
+              "from": "api",
+              "to": "hotel"
+            }
+          ],
+          "staging": {
+            "presentation": "data",
+            "positions": {
+              "chatgpt": {
+                "landscape": {
+                  "x": 0.14,
+                  "y": 0.84
+                },
+                "portrait": {
+                  "x": 0.23,
+                  "y": 0.6
+                }
+              },
+              "server": {
+                "landscape": {
+                  "x": 0.38,
+                  "y": 0.84
+                },
+                "portrait": {
+                  "x": 0.77,
+                  "y": 0.6
+                }
+              },
+              "api": {
+                "landscape": {
+                  "x": 0.62,
+                  "y": 0.84
+                },
+                "portrait": {
+                  "x": 0.23,
+                  "y": 0.82
+                }
+              },
+              "hotel": {
+                "landscape": {
+                  "x": 0.8600000000000001,
+                  "y": 0.84
+                },
+                "portrait": {
+                  "x": 0.77,
+                  "y": 0.82
+                }
+              }
+            },
+            "projections": {
+              "chatgpt": {
+                "landscape": {
+                  "x": 60,
+                  "y": 160,
+                  "width": 880,
+                  "height": 390
+                },
+                "portrait": {
+                  "x": 90,
+                  "y": 250,
+                  "width": 900,
+                  "height": 550
+                }
+              }
+            },
+            "actorPixels": 300,
+            "focus": [
+              {
+                "entity": "chatgpt",
+                "from": 20
+              }
+            ]
+          }
         }
       ]
     },
@@ -1391,5 +3217,6 @@
         }
       ]
     }
-  ]
+  ],
+  "sampleLabel": "Illustrative integration · fictional hotel and sample data"
 }

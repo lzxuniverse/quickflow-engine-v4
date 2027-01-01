@@ -1,7 +1,8 @@
 import type {NarrationSegment,WorkflowSceneDef} from './types';
 import type {SequenceBeat,SequenceWorkflowConfig} from './sequenceWorkflow';
 
-export const SIGNAL_TRAVEL_FRAMES=50;
+import {signalTravelFrames} from './workflowTiming';
+export {SIGNAL_TRAVEL_FRAMES} from './workflowTiming';
 const clean=(text:string)=>text.toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
 export function narratedActivationFrames(aliases:readonly string[],narration:readonly NarrationSegment[],fps:number,start:number,end:number){
   const terms=[...new Set(aliases.map(clean).filter(Boolean))],events:number[]=[];
@@ -28,7 +29,7 @@ export function chapterActorActivation(config:SequenceWorkflowConfig,beat:Sequen
   const events=narratedActivationFrames(aliases,config.narration,config.fps,chapter?.start??beat.start,chapter?.end??beat.end);
   for(const scene of scope)for(const message of scene.messages){
     if(message.from===id)events.push(scene.start+Math.max(1,message.at));
-    if(message.to===id)events.push(scene.start+message.at+SIGNAL_TRAVEL_FRAMES);
+    if(message.to===id)events.push(scene.start+message.at+signalTravelFrames(message));
   }
   for(const scene of scope)for(const event of scene.activationCues??[])if(event.entity===id)events.push(scene.start+Math.max(1,event.at));
   const first=events.length?Math.min(...events):undefined;actors.set(id,first);return first;

@@ -18,7 +18,7 @@ export function layoutWorkflowScene(scene: WorkflowSceneDef, width: number, heig
       x:portrait ? stack ? sideLabel?210:spread(siblings.findIndex(n=>n.id===node.id),0,siblings.length-1,180,width-180) : spread(xs.indexOf(node.x),0,xs.length-1,180,width-180)
         : spread(xs.indexOf(node.x),0,xs.length-1,180,width-180),
       y:portrait ? stack ? spread(xs.indexOf(node.x),0,xs.length-1,350,1360) : spread(node.y,minY,maxY,350,1350)
-        : spread(node.y,minY,maxY,280,740),
+        : spread(node.y,minY,maxY,260,780),
       tilePixels:portrait?128:112,
       labelPlacement:sideLabel?'right' as const:'below' as const,
       labelWidth:sideLabel?560:portrait?Math.min(300,(width-80)/rowCount-24):Math.min(300,(width-200)/xs.length-28),

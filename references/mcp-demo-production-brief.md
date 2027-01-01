@@ -4,7 +4,7 @@ Historical brief: the radial overview design below was rejected by the owner. Th
 
 Status: storyboard and production specification; no rendered video or new audio is claimed.
 Owner request: create a separate `mcp` experiment, not a revision or copy of an existing demo.
-Production prerequisite: restore the active repository's missing `docs/ENGINEERING_PLAYBOOK.md` before executing its production phases. Do not retrieve another production repository's version without authorization.
+Owner override (2026-12-31): the old-engine playbook is not a prerequisite in this repository. Use AGENTS.md, the approved storytelling and `references/concept-visual-style/1.png` through `4.png`. The radial design below remains historical.
 The owner-requested working title is `mcp`; do not invent a sequential production ID.
 
 ## Audience and promise

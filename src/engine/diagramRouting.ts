@@ -44,13 +44,24 @@ export function routeDiagramEdge(edge:WorkflowEdgeDef,nodes:WorkflowNodeDef[],wi
 }
 
 /** Compact radial links choose facing ports; never send a left-going edge out of the right side. */
-export function routeRadialEdge(edge:WorkflowEdgeDef,nodes:WorkflowNodeDef[],width:number,height:number):WorkflowEdgeDef {
+export function routeRadialEdge(edge:WorkflowEdgeDef,nodes:WorkflowNodeDef[],width:number,height:number,occupied:readonly (readonly {x:number;y:number}[])[]=[]):WorkflowEdgeDef {
   const from=nodes.find(n=>n.id===edge.from),to=nodes.find(n=>n.id===edge.to);
   if(!from||!to) throw new Error(`Unknown radial edge endpoint: ${edge.id}`);
   const sides:PortSide[]=['left','right']; // Below-tile space belongs to the label.
   const obstacles=nodes.flatMap(n=>{const r=nodeRects(n);return [r.tile,r.label].map(v=>({x:v.x-10,y:v.y-10,width:v.width+20,height:v.height+20}));});
   const stub=(p:{x:number;y:number},side:PortSide)=>({x:p.x+(side==='left'?-24:side==='right'?24:0),y:p.y+(side==='top'?-24:0)});
   const choices:{cost:number;route:WorkflowEdgeDef}[]=[];
+  // Different relationships must not merge into a long apparent junction. Shared port stubs are fine.
+  const overlapCost=(points:readonly {x:number;y:number}[])=>{
+    let cost=0;
+    for(let i=1;i<points.length;i++)for(const other of occupied)for(let j=1;j<other.length;j++){
+      const a=points[i-1],b=points[i],c=other[j-1],d=other[j];let overlap=0;
+      if(a.y===b.y&&c.y===d.y&&Math.abs(a.y-c.y)<7)overlap=Math.min(Math.max(a.x,b.x),Math.max(c.x,d.x))-Math.max(Math.min(a.x,b.x),Math.min(c.x,d.x));
+      if(a.x===b.x&&c.x===d.x&&Math.abs(a.x-c.x)<7)overlap=Math.min(Math.max(a.y,b.y),Math.max(c.y,d.y))-Math.max(Math.min(a.y,b.y),Math.min(c.y,d.y));
+      cost+=Math.max(0,overlap-28)*8;
+    }
+    return cost;
+  };
   for(const fromPort of sides) for(const toPort of sides) {
     const start=getPortPoint(from,fromPort),end=getPortPoint(to,toPort),a=stub(start,fromPort),b=stub(end,toPort);
     const candidates=[
@@ -58,13 +69,23 @@ export function routeRadialEdge(edge:WorkflowEdgeDef,nodes:WorkflowNodeDef[],wid
       [a,{x:(a.x+b.x)/2,y:a.y},{x:(a.x+b.x)/2,y:b.y},b],
       [a,{x:a.x,y:(a.y+b.y)/2},{x:b.x,y:(a.y+b.y)/2},b],
     ];
+    if(occupied.length&&Math.abs(a.y-b.y)>60){
+      const f=nodeRects(from).bounds,t=nodeRects(to).bounds,midY=(a.y+b.y)/2;
+      // Exit beyond complete label/identity bounds before turning into the inter-row lane.
+      for(const rail of [Math.min(f.x,t.x)-24,Math.max(f.x+f.width,t.x+t.width)+24])candidates.push([a,{x:rail,y:a.y},{x:rail,y:midY},{x:b.x,y:midY},b]);
+    }
+    if(Math.abs(from.x-to.x)<60){
+      const f=nodeRects(from).bounds,t=nodeRects(to).bounds;
+      for(const rail of [Math.min(f.x,t.x)-24,Math.max(f.x+f.width,t.x+t.width)+24])candidates.push([a,{x:rail,y:a.y},{x:rail,y:b.y},b]);
+    }
     for(const middle of candidates) {
       if(middle.some(p=>p.x<24||p.x>width-24||p.y<220||p.y>height-(height>width?300:175))) continue;
       if(middle.slice(1).some((p,i)=>obstacles.some(r=>segmentHitsRect(middle[i],p,r)))) continue;
       const raw=[start,...middle,end].filter((p,i,all)=>i===0||p.x!==all[i-1].x||p.y!==all[i-1].y);
       const points=raw.filter((p,i)=>i===0||i===raw.length-1||!((raw[i-1].x===p.x&&p.x===raw[i+1].x)||(raw[i-1].y===p.y&&p.y===raw[i+1].y)));
       const length=points.slice(1).reduce((sum,p,i)=>sum+Math.abs(p.x-points[i].x)+Math.abs(p.y-points[i].y),0);
-      choices.push({cost:length+Math.max(0,points.length-2)*55,route:{...edge,fromPort,toPort,waypoints:points.slice(1,-1)}});
+      const narrowRail=points.slice(1).some((p,i)=>p.x===points[i].x&&(p.x<120||p.x>width-120));
+      choices.push({cost:length+Math.max(0,points.length-2)*55+(narrowRail?160:0)+overlapCost(points),route:{...edge,fromPort,toPort,waypoints:points.slice(1,-1)}});
     }
   }
   if(!choices.length) {
@@ -72,7 +93,7 @@ export function routeRadialEdge(edge:WorkflowEdgeDef,nodes:WorkflowNodeDef[],wid
       try {
         const route=routeDiagramEdge(edge,nodes,width,height,{from:fromPort,to:toPort});
         const points=[getPortPoint(from,fromPort),...(route.waypoints??[]),getPortPoint(to,toPort)];
-        choices.push({cost:points.slice(1).reduce((sum,p,i)=>sum+Math.abs(p.x-points[i].x)+Math.abs(p.y-points[i].y),0)+points.length*55,route});
+        choices.push({cost:points.slice(1).reduce((sum,p,i)=>sum+Math.abs(p.x-points[i].x)+Math.abs(p.y-points[i].y),0)+points.length*55+overlapCost(points),route});
       } catch { /* Another port pair can have a clear route. */ }
     }
   }

@@ -6,7 +6,7 @@ for(const [file,expected] of Object.entries(manifest.files))assert.equal(require
 const React=require('react'),{renderToStaticMarkup}=require('react-dom/server');
 const {IsometricSubject}=require('../src/engine/IsometricSubject.tsx');
 const {isoPoint}=require('../src/engine/subjects/isometric.tsx');
-const {subjectPort}=require('../src/engine/subjectGeometry.ts');
+const {subjectPort,foundationPoint}=require('../src/engine/subjectGeometry.ts');
 const {platformSideAnchor}=require('../src/style2/IsoPlatform.tsx');
 const {referenceBlockFrame,REFERENCE_BLOCK_STYLE,referenceBlockColor}=require('../src/engine/referenceBlockStyle.ts');
 const {routePolyline,routeSegmentD}=require('../src/engine/orthogonalRoute.ts');
@@ -23,7 +23,7 @@ assert(!render({frame:59,active:true,receipts}).includes('data-platform-receive=
 assert(render({frame:64,active:true,receipts}).includes('data-platform-receive="true"'));
 assert(render({frame:64,active:true,receipts}).includes('data-platform-input-pulses="true"'));
 assert(!render({frame:80,active:true,receipts}).includes('data-platform-receive='),'Arrival feedback must end without looping');
-for(const side of ['left','right','top','bottom']){const f=referenceBlockFrame(),a=subjectPort(200,200,side),b=platformSideAnchor(f.width,f.height,side);assert(Math.abs(a.x-(f.x+b.x*f.scale))<1e-10);assert(Math.abs(a.y-(f.y+b.y*f.scale))<1e-10);}
+for(const side of ['left','right','top','bottom']){const f=referenceBlockFrame(),a=subjectPort(200,200,side),b=platformSideAnchor(f.width,f.height,side),actual=foundationPoint({x:f.x+b.x*f.scale,y:f.y+b.y*f.scale});assert(Math.abs(a.x-actual.x)<1e-10);assert(Math.abs(a.y-actual.y)<1e-10);}
 const route=routePolyline([{x:0,y:0},{x:100,y:0},{x:100,y:100}]);
 assert(route.length<200&&route.length>180,'Rounded arc length must replace the square corner');
 const corner=route.sample(.5);assert(corner.x<100&&corner.y>0,'Packet must follow the visible quadratic corner');
@@ -51,7 +51,8 @@ assert.equal(chapterActorActivation(synthetic,{...cueBeat,start:200,end:300},'ch
 assert.equal(legacyChapterActivation({id:'legacy',frameRange:[100,200],nodes:[{id:'chat',label:'ChatGPT',icon:'chat-window',accent:'cyan',x:0,y:0}],edges:[],callouts:[],cameraKeyframes:[]},synthetic.narration,30,'chat'),130,'Legacy renderer shares word-timestamp activation');
 for(const actor of ['human','chatgpt','mcp','booking-system','database']){
   const html=renderToStaticMarkup(React.createElement(IsometricSubject,{id:actor,actor,color:'#22D3EE',active:true,width:180,height:180}));
-  assert(html.includes('data-reference-pose="IsoNode"')&&html.includes('data-reference-normalization="200x220"'),'All diagram subjects must use the reference pose/normalization');
+  assert(html.includes('data-reference-pose="IsoNode"')&&(html.includes('data-reference-normalization="200x220"')||html.includes('data-artwork-normalization="solid-alpha-bounds"')||html.includes('data-artwork-normalization="platform-200"')),'Shared pose with explicit semantic or approved-concept normalization');
+  if(html.includes('data-artwork-normalization="platform-200"'))assert(html.includes('data-platform-subject=')&&html.includes('data-subject-fit="0.84"'),'Platform assemblies retain a known compact frame');
   assert(!html.includes('data-subject-carrier=')&&!html.includes('data-carrier-mounted-icon='),'No generic carrier boxes');
 }
 const {referenceSubjectPose,referenceSubjectActor}=require('../src/engine/ReferenceSubjectArtwork.tsx');

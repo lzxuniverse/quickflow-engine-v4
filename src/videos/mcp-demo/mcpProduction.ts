@@ -17,6 +17,6 @@ const subjects: [string,string,string,string,string[]][]=[
   ['resources','Resources','file-system','#A78BFA',['resource','resources','policy']],
   ['prompts','Prompts','client','#F472B6',['prompt','prompts']],
 ];
-const actors:SequenceActor[]=subjects.map(([id,label,semanticActor,color,narrationAliases])=>({id,label,semanticActor,color,narrationAliases,role:'',subject:id==='guest'?'traveler':id==='chatgpt'?'chat':id==='hotel'?'hotel':'connector',visual:id==='chatgpt'?'chatgpt':id==='client'?'client':id==='server'?'server':id==='hotel'?'hotel':undefined,identityMarks:id==='chatgpt'?['chatgpt']:[],pixels:190}));
+const actors:SequenceActor[]=subjects.map(([id,label,semanticActor,color,narrationAliases])=>({id,label,semanticActor,color,narrationAliases,role:'',subject:id==='guest'?'traveler':id==='chatgpt'?'chat':id==='hotel'?'hotel':'connector',visual:id==='chatgpt'?'chatgpt':id==='client'?'client':id==='server'?'server':id==='hotel'?'hotel':undefined,identityMarks:undefined,pixels:190}));
 
 export const MCP_PRODUCTION=compileArchitectureEpisode(script as AuthoredArchitectureEpisode,assets,actors,prompts);

@@ -1,6 +1,7 @@
 import type {PlatformMockupKind,CalloutDef} from './types';
 import type {SequenceBeat,SequenceWorkflowConfig} from './sequenceWorkflow';
 import {chapterActorActivation} from './chapterActivation';
+import type {NarrationCue} from './narrationTiming';
 
 export interface ApplicationProjection {
   id:string;title:string;accent:string;domain?:string;
@@ -13,8 +14,10 @@ export interface ProjectionContent {
   platform?:PlatformMockupKind;application?:ApplicationProjection;title?:string;
   prompt?:string;answer?:string;status:string;action?:string;facts?:[string,string][];
   room?:{available:number;nightlyRate:string};platformMeta?:CalloutDef['platformMeta'];
+  result?:{property:string;stay:string;guests:string;nightlyRate:string;total:string;available:number;nights?:number;state:'available'|'confirmed'|'unavailable'|'unknown';confirmation?:string};
+  approvedAt?:number;
 }
-export type EntityProjectionCue=ProjectionContent&{entity:string;start?:number;end?:number;summary?:string;placement?:{landscape:{x:number;y:number;width:number;height:number};portrait:{x:number;y:number;width:number;height:number}}};
+export type EntityProjectionCue=ProjectionContent&{entity:string;start?:number;end?:number;afterArrival?:boolean;readableAt?:NarrationCue;summary?:string;placement?:{landscape:{x:number;y:number;width:number;height:number};portrait:{x:number;y:number;width:number;height:number}}};
 export interface ActorProjection {
   when:'authored'|'activation';durationFrames?:number;content:ProjectionContent;
 }

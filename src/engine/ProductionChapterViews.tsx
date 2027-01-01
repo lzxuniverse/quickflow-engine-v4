@@ -12,9 +12,9 @@ export function paginatePrompt(text:string,columns:number,linesPerPage:number){
 export const ProductionBuildView:React.FC<{prompt:BuildPromptVariant;duration:number}>=({prompt,duration})=>{
   const frame=useCurrentFrame(),{width,height}=useVideoConfig(),portrait=height>width;
   const pages=paginatePrompt(prompt.prompt,portrait?37:76,portrait?20:13),index=Math.min(pages.length-1,Math.floor(frame/duration*pages.length));
-  return <div data-production-build={prompt.language} style={{position:'absolute',left:portrait?60:160,right:portrait?60:160,top:portrait?300:170,bottom:portrait?310:190,borderRadius:24,overflow:'hidden',border:'2px solid #9A7BE9',background:'linear-gradient(130deg,#162449,#071129)',boxShadow:'0 0 20px #9A7BE933'}}>
-    <div style={{padding:'18px 28px',display:'flex',justifyContent:'space-between',background:'#28234A',fontSize:portrait?32:30,color:'#C8AEFF'}}><b>{prompt.language} · AI coding workspace</b><span>{index+1}/{pages.length}</span></div>
-    <div style={{padding:portrait?'25px 24px':'24px 38px',fontFamily:'Consolas, monospace',fontSize:portrait?39:29,lineHeight:1.4,color:'#D3E8F8',whiteSpace:'pre-wrap'}}>{pages[index]}</div>
+  return <div data-production-build={prompt.language} style={{position:'absolute',left:portrait?60:160,right:portrait?60:160,top:portrait?300:170,bottom:portrait?310:190,borderRadius:24,overflow:'hidden',border:'2px solid #5AE7D2',background:'linear-gradient(130deg,#0C263B,#051E37)',boxShadow:'0 0 20px #5AE7D233'}}>
+    <div style={{padding:'18px 28px',display:'flex',justifyContent:'space-between',background:'linear-gradient(#17384C,#051E37)',fontSize:portrait?32:30,color:'#E9FFFF'}}><b>{prompt.language} · AI coding workspace</b><span>{index+1}/{pages.length}</span></div>
+    <div style={{padding:portrait?'25px 24px':'24px 38px',fontFamily:'Consolas, monospace',fontSize:portrait?39:29,lineHeight:1.4,color:'#EAFDFF',whiteSpace:'pre-wrap'}}>{pages[index]}</div>
     <div style={{position:'absolute',left:28,bottom:18,fontSize:portrait?25:22,color:'#7CDDD1'}}>Full prompts: transcript and accompanying prompt file</div>
   </div>;
 };
